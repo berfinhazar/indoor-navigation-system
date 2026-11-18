@@ -1,0 +1,7 @@
+# Python tarafından üretilen önbellekler
+__pycache__/
+*.py[cod]
+
+# macOS yardımcı dosyaları
+._*
+.DS_Store

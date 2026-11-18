@@ -1,0 +1,168 @@
+{
+  "nodes": [
+    {
+      "id": "north",
+      "xy": [
+        310,
+        40
+      ],
+      "kind": "corridor"
+    },
+    {
+      "id": "start",
+      "xy": [
+        310,
+        120
+      ],
+      "kind": "demo_start"
+    },
+    {
+      "id": "junction",
+      "xy": [
+        310,
+        270
+      ],
+      "kind": "corridor_junction"
+    },
+    {
+      "id": "south",
+      "xy": [
+        310,
+        340
+      ],
+      "kind": "corridor"
+    },
+    {
+      "id": "east_mid",
+      "xy": [
+        470,
+        270
+      ],
+      "kind": "corridor"
+    },
+    {
+      "id": "goal",
+      "xy": [
+        560,
+        270
+      ],
+      "kind": "demo_goal"
+    }
+  ],
+  "edges": [
+    {
+      "source": "north",
+      "target": "start",
+      "weight": 80.0,
+      "status": "plan_reviewed",
+      "provenance": "manual_centerline_with_raster_check"
+    },
+    {
+      "source": "start",
+      "target": "junction",
+      "weight": 150.0,
+      "status": "plan_reviewed",
+      "provenance": "manual_centerline_with_raster_check"
+    },
+    {
+      "source": "junction",
+      "target": "south",
+      "weight": 70.0,
+      "status": "plan_reviewed",
+      "provenance": "manual_centerline_with_raster_check"
+    },
+    {
+      "source": "junction",
+      "target": "east_mid",
+      "weight": 160.0,
+      "status": "plan_reviewed",
+      "provenance": "manual_centerline_with_raster_check"
+    },
+    {
+      "source": "east_mid",
+      "target": "goal",
+      "weight": 90.0,
+      "status": "plan_reviewed",
+      "provenance": "manual_centerline_with_raster_check"
+    }
+  ],
+  "directed": false,
+  "units": "crop_pixel",
+  "field_verified": false,
+  "automatic_topology": false,
+  "coordinate_system": "origin top-left of kirpilmis_kat_plani.png; x right, y down",
+  "uncertainties": [
+    {
+      "id": "U1",
+      "xy": [
+        269,
+        245
+      ],
+      "detail": "024 oda kapisi/acikligi ve erisim yonu sahada dogrulanmali; grafa eklenmedi."
+    },
+    {
+      "id": "U2",
+      "xy": [
+        269,
+        115
+      ],
+      "detail": "025 oda giris acikligi ve oda siniri dogrulanmali; grafa eklenmedi."
+    },
+    {
+      "id": "U3",
+      "xy": [
+        466,
+        140
+      ],
+      "detail": "026 oda giris acikligi dogrulanmali; grafa eklenmedi."
+    },
+    {
+      "id": "U4",
+      "xy": [
+        232,
+        182
+      ],
+      "detail": "Ic merdiven goruluyor; erisim ve kat baglantisi dogrulanmali."
+    },
+    {
+      "id": "U5",
+      "xy": [
+        390,
+        173
+      ],
+      "detail": "Sembol ile ortulen cekirdek/asansor adayi; islevi ve kapisi kesin degil."
+    },
+    {
+      "id": "U6",
+      "xy": [
+        310,
+        380
+      ],
+      "detail": "Dis acil merdiven goruluyor; esik, kapi ve kullanilabilirlik dogrulanmali."
+    },
+    {
+      "id": "U7",
+      "xy": [
+        385,
+        91
+      ],
+      "detail": "WC bolmeleri goruluyor; girisler ve erisilebilirlik dogrulanmali."
+    }
+  ],
+  "source": {
+    "pdf": "veriler/kaynak_kat_planlari/fef_a_blok_zemin_tahliye_plani.pdf",
+    "sha256": "9b153d7176d3dd915130a8245b477f70a28dd40d80168b9c1e79870bb1c56ede",
+    "page": 1,
+    "page_size": [
+      1191,
+      842
+    ],
+    "crop": [
+      290,
+      130,
+      915,
+      610
+    ],
+    "scale_meters_per_pixel": null
+  }
+}

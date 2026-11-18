@@ -1,0 +1,8 @@
+{
+  "path": [],
+  "status": "awaiting_manual_verification",
+  "allowed_statuses": [
+    "verified_walkable"
+  ],
+  "reason": "No confirmed walkable connections; pixel clearance is not physical-width validation"
+}

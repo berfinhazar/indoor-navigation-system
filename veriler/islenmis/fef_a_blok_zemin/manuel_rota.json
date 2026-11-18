@@ -1,0 +1,13 @@
+{
+  "start": "start",
+  "goal": "goal",
+  "path": [
+    "start",
+    "junction",
+    "east_mid",
+    "goal"
+  ],
+  "distance": 400.0,
+  "units": "crop_pixel",
+  "scope": "reviewed corridor subgraph only; not the entire building"
+}

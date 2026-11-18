@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ek Bina Navigasyonu</title>
+<style>
+:root{font:16px system-ui,sans-serif;color:#172c30;background:#eff4f2;--accent:#076956;--line:#cadad6}
+*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button{cursor:pointer}button:disabled{cursor:default;opacity:.5}
+header{background:#12352e;color:#fff;padding:1.25rem max(1rem,calc((100% - 1320px)/2))}
+header h1{margin:0;font-size:clamp(1.35rem,4vw,2rem)}header p{margin:.3rem 0 0;color:#baddd1}
+main{max-width:1352px;margin:auto;padding:1rem;display:grid;grid-template-columns:minmax(250px,340px) minmax(0,1fr);grid-template-areas:"form map" "steps map";grid-template-rows:auto 1fr;gap:1rem;align-items:start}
+.form-panel{grid-area:form}.map-panel{grid-area:map}.route-panel{grid-area:steps}
+section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1rem}
+h2{font-size:1.05rem;margin:0 0 .8rem}label{display:block;font-weight:600;margin:.75rem 0 .3rem}
+input:not([type=checkbox]),select{width:100%;min-height:44px;padding:.5rem;border:1px solid #a7c2ba;border-radius:7px;background:#fff;color:inherit}
+button{min-height:44px;padding:.5rem .75rem;border:1px solid #a7c2ba;border-radius:7px;background:#fff;color:inherit}
+button[aria-pressed=true],.primary{background:var(--accent);border-color:var(--accent);color:#fff}.primary{width:100%;margin-top:.75rem}
+:focus-visible{outline:3px solid #d28319;outline-offset:2px}
+.bar{display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap}.row{display:flex;gap:.4rem;flex-wrap:wrap}
+.notice{margin:0 0 .9rem;background:#fff3d7;border-radius:8px;padding:.65rem;color:#613b04;font-size:.875rem}
+.status{margin:.7rem 0;min-height:1.5em}.error{color:#96311c}.check{display:flex;gap:.5rem;align-items:center;font-weight:400}.check input{width:1.15rem;height:1.15rem}
+#map{display:block;width:100%;height:clamp(300px,65vh,800px);background:#e4ece8;border:1px solid var(--line);border-radius:9px;margin:.65rem 0}
+#map image{pointer-events:none}#routeLine,#routeOutline{fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+#routeLine{stroke:#087e69;stroke-width:4}#routeOutline{stroke:#fff;stroke-width:7}
+#arrow path,#pin circle{stroke:#fff;stroke-width:2}#arrow path{fill:#1754ac}#pin circle{fill:#a62c49}
+#instructions{padding-left:1.4rem;margin:.5rem 0 0}#instructions li{padding:.4rem .2rem}#instructions li[aria-current=step]{color:var(--accent);font-weight:700}
+#walkStatus,#motionStatus{font-size:.9rem;margin:.5rem 0 0}
+details{margin-top:.9rem;border-top:1px solid var(--line);padding-top:.75rem}summary{cursor:pointer;font-weight:600}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr);grid-template-areas:"form" "map" "steps";grid-template-rows:auto}#map{height:48vh}}
+</style>
+</head>
+<body>
+<header><h1 id="building">Ek Bina Navigasyonu</h1><p>Kapalı alan rota denemesi</p></header>
+<main>
+<div class="form-panel">
+<section aria-labelledby="route-title">
+<h2 id="route-title">Güzergâh oluştur</h2>
+<p class="notice">Pilot veri ve simülasyon. Güzergâhın sahada doğrulanması gerekir.</p>
+<form id="routeForm">
+<label for="anchor">Başlangıç referansı</label>
+<select id="anchor" required></select>
+<label for="search">Oda veya kişi ara</label>
+<input id="search" type="search" autocomplete="off" placeholder="İsim veya oda numarası">
+<p id="searchStatus" role="status" hidden></p>
+<label for="target">Varış noktası</label>
+<select id="target" required></select>
+<label class="check"><input id="elevator" type="checkbox">Kat değişiminde asansör kullan</label>
+<button class="primary" id="createRoute" type="submit" disabled>Rota çiz</button>
+<button class="primary" id="showRoom" type="button" hidden>Odayı planda göster</button>
+</form>
+<p id="status" class="status" role="status">Kat planları yükleniyor…</p>
+</section>
+</div>
+<section class="map-panel" aria-labelledby="map-title">
+<div class="bar"><h2 id="map-title">Kat planı</h2><div class="row" id="floors" aria-label="Kat seçimi"></div></div>
+<svg id="map" role="img" aria-label="Kat planı ve güzergâh" preserveAspectRatio="xMidYMid meet">
+<g id="floorDrawing" style="visibility:hidden">
+<image id="planImage" x="0" y="0"></image>
+<path id="routeOutline"></path><path id="routeLine"></path>
+<g id="pin" style="display:none"><circle r="8"></circle></g>
+<g id="arrow" style="display:none"><path d="M 13 0 L -9 -8 L -5 0 L -9 8 Z"></path></g>
+</g>
+</svg>
+<p id="mapStatus" role="status" hidden></p>
+<div class="bar">
+<div class="row" aria-label="Harita yakınlaştırma"><button id="zoomOut" type="button" aria-label="Uzaklaştır">−</button><button id="zoomIn" type="button" aria-label="Yakınlaştır">+</button><button id="zoomReset" type="button">Plana sığdır</button></div>
+<div class="row"><button id="walk" type="button" disabled>Yürüyüşü oynat</button><button id="reset" type="button" disabled>Başlatma noktasına dön</button></div>
+</div>
+<p id="walkStatus" role="status">Ok, simülasyonda yürüyüş konumunu gösterir.</p>
+<details>
+<summary>Adım ve yön deneyi</summary>
+<form id="motionForm">
+<p>Başlangıç referansından itibaren ok, girdiğiniz adım ve yönle ilerler.</p>
+<div class="row">
+<label>Yön (0° yukarı, 90° sağ)<input id="heading" type="number" min="0" max="359.9" step="any" value="0" required></label>
+<label>Adım (metre)<input id="stepLength" type="number" min="0.05" max="2" step="any" value="0.7" required></label>
+</div>
+<div class="row"><button id="motionStart" type="button" disabled>Referanstan başlat</button><button id="motionStep" type="submit" disabled>Adım at</button></div>
+</form>
+<p id="motionStatus" role="status"></p>
+</details>
+</section>
+<div class="route-panel">
+<section aria-labelledby="steps-title"><h2 id="steps-title">Yol tarifi</h2><p id="distance" hidden></p><p id="noInstructions">Rota çizdiğinizde yol tarifi burada görünür.</p><ol id="instructions"></ol></section>
+</div>
+</main>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const form = byId('routeForm');
+const anchorSelect = byId('anchor');
+const targetSelect = byId('target');
+const search = byId('search');
+const status = byId('status');
+const instructions = byId('instructions');
+const walk = byId('walk');
+const reset = byId('reset');
+const svg = byId('map');
+let model, route, floorId, cursor, zoom = 1, mapFocus, pan;
+let pieces = [], pieceIndex = 0, progress = 0, animation = null, lastTime = null;
+let requestNumber = 0;
+let motion = null, motionRequest = 0;
+let shownRoom = null;
+
+function message(text, error = false) {
+  status.textContent = text;
+  status.classList.toggle('error', error);
+}
+function option(value, label) {
+  const item = document.createElement('option');
+  item.value = value;
+  item.textContent = label;
+  return item;
+}
+function textKey(value) {
+  return String(value ?? '').toLocaleLowerCase('tr-TR').replace(/ı/g, 'i')
+    .normalize('NFD').replace(/\p{M}/gu, '');
+}
+function filterTargets(preferred = targetSelect.value) {
+  const query = textKey(search.value).trim();
+  const numberQuery = query.replace(/[^a-z0-9]/g, '');
+  const entries = query ? [...(model.rooms ?? []), ...model.targets] : model.targets;
+  const matches = entries.filter(target =>
+    textKey(target.name).includes(query) ||
+    (target.room_number && numberQuery &&
+      textKey(target.room_number).replace(/[^a-z0-9]/g, '').includes(numberQuery))
+  );
+  targetSelect.replaceChildren(...matches.map(target => option(target.id, target.name)));
+  if (matches.some(target => String(target.id) === String(preferred))) {
+    targetSelect.value = preferred;
+  }
+  if (!matches.length) targetSelect.append(option('', 'Kayıt bulunamadı'));
+  const feedback = byId('searchStatus');
+  feedback.hidden = !query || matches.length > 0;
+  feedback.textContent = 'Bu numara veya ad kayıtlı odalarda bulunamadı.';
+  updateTargetAction();
+}
+function selectedRoom() {
+  return (model.rooms ?? []).find(room => room.id === targetSelect.value);
+}
+function updateTargetAction() {
+  const room = selectedRoom();
+  byId('showRoom').hidden = !room;
+  byId('createRoute').hidden = Boolean(room);
+  byId('createRoute').disabled = Boolean(room) || !targetSelect.value || !anchorSelect.value;
+}
+function node(id) {
+  return model.nodes.find(item => String(item.id) === String(id));
+}
+function currentFloor() {
+  return model.floors.find(floor => String(floor.id) === String(floorId));
+}
+function sameFloor(a, b) {
+  return String(a) === String(b);
+}
+function applyView() {
+  const floor = currentFloor();
+  if (!floor) return;
+  const width = floor.width / zoom;
+  const height = floor.height / zoom;
+  const focus = mapFocus ?? (cursor && sameFloor(cursor.floorId, floorId)
+    ? cursor.xy : [floor.width / 2, floor.height / 2]);
+  const left = Math.max(0, Math.min(floor.width - width, focus[0] - width / 2));
+  const top = Math.max(0, Math.min(floor.height - height, focus[1] - height / 2));
+  svg.setAttribute('viewBox', [left, top, width, height].join(' '));
+  byId('zoomIn').disabled = zoom >= 4;
+  byId('zoomOut').disabled = zoom <= 1;
+  svg.style.touchAction = zoom > 1 ? 'none' : 'auto';
+  svg.style.cursor = zoom > 1 ? 'grab' : '';
+}
+function showFloor(id) {
+  if (!model.floors.some(floor => sameFloor(floor.id, id))) return;
+  if (!sameFloor(floorId, id)) mapFocus = null;
+  floorId = id;
+  const floor = currentFloor();
+  const previousImage = byId('planImage');
+  if (previousImage.getAttribute('href') !== floor.image_url) loadFloorImage(floor, previousImage);
+  svg.setAttribute('aria-label', floor.name + ' kat planı ve güzergâh');
+  for (const button of byId('floors').children) {
+    button.setAttribute('aria-pressed', sameFloor(button.dataset.floor, id));
+  }
+  redrawRoute();
+  redrawCursor();
+}
+function loadFloorImage(floor, previousImage) {
+  const drawing = byId('floorDrawing');
+  const mapStatus = byId('mapStatus');
+  drawing.style.visibility = 'hidden';
+  mapStatus.hidden = false;
+  mapStatus.textContent = 'Kat planı yükleniyor…';
+  const image = document.createElementNS('http://www.w3.org/2000/svg', 'image');
+  image.id = 'planImage';
+  image.setAttribute('width', floor.width);
+  image.setAttribute('height', floor.height);
+  image.addEventListener('load', () => {
+    if (image !== byId('planImage')) return;
+    drawing.style.visibility = 'visible';
+    mapStatus.hidden = true;
+  });
+  image.addEventListener('error', () => {
+    if (image !== byId('planImage')) return;
+    mapStatus.textContent = 'Kat planı yüklenemedi.';
+    image.removeAttribute('href');
+  });
+  previousImage.replaceWith(image);
+  image.setAttribute('href', floor.image_url);
+}
+function pointsOf(segment) {
+  return segment.points.map(point => Array.isArray(point) ? point : [point.x, point.y]);
+}
+function redrawRoute() {
+  const segments = route?.segments.filter(segment => sameFloor(segment.floor_id, floorId)) ?? [];
+  const path = segments.map(segment => pointsOf(segment)
+    .map(([x, y], index) => (index === 0 ? 'M' : 'L') + x + ' ' + y).join(' ')).join(' ');
+  byId('routeOutline').setAttribute('d', path);
+  byId('routeLine').setAttribute('d', path);
+  const destination = model.targets.find(target => String(target.id) === targetSelect.value);
+  const targetNode = shownRoom ?? (route && destination ? node(destination.node_id) : null);
+  const pin = byId('pin');
+  if (targetNode && sameFloor(targetNode.floor_id, floorId)) {
+    pin.setAttribute('transform', 'translate(' + targetNode.xy.join(' ') + ') scale(' + markerScale() + ')');
+    pin.style.display = '';
+  } else pin.style.display = 'none';
+}
+function markerScale() {
+  return (currentFloor()?.width || 3400) / (650 * zoom);
+}
+function redrawCursor() {
+  const arrow = byId('arrow');
+  if (cursor && sameFloor(cursor.floorId, floorId)) {
+    arrow.setAttribute('transform', 'translate(' + cursor.xy.join(' ') + ') rotate('
+      + cursor.angle + ') scale(' + markerScale() + ')');
+    arrow.style.display = '';
+  } else arrow.style.display = 'none';
+  applyView();
+}
+function instructionText(step) {
+  return typeof step === 'string' ? step : step.text ?? step.instruction ?? step.message ?? '';
+}
+function showInstructions() {
+  const items = (route?.instructions ?? []).map(instructionText).filter(Boolean).map(text => {
+    const item = document.createElement('li');
+    item.textContent = text;
+    return item;
+  });
+  instructions.replaceChildren(...items);
+  byId('noInstructions').hidden = items.length > 0;
+  const distance = byId('distance');
+  distance.hidden = !Number.isFinite(route?.distance_m);
+  distance.textContent = distance.hidden ? '' : 'Tahmini mesafe ' +
+    new Intl.NumberFormat('tr-TR', {maximumFractionDigits: 1}).format(route.distance_m) + ' m';
+}
+function pause() {
+  if (animation !== null) cancelAnimationFrame(animation);
+  animation = null;
+  lastTime = null;
+  walk.textContent = 'Yürüyüşü oynat';
+}
+function setCursor(piece, ratio) {
+  mapFocus = null;
+  cursor = {
+    floorId: piece.floorId,
+    xy: [piece.start[0] + (piece.end[0] - piece.start[0]) * ratio,
+         piece.start[1] + (piece.end[1] - piece.start[1]) * ratio],
+    angle: Math.atan2(piece.end[1] - piece.start[1], piece.end[0] - piece.start[0]) * 180 / Math.PI
+  };
+  if (!sameFloor(floorId, piece.floorId)) showFloor(piece.floorId);
+  else redrawCursor();
+}
+function prepareReplay() {
+  pieces = [];
+  for (const segment of route?.segments ?? []) {
+    const points = pointsOf(segment);
+    if (!points.length) continue;
+    const floor = model.floors.find(item => sameFloor(item.id, segment.floor_id));
+    if (!floor) continue;
+    for (let index = 0; index < Math.max(1, points.length - 1); index += 1) {
+      const start = points[index];
+      const end = points[index + 1] ?? start;
+      const length = Math.hypot(end[0] - start[0], end[1] - start[1]);
+      pieces.push({floorId: segment.floor_id, start, end,
+        duration: Math.max(300, length / floor.width * 12000)});
+    }
+  }
+  restartWalk();
+}
+function restartWalk() {
+  pause();
+  pieceIndex = 0;
+  progress = 0;
+  cursor = null;
+  walk.disabled = !pieces.length;
+  reset.disabled = !pieces.length;
+  if (pieces.length) setCursor(pieces[0], 0);
+  else redrawCursor();
+  byId('walkStatus').textContent = 'Ok, simülasyonda yürüyüş konumunu gösterir.';
+}
+function tick(now) {
+  animation = null;
+  if (lastTime !== null) progress += now - lastTime;
+  lastTime = now;
+  let piece = pieces[pieceIndex];
+  while (pieceIndex < pieces.length - 1 && progress >= piece.duration) {
+    progress -= piece.duration;
+    pieceIndex += 1;
+    piece = pieces[pieceIndex];
+  }
+  setCursor(piece, Math.min(1, progress / piece.duration));
+  if (pieceIndex === pieces.length - 1 && progress >= piece.duration) {
+    pause();
+    byId('walkStatus').textContent = 'Simülasyon hedefe ulaştı.';
+    return;
+  }
+  const next = 'Simülasyon · ' + currentFloor().name;
+  if (byId('walkStatus').textContent !== next) byId('walkStatus').textContent = next;
+  animation = requestAnimationFrame(tick);
+}
+function clearRoute() {
+  requestNumber += 1;
+  route = null;
+  shownRoom = null;
+  pieces = [];
+  restartWalk();
+  redrawRoute();
+  showInstructions();
+}
+function stopMotion() {
+  motionRequest += 1;
+  motion = null;
+  byId('motionStep').disabled = true;
+  byId('motionStatus').textContent = '';
+}
+byId('motionStart').addEventListener('click', () => {
+  const reference = model.anchors.find(item => String(item.id) === anchorSelect.value);
+  const start = reference && node(reference.node_id);
+  if (!start) return;
+  stopMotion();
+  clearRoute();
+  motion = {floorId: start.floor_id, xy: start.xy, angle: Number(byId('heading').value) - 90};
+  cursor = motion;
+  showFloor(motion.floorId);
+  byId('motionStep').disabled = false;
+  byId('motionStatus').textContent = 'Başlangıç noktası ' + reference.name;
+});
+byId('motionForm').addEventListener('submit', async event => {
+  event.preventDefault();
+  if (!motion || byId('motionStep').disabled) return;
+  const number = ++motionRequest;
+  const heading = Number(byId('heading').value);
+  byId('motionStep').disabled = true;
+  try {
+    const response = await fetch('/api/pilot/step', {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({floor_id: motion.floorId, xy: motion.xy,
+        step_m: Number(byId('stepLength').value), heading_deg: heading})
+    });
+    const result = await response.json();
+    if (number !== motionRequest) return;
+    if (!response.ok) throw Error(result.error ?? 'Adım hesaplanamadı.');
+    motion = {...motion, xy: result.xy, angle: (result.heading_deg ?? heading) - 90};
+    cursor = motion;
+    mapFocus = null;
+    showFloor(motion.floorId);
+    byId('motionStatus').textContent = 'Tahmini piksel konumu ' +
+      motion.xy.map(value => Math.round(value)).join(', ');
+  } catch (error) {
+    if (number === motionRequest) byId('motionStatus').textContent = error.message;
+  } finally {
+    if (number === motionRequest) byId('motionStep').disabled = false;
+  }
+});
+form.addEventListener('submit', async event => {
+  event.preventDefault();
+  if (selectedRoom()) return;
+  if (!anchorSelect.value || !targetSelect.value) return;
+  stopMotion();
+  clearRoute();
+  const number = requestNumber;
+  message('Rota hesaplanıyor…');
+  try {
+    const response = await fetch('/api/pilot/route', {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        anchor_id: anchorSelect.value, target_id: targetSelect.value,
+        elevator_only: byId('elevator').checked
+      })
+    });
+    const result = await response.json();
+    if (number !== requestNumber) return;
+    if (!response.ok) throw Error(result.error ?? 'Bu seçim için rota bulunamadı.');
+    route = result;
+    prepareReplay();
+    redrawRoute();
+    showInstructions();
+    message('Rota çizildi. Yürüyüşü oynatarak yön okunu izleyebilirsiniz.');
+  } catch (error) {
+    if (number === requestNumber) message(error.message, true);
+  }
+});
+byId('showRoom').addEventListener('click', () => {
+  const room = selectedRoom();
+  if (!room) return;
+  stopMotion();
+  clearRoute();
+  shownRoom = room;
+  zoom = 2.5;
+  showFloor(room.floor_id);
+  mapFocus = room.xy;
+  applyView();
+  message(room.name + ' planda işaretlendi. Kapısına giden rota henüz kayıtlı değil.');
+});
+walk.addEventListener('click', () => {
+  if (animation !== null) {
+    pause();
+    byId('walkStatus').textContent = 'Simülasyon duraklatıldı.';
+    return;
+  }
+  if (!pieces.length) return;
+  if (pieceIndex === pieces.length - 1 && progress >= pieces[pieceIndex].duration) restartWalk();
+  setCursor(pieces[pieceIndex], Math.min(1, progress / pieces[pieceIndex].duration));
+  walk.textContent = 'Duraklat';
+  animation = requestAnimationFrame(tick);
+});
+reset.addEventListener('click', restartWalk);
+byId('zoomIn').addEventListener('click', () => changeZoom(Math.min(4, zoom * 1.4)));
+byId('zoomOut').addEventListener('click', () => changeZoom(Math.max(1, zoom / 1.4)));
+byId('zoomReset').addEventListener('click', () => changeZoom(1));
+function changeZoom(value) {
+  zoom = value;
+  if (zoom === 1) mapFocus = null;
+  redrawRoute();
+  redrawCursor();
+}
+svg.addEventListener('pointerdown', event => {
+  if (zoom <= 1 || event.button !== 0 || pan) return;
+  const view = svg.viewBox.baseVal;
+  const matrix = svg.getScreenCTM();
+  if (!matrix) return;
+  pan = {id: event.pointerId, x: event.clientX, y: event.clientY,
+    center: [view.x + view.width / 2, view.y + view.height / 2], scale: matrix.a};
+  if (animation !== null) {
+    pause();
+    byId('walkStatus').textContent = 'Simülasyon duraklatıldı.';
+  }
+  svg.setPointerCapture(pan.id);
+});
+svg.addEventListener('pointermove', event => {
+  if (pan?.id !== event.pointerId) return;
+  const floor = currentFloor();
+  const width = floor.width / zoom, height = floor.height / zoom;
+  mapFocus = [
+    Math.min(floor.width - width / 2, Math.max(width / 2, pan.center[0] - (event.clientX - pan.x) / pan.scale)),
+    Math.min(floor.height - height / 2, Math.max(height / 2, pan.center[1] - (event.clientY - pan.y) / pan.scale))
+  ];
+  applyView();
+});
+for (const event of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+  svg.addEventListener(event, () => { pan = null; });
+}
+async function load() {
+  try {
+    const response = await fetch('/api/pilot/model');
+    if (!response.ok) throw Error('Pilot verisi yüklenemedi.');
+    model = await response.json();
+    byId('building').textContent = model.building;
+    const qrAnchor = new URLSearchParams(location.search).get('anchor');
+    const validQr = model.anchors.some(item => String(item.id) === qrAnchor);
+    anchorSelect.replaceChildren(...model.anchors.map(item => option(item.id, item.name)));
+    if (validQr || model.anchors.some(item => String(item.id) === String(model.default_anchor))) {
+      anchorSelect.value = validQr ? qrAnchor : model.default_anchor;
+    }
+    filterTargets(model.default_target);
+    for (const floor of model.floors) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.dataset.floor = floor.id;
+      button.textContent = floor.name;
+      button.addEventListener('click', () => { zoom = 1; mapFocus = null; showFloor(floor.id); });
+      byId('floors').append(button);
+    }
+    function showAnchorFloor() {
+      const reference = model.anchors.find(item => String(item.id) === anchorSelect.value);
+      const anchorNode = reference ? node(reference.node_id) : null;
+      showFloor(anchorNode?.floor_id ?? model.floors[0]?.id);
+    }
+    search.addEventListener('input', () => {
+      const previousTarget = targetSelect.value;
+      filterTargets();
+      if (targetSelect.value !== previousTarget) {
+        stopMotion();
+        clearRoute();
+        message('');
+      }
+    });
+    anchorSelect.addEventListener('change', () => { stopMotion(); clearRoute(); showAnchorFloor(); updateTargetAction(); message(''); });
+    targetSelect.addEventListener('change', () => { stopMotion(); clearRoute(); updateTargetAction(); message(''); });
+    byId('elevator').addEventListener('change', () => { stopMotion(); clearRoute(); message(''); });
+    showAnchorFloor();
+    byId('motionStart').disabled = !anchorSelect.value;
+    if (validQr) message('Başlangıç noktası bağlantıdan seçildi.');
+    else if (qrAnchor) message('Bağlantıdaki başlangıç referansı bulunamadı.', true);
+    else message('Başlangıç ve hedefi seçerek rota çizin.');
+  } catch (error) {
+    message(error.message, true);
+  }
+}
+load();
+</script>
+</body>
+</html>

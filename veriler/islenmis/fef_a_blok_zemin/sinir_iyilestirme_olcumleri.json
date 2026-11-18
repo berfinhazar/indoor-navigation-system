@@ -1,0 +1,96 @@
+{
+  "surum": 3,
+  "eski_surum": 2,
+  "eski_istatistikler": {
+    "nodes": 121,
+    "edges": 118,
+    "uncertain_edges": 2,
+    "raster_checked_components": 11,
+    "door_candidates": 3,
+    "skeleton_pixels": 3191
+  },
+  "yeni_istatistikler": {
+    "nodes": 176,
+    "edges": 180,
+    "uncertain_edges": 2,
+    "raster_checked_components": 9,
+    "door_candidates": 3,
+    "skeleton_pixels": 4329
+  },
+  "yeni_ham_bilesenler": [
+    {
+      "dugum_sayisi": 156,
+      "kenar_sayisi": 166
+    },
+    {
+      "dugum_sayisi": 9,
+      "kenar_sayisi": 8
+    },
+    {
+      "dugum_sayisi": 3,
+      "kenar_sayisi": 2
+    },
+    {
+      "dugum_sayisi": 2,
+      "kenar_sayisi": 1
+    },
+    {
+      "dugum_sayisi": 2,
+      "kenar_sayisi": 1
+    },
+    {
+      "dugum_sayisi": 2,
+      "kenar_sayisi": 1
+    },
+    {
+      "dugum_sayisi": 2,
+      "kenar_sayisi": 1
+    }
+  ],
+  "yeni_rota_bilesenleri": [
+    {
+      "dugum_sayisi": 145,
+      "kenar_sayisi": 155
+    },
+    {
+      "dugum_sayisi": 9,
+      "kenar_sayisi": 8
+    },
+    {
+      "dugum_sayisi": 7,
+      "kenar_sayisi": 6
+    },
+    {
+      "dugum_sayisi": 4,
+      "kenar_sayisi": 3
+    },
+    {
+      "dugum_sayisi": 3,
+      "kenar_sayisi": 2
+    },
+    {
+      "dugum_sayisi": 2,
+      "kenar_sayisi": 1
+    },
+    {
+      "dugum_sayisi": 2,
+      "kenar_sayisi": 1
+    },
+    {
+      "dugum_sayisi": 2,
+      "kenar_sayisi": 1
+    },
+    {
+      "dugum_sayisi": 2,
+      "kenar_sayisi": 1
+    }
+  ],
+  "geri_kazanilan_aday_piksel": 32227,
+  "dislanan_aday_piksel": 2696,
+  "ana_kat_satir_araligi": [
+    6,
+    375
+  ],
+  "manuel_koordinat_kullanimi": "yalnizca mevcut sayfa kirpmasi; yeni sinir manuel cizilmedi",
+  "fiziksel_dogrulama": false
+}

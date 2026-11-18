@@ -1,0 +1,149 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kat Planı Atölyesi</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:14px system-ui;color:#20312f;background:#eef2ef}header{height:72px;background:#143d37;color:white;display:flex;align-items:center;justify-content:space-between;padding:0 24px}h1{font-size:21px;margin:0}header small{color:#b8d0c5}button,.file{border:1px solid #c6d2ca;border-radius:7px;background:white;color:#24473d;padding:9px 12px;cursor:pointer;font:inherit}button:hover,.file:hover{background:#e0ece5}button:disabled{opacity:.4;cursor:default}.primary{background:#c8ee8a;color:#183c2c;border-color:#c8ee8a}main{display:grid;grid-template-columns:minmax(0,1fr) 320px;height:calc(100vh - 72px)}section{display:flex;flex-direction:column;min-width:0}.toolbar{display:flex;gap:6px;flex-wrap:wrap;padding:12px;background:#fff;border-bottom:1px solid #d4ddd6}.toolbar button.active{background:#174d41;color:white}#canvas{flex:1;min-height:250px;background:radial-gradient(#ced9cf 1px,transparent 1px);background-size:18px 18px;touch-action:none;width:100%;cursor:crosshair}aside{background:#fff;padding:18px;overflow:auto;border-left:1px solid #d4ddd6}h2{font-size:15px;margin:12px 0}label{display:block;font-size:12px;color:#52645c;margin:8px 0}input,select{width:100%;padding:8px;border:1px solid #c8d4cb;border-radius:5px;color:#203c31;background:white}input[type=checkbox]{width:auto}.row{display:flex;gap:8px}.row>*{flex:1}.hint{font-size:12px;line-height:1.6;color:#617168}#status{padding:10px 16px;background:#f9fbf9;font-size:12px;min-height:38px}#list button{display:block;width:100%;text-align:left;margin:5px 0}#list button.selected{border:2px solid #184b3d}.legend{display:flex;gap:16px;padding:9px 16px;background:white;font-size:12px}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}.hidden{display:none}@media(max-width:800px){main{grid-template-columns:1fr;height:auto}#canvas{height:60vh;flex:none}aside{border:0}header{height:auto;min-height:72px;padding:12px;gap:8px;flex-wrap:wrap}}
+</style>
+<header><div><h1>Kat Planı Atölyesi</h1><small>Manuel doğrulama · bina ve kat bazında etiketleme</small> <a href="/navigasyon">Navigasyon pilotu</a></div><div class="row"><label class="file">Görsel yükle<input id="imageFile" type="file" accept="image/png,image/jpeg,image/webp" class="hidden"></label><label class="file">JSON aç<input id="jsonFile" type="file" accept=".json,application/json" class="hidden"></label><button id="save" class="primary">JSON kaydet</button></div></header>
+<main><section><div class="toolbar" id="tools"><button data-mode="select">Seç / kaydır</button><button data-mode="rectangle">Dikdörtgen oda</button><button data-mode="room">Oda çokgeni</button><button data-mode="corridor">Koridor çokgeni</button><button data-mode="line">Koridor çizgisi</button><button data-mode="door">Kapı noktası</button><button id="finish">Çizimi bitir ↵</button><button id="undo">Son noktayı geri al</button><button id="cancel">İptal Esc</button><button id="fit">Plana sığdır</button></div><svg id="canvas" aria-label="Kat planı çizim alanı" tabindex="0"><g id="camera"></g></svg><div class="legend"><span><i class="dot" style="background:#3687df"></i>Otomatik aday</span><span><i class="dot" style="background:#e49929"></i>Manuel / bekleyen</span><span><i class="dot" style="background:#218453"></i>Manuel doğrulanan</span></div><div id="status" role="status">Bir görsel yükleyerek başlayın veya sağdaki test örneğini açın.</div></section>
+<aside><h2>Plan bilgileri</h2><label>Ek bina planı<select id="ekBinaKat"><option value="">Kat seçin</option><option value="zemin_kat">Zemin</option><option value="kat_1">1. kat</option><option value="kat_2">2. kat</option></select></label><button id="ekBinaAc">Ek bina planını aç</button><div id="planRooms" class="hidden"><label>Plandaki oda<select id="planRoom"></select></label><button id="drawPlanRoom" type="button" disabled>Bu odayı etiketle</button><p class="hint">Listeden veya plandaki mavi noktadan oda seçin.</p></div><div class="row"><label>Bina<input id="building" placeholder="Örn. Mühendislik ek bina"></label><label>Kat<input id="floor" placeholder="Örn. Zemin"></label></div><p class="hint">Tekerlek: yakınlaştır · Boşluk + sürükle: kaydır. Çokgen/çizgi için tıklayın, ardından “Çizimi bitir”. Koordinatlar orijinal görsele göre saklanır.</p><hr><h2>Seçili işaret / yeni işaret</h2><label>Kimlik<input id="identity" placeholder="Otomatik verilir"></label><div class="row"><label>Oda numarası<input id="number" placeholder="024"></label><label>İsim<input id="name" placeholder="Laboratuvar"></label></div><label>Tür<select id="kind"><option value="room_candidate">Oda</option><option value="corridor_candidate">Koridor</option><option value="open_area">Açık alan</option><option value="stairs">Merdiven</option></select></label><div id="doorFields" class="hidden"><label>İlişkili oda / alan<select id="roomLink"></select></label><label>İlişkili koridor çokgeni<select id="corridorLink"></select></label></div><label><input type="checkbox" id="verified"> Plan üzerinde manuel doğruladım</label><p class="hint">Bu onay fiziksel genişliği veya graf geçişini doğrulamaz. Kapı yaklaşım geometrisi ayrıca denetlenmelidir.</p><div class="row"><button id="apply">Bilgileri uygula</button><button id="remove">Seçileni sil</button></div><h2>İşaretler <span id="count">0</span></h2><div id="list"></div><hr><button id="sample">FEF test örneğini aç</button><button id="reference">Graf referansını indir</button><button id="pilotSave">Oda etiketlerini navigasyona aktar</button><p class="hint">Kayıt bilgisayarınıza JSON indirir; görsel dosyanın içindedir. Eski deney dosyalarına yazılmaz. Henüz otomatik alan tespiti başlatılmaz; içeri alınan otomatik adaylar mavi görünür.</p></aside></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),svg=$('canvas'),camera=$('camera'),NS='http://www.w3.org/2000/svg';
+let doc=null,mode='select',draft=[],selected=null,zoom=1,pan={x:0,y:0},drag=null,space=false,dirty=false;
+let planRooms=[],planRoomId=null,rectangle=null;
+function message(t){$('status').textContent=t}function items(){return doc?[...doc.regions,...doc.corridor_lines,...doc.doors]:[]}function current(){return items().find(i=>i.id===selected)}
+function el(tag,attrs,parent=camera){let e=document.createElementNS(NS,tag);for(let [k,v]of Object.entries(attrs))e.setAttribute(k,v);parent.appendChild(e);return e}
+function transform(){camera.setAttribute('transform',`translate(${pan.x} ${pan.y}) scale(${zoom})`)}
+function fit(){if(!doc)return;zoom=Math.min(svg.clientWidth/doc.image.width,svg.clientHeight/doc.image.height)*.9;pan={x:(svg.clientWidth-doc.image.width*zoom)/2,y:(svg.clientHeight-doc.image.height*zoom)/2};render()}
+function point(e){let r=svg.getBoundingClientRect();return [(e.clientX-r.left-pan.x)/zoom,(e.clientY-r.top-pan.y)/zoom].map(Math.round)}
+function color(i){return i.verification_status==='verified'?'#218453':i.provenance==='automatic'?'#3687df':'#e49929'}
+function render(){camera.replaceChildren();if(!doc)return;el('image',{href:doc.image.data_url,width:doc.image.width,height:doc.image.height});for(const room of visiblePlanRooms()){
+ const [x,y]=room.xy,active=room.id===planRoomId;
+ const marker=el('circle',{cx:x,cy:y,r:(active?8:5)/zoom,fill:active?'#00519e':'#3687df',stroke:'white','stroke-width':1.4/zoom,'data-plan-room':room.id,cursor:'pointer'});
+ el('title',{},marker).textContent=room.room_number;
+ if(active)el('text',{x:x+10/zoom,y:y-9/zoom,fill:'#00519e','font-size':14/zoom,'paint-order':'stroke',stroke:'white','stroke-width':3/zoom,'data-plan-room':room.id}).textContent=room.room_number;
+ }for(let i of items()){
+ let c=color(i),attrs={stroke:c,'stroke-width':(i.id===selected?4:2)/zoom,fill:'none','data-id':i.id};let shape;
+ if(i.polygon)shape=el('polygon',{...attrs,points:i.polygon.map(p=>p.join(',')).join(' '),fill:c+'28'});
+ else if(i.polyline)shape=el('polyline',{...attrs,points:i.polyline.map(p=>p.join(',')).join(' ')});
+ else shape=el('circle',{...attrs,cx:i.xy[0],cy:i.xy[1],r:6/zoom,fill:c+'55'});
+ let p=i.xy||i.polygon?.[0]||i.polyline[0];let label=el('text',{x:p[0]+8/zoom,y:p[1]-7/zoom,fill:c,'font-size':12/zoom,'paint-order':'stroke',stroke:'white','stroke-width':2/zoom,'data-id':i.id});label.textContent=[i.number,i.name].filter(Boolean).join(' · ')||i.id;
+ if(i.id===selected){let pts=i.polygon||i.polyline||(i.xy?[i.xy]:[]);pts.forEach((p,index)=>el('circle',{cx:p[0],cy:p[1],r:4/zoom,fill:'white',stroke:c,'stroke-width':2/zoom,'data-vertex':index,'data-id':i.id}))}
+ }if(rectangle){
+ const [a,b]=rectangle.points;
+ el('rect',{x:Math.min(a[0],b[0]),y:Math.min(a[1],b[1]),width:Math.abs(a[0]-b[0]),height:Math.abs(a[1]-b[1]),fill:'#3687df28',stroke:'#3687df','stroke-width':2/zoom,'pointer-events':'none'});
+ }if(draft.length){el('polyline',{points:draft.map(p=>p.join(',')).join(' '),fill:'none',stroke:'#184b3d','stroke-width':2/zoom});for(let p of draft)el('circle',{cx:p[0],cy:p[1],r:3/zoom,fill:'#184b3d'})}transform();list()}
+function list(){let list=$('list');list.replaceChildren();$('count').textContent=items().length;for(let i of items()){let b=document.createElement('button');b.textContent=`${i.verification_status==='verified'?'✓':'○'} ${i.number||i.id} · ${i.name|| (i.xy?'Kapı':i.polyline?'Koridor çizgisi':'Bölge')}`;b.className=i.id===selected?'selected':'';b.onclick=()=>select(i.id);list.appendChild(b)}}
+function options(id,values,value){let select=$(id);select.replaceChildren();let blank=document.createElement('option');blank.value='';blank.textContent='Eşleştirilmedi';select.appendChild(blank);for(let r of values){let o=document.createElement('option');o.value=r.id;o.textContent=r.number?`${r.number} · ${r.id}`:r.id;select.appendChild(o)}select.value=value||''}
+function form(){let i=current();$('identity').value=i?.id||'';$('number').value=i?.number||'';$('name').value=i?.name||'';$('kind').value=i?.type||'room_candidate';$('verified').checked=i?.verification_status==='verified';$('doorFields').classList.toggle('hidden',!(i?.xy||mode==='door'));$('kind').disabled=!!i?.xy||!!i?.polyline;options('roomLink',doc?doc.regions.filter(r=>r.type!=='corridor_candidate'):[],i?.regions?.[0]);options('corridorLink',doc?doc.regions.filter(r=>r.type==='corridor_candidate'):[],i?.regions?.[1])}
+function select(id){planRoomId=null;syncPlanRoomList();selected=id;form();render()}
+function roomKey(number){return (number||'').toLocaleLowerCase('tr').replace(/[^a-z0-9]/g,'')}
+function visiblePlanRooms(){
+ const tagged=new Set((doc?.regions||[]).filter(i=>i.type==='room_candidate').map(i=>roomKey(i.number)));
+ return planRooms.filter(room=>!tagged.has(roomKey(room.room_number)));
+}
+function syncPlanRoomList(){
+ const entries=visiblePlanRooms();
+ $('planRooms').classList.toggle('hidden',entries.length===0);
+ const menu=$('planRoom');
+ menu.replaceChildren();
+ for(const [value,label] of [['','Oda numarası seçin'],...entries.map(room=>[room.id,room.room_number])]){
+  const option=document.createElement('option');option.value=value;option.textContent=label;menu.appendChild(option);
+ }
+ menu.value=planRoomId||'';
+ $('drawPlanRoom').disabled=!menu.value;
+}
+function selectPlanRoom(id, focus=false){
+ const room=visiblePlanRooms().find(item=>item.id===id);
+ if(!room || draft.length)return;
+ setMode('select');
+ planRoomId=id;
+ syncPlanRoomList();
+ if(focus){
+  zoom=Math.max(zoom,1);
+  pan={x:svg.clientWidth/2-room.xy[0]*zoom,y:svg.clientHeight/2-room.xy[1]*zoom};
+ }
+ render();
+ message(room.room_number+' seçildi. Odanın sınırlarını çizmek için “Bu odayı etiketle” düğmesini kullanın.');
+}
+$('planRoom').onchange=()=>selectPlanRoom($('planRoom').value,true);
+$('drawPlanRoom').onclick=()=>{
+ const room=visiblePlanRooms().find(item=>item.id===planRoomId);
+ if(!room)return;
+ setMode('rectangle');
+ $('number').value=room.room_number;
+ message(room.room_number+' için dikdörtgeni odanın üzerine sürükleyin.');
+};
+function setMode(m){mode=m;draft=[];rectangle=null;selected=null;for(let b of document.querySelectorAll('[data-mode]'))b.classList.toggle('active',b.dataset.mode===m);form();render()}
+function metadata(){return {building:$('building').value,floor:$('floor').value,number:$('number').value.trim(),name:$('name').value.trim(),verification_status:$('verified').checked?'verified':'pending_review',provenance:$('verified').checked?'manual_verification':'manual_reference'}}
+function nextId(prefix){let n=1;while(items().some(i=>i.id===prefix+n))n++;return prefix+n}
+function create(geometry){let id=$('identity').value.trim()||nextId(mode==='door'?'kapi_':['room','rectangle'].includes(mode)?'oda_':'koridor_');if(items().some(i=>i.id===id)){message('Kimlik zaten var; farklı kimlik yazın.');return false}let item={id,...metadata(),...geometry};if(item.xy){item.regions=[];doc.doors.push(item)}else if(item.polyline){item.type='corridor_candidate';doc.corridor_lines.push(item)}else{item.type=['room','rectangle'].includes(mode)?$('kind').value:'corridor_candidate';doc.regions.push(item)}dirty=true;selected=id;draft=[];planRoomId=null;syncPlanRoomList();form();render();message('İşaret eklendi. Bilgileri düzenleyip uygulayabilirsiniz.');return true}
+function finish(){if(!doc)return;let min=mode==='line'?2:3;if(!['line','room','corridor'].includes(mode)||draft.length<min){message('Çizgi için en az 2, çokgen için en az 3 nokta gerekli.');return}create(mode==='line'?{polyline:[...draft]}:{polygon:[...draft]})}
+async function validate(document){let r=await fetch('/api/validate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(document)});let v=await r.json();if(!r.ok)throw Error(v.error||'Doğrulama başarısız');return v}
+function sync(){doc.building=$('building').value;doc.floor=$('floor').value;for(let i of items()){i.building=doc.building;i.floor=doc.floor}}
+function download(data,name){let url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));let a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+async function load(value, catalogue=[]){await validate(value);doc=value;planRooms=catalogue;planRoomId=null;syncPlanRoomList();draft=[];selected=null;$('building').value=doc.building;$('floor').value=doc.floor;dirty=false;form();fit();message('Plan ve etiketler açıldı. Bina ve kat bilgilerini kontrol edin.')}
+function replaceOK(){return !dirty||confirm('Kaydedilmemiş değişiklikler var. Yeni belge açılsın mı?')}
+$('imageFile').onchange=async e=>{try{let f=e.target.files[0];if(!f||!replaceOK())return;if(f.size>25000000)throw Error('Görsel 25 MB altında olmalı.');let url=await new Promise((res,rej)=>{let r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(f)});let img=new Image();await new Promise((res,rej)=>{img.onload=res;img.onerror=()=>rej(Error('Görsel açılamadı'));img.src=url});await load({schema_version:1,building:'',floor:'',image:{name:f.name,width:img.naturalWidth,height:img.naturalHeight,data_url:url},regions:[],doors:[],corridor_lines:[]});dirty=true}catch(err){message(err.message)}finally{e.target.value=''}};
+$('jsonFile').onchange=async e=>{try{let f=e.target.files[0];if(f&&replaceOK())await load(JSON.parse(await f.text()))}catch(err){message(err.message)}finally{e.target.value=''}};
+$('ekBinaAc').onclick=async()=>{
+  const kat=$('ekBinaKat').value;
+  if(!kat){message('Önce kat seçin');return}
+  if(!replaceOK())return;
+  try{
+    const [response,index]=await Promise.all([
+      fetch('/api/ek-bina/'+encodeURIComponent(kat)),fetch('/api/pilot/model')
+    ]);
+    if(!response.ok)throw Error('Ek bina planı açılamadı');
+    if(!index.ok)throw Error('Oda listesi yüklenemedi.');
+    const model=await index.json();
+    const catalogue=[...model.rooms,...model.targets.filter(item=>item.room_xy).map(item=>({
+      ...item,xy:item.room_xy,floor_id:model.nodes.find(node=>node.id===item.node_id)?.floor_id
+    }))].filter(room=>room.floor_id===kat);
+    await load(await response.json(),catalogue);
+  }catch(e){message(e.message)}
+};
+$('sample').onclick=async()=>{try{if(replaceOK()){let r=await fetch('/api/sample');if(!r.ok)throw Error('Test örneği açılamadı');await load(await r.json())}}catch(e){message(e.message)}};
+$('save').onclick=async()=>{try{if(!doc)throw Error('Önce bir plan açın');if(draft.length)throw Error('Önce çizimi bitirin veya iptal edin');sync();await validate(doc);download(doc,'kat_plani_etiketleri.json');dirty=false;message('JSON indirildi. İndirme dosyasını saklayın.')}catch(e){message(e.message)}};
+$('pilotSave').onclick=async()=>{
+  try{
+    if(!doc || draft.length)throw Error('Önce ek bina planını açın ve çizimi tamamlayın.');
+    sync();
+    const kat={Zemin:'zemin_kat','1':'kat_1','2':'kat_2'}[doc.floor];
+    if(!kat || doc.building!=='Mühendislik Ek Binası')throw Error('Ek bina katlarından birini açın.');
+    const response=await fetch('/api/pilot/rooms/'+kat,{
+      method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(doc)
+    });
+    const result=await response.json();
+    if(!response.ok)throw Error(result.error || 'Oda etiketleri aktarılamadı.');
+    dirty=false;
+    message('Navigasyona aktarıldı: '+result.routable+' rota hedefi, '+result.located+' plan işareti.');
+  }catch(error){message(error.message)}
+};
+$('reference').onclick=async()=>{try{if(!doc)throw Error('Önce bir plan açın');sync();let r=await validate(doc);download(r.reference,'bolge_kapi_referansi.json');message('Referans indirildi. Çizgi koridorlara genişlik veya graf geçişi atanmadı.')}catch(e){message(e.message)}};
+$('apply').onclick=()=>{let i=current();if(!i)return message('Önce bir işaret seçin');let id=$('identity').value.trim();if(!id||items().some(j=>j!==i&&j.id===id))return message('Kimlik boş veya tekrarlanıyor');let old=i.id;let type=i.xy?null:i.polyline?'corridor_candidate':$('kind').value;let pair=i.xy?[$('roomLink').value,$('corridorLink').value]:[];if(i.xy&&pair.some(Boolean)&&!pair.every(Boolean))return message('Kapı için hem oda hem koridor seçin');for(let d of doc.doors)if(d.regions)d.regions=d.regions.map(r=>r===old?id:r);let source=i.provenance;Object.assign(i,metadata(),{id});if(source==='automatic')i.detection_provenance='automatic';if(!i.xy)i.type=type;else i.regions=pair.every(Boolean)?pair:[];selected=id;dirty=true;form();render();message('Bilgiler uygulandı. Kaydetmeyi unutmayın.')};
+$('remove').onclick=()=>{let i=current();if(!i)return;for(let k of ['regions','doors','corridor_lines'])doc[k]=doc[k].filter(j=>j!==i);for(let d of doc.doors)if(d.regions?.includes(i.id)){d.regions=[];d.verification_status='pending_review'}selected=null;dirty=true;form();render()};
+$('finish').onclick=finish;$('undo').onclick=()=>{draft.pop();render()};$('cancel').onclick=()=>{draft=[];rectangle=null;render()};$('fit').onclick=fit;for(let b of document.querySelectorAll('[data-mode]'))b.onclick=()=>setMode(b.dataset.mode);
+function planPoint(e){
+ const [x,y]=point(e);
+ return [Math.max(0,Math.min(doc.image.width-1,x)),Math.max(0,Math.min(doc.image.height-1,y))];
+}
+function finishRectangle(){
+ const [a,b]=rectangle.points;
+ rectangle=null;
+ const left=Math.min(a[0],b[0]),right=Math.max(a[0],b[0]);
+ const top=Math.min(a[1],b[1]),bottom=Math.max(a[1],b[1]);
+ if(right-left<2 || bottom-top<2){render();message('Odanın üzerine bir dikdörtgen sürükleyin.');return}
+ if(create({polygon:[[left,top],[right,top],[right,bottom],[left,bottom]]})){
+  const id=selected;
+  setMode('select');
+  select(id);
+  $('name').focus();
+  message('Oda seçildi. İsim alanına kişi adını yazıp Bilgileri uygula düğmesine basın.');
+ }
+}
+svg.onpointerdown=e=>{if(!doc)return;const room=e.target.getAttribute('data-plan-room');if(mode==='select'&&room&&!space&&e.button===0){selectPlanRoom(room);return}let p=point(e),id=e.target.getAttribute('data-id'),vertex=e.target.getAttribute('data-vertex');if(space||e.button===1||(mode==='select'&&!id)){drag={x:e.clientX,y:e.clientY,pan:{...pan}};svg.setPointerCapture(e.pointerId);return}if(mode==='select'&&id){select(id);if(vertex!==null){drag={vertex:Number(vertex)};svg.setPointerCapture(e.pointerId)}return}if(p[0]<0||p[1]<0||p[0]>=doc.image.width||p[1]>=doc.image.height)return;if(mode==='rectangle'&&e.button===0){rectangle={pointerId:e.pointerId,points:[p,p]};svg.setPointerCapture(e.pointerId);render();return}if(selected&&draft.length===0){selected=null;form()}if(mode==='door')create({xy:p});else if(['room','corridor','line'].includes(mode)){if(!draft.length||p.join()!=draft.at(-1).join())draft.push(p);render()}};
+svg.onpointermove=e=>{if(rectangle?.pointerId===e.pointerId){rectangle.points[1]=planPoint(e);render();return}if(!drag)return;if(drag.vertex!==undefined){let i=current(),p=point(e);p=[Math.max(0,Math.min(doc.image.width-1,p[0])),Math.max(0,Math.min(doc.image.height-1,p[1]))];if(i.xy)i.xy=p;else(i.polygon||i.polyline)[drag.vertex]=p;i.verification_status='pending_review';dirty=true;render()}else{pan={x:drag.pan.x+e.clientX-drag.x,y:drag.pan.y+e.clientY-drag.y};transform()}};
+svg.onpointerup=e=>{if(rectangle&&rectangle.pointerId===e?.pointerId){rectangle.points[1]=planPoint(e);finishRectangle();return}drag=null;if(current())form()};
+svg.onpointercancel=()=>{rectangle=null;drag=null;render();if(current())form()};svg.onwheel=e=>{if(!doc)return;e.preventDefault();let r=svg.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,f=e.deltaY<0?1.15:1/1.15,z=Math.max(.05,Math.min(30,zoom*f));pan={x:x-(x-pan.x)*z/zoom,y:y-(y-pan.y)*z/zoom};zoom=z;render()};
+window.addEventListener('keydown',e=>{if(['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName))return;if(e.code==='Space'){space=true;e.preventDefault()}if(e.key==='Enter')finish();if(e.key==='Escape'){draft=[];rectangle=null;render()}});window.addEventListener('keyup',e=>{if(e.code==='Space')space=false});window.addEventListener('blur',()=>{space=false;drag=null});window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});for(let id of ['building','floor'])$(id).oninput=()=>{dirty=true};new ResizeObserver(()=>{if(doc)transform()}).observe(svg);setMode('select');
+</script></html>

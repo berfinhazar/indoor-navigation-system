@@ -1,0 +1,1296 @@
+{
+  "raw_components": [
+    {
+      "id": "C1",
+      "node_count": 97,
+      "edge_count": 102,
+      "nodes": [
+        "a10",
+        "a100",
+        "a101",
+        "a102",
+        "a103",
+        "a104",
+        "a105",
+        "a106",
+        "a107",
+        "a108",
+        "a109",
+        "a110",
+        "a111",
+        "a112",
+        "a113",
+        "a114",
+        "a115",
+        "a116",
+        "a117",
+        "a118",
+        "a119",
+        "a12",
+        "a120",
+        "a13",
+        "a14",
+        "a15",
+        "a18",
+        "a19",
+        "a20",
+        "a21",
+        "a22",
+        "a23",
+        "a26",
+        "a27",
+        "a28",
+        "a31",
+        "a32",
+        "a33",
+        "a34",
+        "a35",
+        "a36",
+        "a38",
+        "a4",
+        "a40",
+        "a41",
+        "a42",
+        "a46",
+        "a48",
+        "a49",
+        "a50",
+        "a51",
+        "a52",
+        "a53",
+        "a54",
+        "a55",
+        "a56",
+        "a57",
+        "a58",
+        "a59",
+        "a6",
+        "a60",
+        "a63",
+        "a64",
+        "a65",
+        "a66",
+        "a67",
+        "a68",
+        "a69",
+        "a7",
+        "a70",
+        "a71",
+        "a72",
+        "a73",
+        "a75",
+        "a76",
+        "a77",
+        "a79",
+        "a8",
+        "a80",
+        "a82",
+        "a83",
+        "a84",
+        "a85",
+        "a86",
+        "a87",
+        "a88",
+        "a89",
+        "a9",
+        "a90",
+        "a91",
+        "a92",
+        "a94",
+        "a95",
+        "a96",
+        "a97",
+        "a98",
+        "a99"
+      ],
+      "edge_indices": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117
+      ],
+      "bbox": [
+        39,
+        25,
+        578,
+        288
+      ],
+      "deadends": [
+        "a10",
+        "a13",
+        "a15",
+        "a22",
+        "a31",
+        "a32",
+        "a34",
+        "a36",
+        "a4",
+        "a40",
+        "a42",
+        "a46",
+        "a49",
+        "a51",
+        "a6",
+        "a64",
+        "a7",
+        "a70",
+        "a72",
+        "a73",
+        "a8",
+        "a9"
+      ],
+      "isolated": []
+    },
+    {
+      "id": "C2",
+      "node_count": 9,
+      "edge_count": 8,
+      "nodes": [
+        "a17",
+        "a24",
+        "a25",
+        "a29",
+        "a3",
+        "a30",
+        "a74",
+        "a78",
+        "a81"
+      ],
+      "edge_indices": [
+        3,
+        4,
+        18,
+        19,
+        30,
+        31,
+        32,
+        45
+      ],
+      "bbox": [
+        359,
+        18,
+        435,
+        92
+      ],
+      "deadends": [
+        "a17",
+        "a24",
+        "a3",
+        "a30"
+      ],
+      "isolated": []
+    },
+    {
+      "id": "C3",
+      "node_count": 3,
+      "edge_count": 2,
+      "nodes": [
+        "a37",
+        "a39",
+        "a93"
+      ],
+      "edge_indices": [
+        54,
+        55
+      ],
+      "bbox": [
+        393,
+        115,
+        430,
+        123
+      ],
+      "deadends": [
+        "a37",
+        "a39"
+      ],
+      "isolated": []
+    },
+    {
+      "id": "C4",
+      "node_count": 2,
+      "edge_count": 1,
+      "nodes": [
+        "a0",
+        "a5"
+      ],
+      "edge_indices": [
+        0
+      ],
+      "bbox": [
+        366,
+        16,
+        370,
+        40
+      ],
+      "deadends": [
+        "a0",
+        "a5"
+      ],
+      "isolated": []
+    },
+    {
+      "id": "C5",
+      "node_count": 2,
+      "edge_count": 1,
+      "nodes": [
+        "a1",
+        "a11"
+      ],
+      "edge_indices": [
+        1
+      ],
+      "bbox": [
+        428,
+        16,
+        433,
+        48
+      ],
+      "deadends": [
+        "a1",
+        "a11"
+      ],
+      "isolated": []
+    },
+    {
+      "id": "C6",
+      "node_count": 2,
+      "edge_count": 1,
+      "nodes": [
+        "a16",
+        "a2"
+      ],
+      "edge_indices": [
+        2
+      ],
+      "bbox": [
+        389,
+        18,
+        389,
+        70
+      ],
+      "deadends": [
+        "a16",
+        "a2"
+      ],
+      "isolated": []
+    },
+    {
+      "id": "C7",
+      "node_count": 2,
+      "edge_count": 1,
+      "nodes": [
+        "a43",
+        "a47"
+      ],
+      "edge_indices": [
+        62
+      ],
+      "bbox": [
+        422,
+        147,
+        422,
+        161
+      ],
+      "deadends": [
+        "a43",
+        "a47"
+      ],
+      "isolated": []
+    },
+    {
+      "id": "C8",
+      "node_count": 2,
+      "edge_count": 1,
+      "nodes": [
+        "a44",
+        "a61"
+      ],
+      "edge_indices": [
+        63
+      ],
+      "bbox": [
+        13,
+        153,
+        15,
+        212
+      ],
+      "deadends": [
+        "a44",
+        "a61"
+      ],
+      "isolated": []
+    },
+    {
+      "id": "C9",
+      "node_count": 2,
+      "edge_count": 1,
+      "nodes": [
+        "a45",
+        "a62"
+      ],
+      "edge_indices": [
+        64
+      ],
+      "bbox": [
+        608,
+        153,
+        610,
+        212
+      ],
+      "deadends": [
+        "a45",
+        "a62"
+      ],
+      "isolated": []
+    }
+  ],
+  "routing_components": [
+    {
+      "id": "C1",
+      "node_count": 86,
+      "edge_count": 91,
+      "nodes": [
+        "a100",
+        "a101",
+        "a102",
+        "a103",
+        "a104",
+        "a105",
+        "a106",
+        "a107",
+        "a108",
+        "a109",
+        "a110",
+        "a111",
+        "a112",
+        "a113",
+        "a114",
+        "a115",
+        "a116",
+        "a117",
+        "a118",
+        "a119",
+        "a12",
+        "a120",
+        "a13",
+        "a18",
+        "a19",
+        "a20",
+        "a21",
+        "a22",
+        "a23",
+        "a28",
+        "a31",
+        "a32",
+        "a33",
+        "a35",
+        "a36",
+        "a38",
+        "a4",
+        "a40",
+        "a41",
+        "a42",
+        "a46",
+        "a48",
+        "a49",
+        "a50",
+        "a51",
+        "a52",
+        "a53",
+        "a54",
+        "a55",
+        "a56",
+        "a57",
+        "a58",
+        "a59",
+        "a6",
+        "a60",
+        "a63",
+        "a64",
+        "a65",
+        "a66",
+        "a67",
+        "a68",
+        "a69",
+        "a7",
+        "a70",
+        "a71",
+        "a72",
+        "a73",
+        "a75",
+        "a76",
+        "a77",
+        "a79",
+        "a80",
+        "a84",
+        "a87",
+        "a88",
+        "a89",
+        "a9",
+        "a90",
+        "a91",
+        "a92",
+        "a94",
+        "a95",
+        "a96",
+        "a97",
+        "a98",
+        "a99"
+      ],
+      "edge_indices": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        11,
+        12,
+        14,
+        15,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        36,
+        41,
+        42,
+        43,
+        44,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117
+      ],
+      "bbox": [
+        39,
+        25,
+        578,
+        288
+      ],
+      "deadends": [
+        "a13",
+        "a22",
+        "a31",
+        "a32",
+        "a36",
+        "a4",
+        "a40",
+        "a42",
+        "a46",
+        "a49",
+        "a51",
+        "a6",
+        "a64",
+        "a7",
+        "a70",
+        "a72",
+        "a73",
+        "a84",
+        "a9"
+      ],
+      "isolated": [],
+      "free_mask_labels": [
+        1
+      ],
+      "before_opening_labels": [
+        1
+      ],
+      "interpretation": "Ana aday ag; odalar ve koridorlar karisik. Alt koridor sinir kesimi nedeniyle yok."
+    },
+    {
+      "id": "C2",
+      "node_count": 9,
+      "edge_count": 8,
+      "nodes": [
+        "a17",
+        "a24",
+        "a25",
+        "a29",
+        "a3",
+        "a30",
+        "a74",
+        "a78",
+        "a81"
+      ],
+      "edge_indices": [
+        3,
+        4,
+        18,
+        19,
+        30,
+        31,
+        32,
+        45
+      ],
+      "bbox": [
+        359,
+        18,
+        435,
+        92
+      ],
+      "deadends": [
+        "a17",
+        "a24",
+        "a3",
+        "a30"
+      ],
+      "isolated": [],
+      "free_mask_labels": [
+        4
+      ],
+      "before_opening_labels": [
+        1
+      ],
+      "interpretation": "WC/renkli sembol cevresi: acma oncesi C1 ile ayni maske bileseni; morfolojik acma dar baglantiyi kesiyor."
+    },
+    {
+      "id": "C3",
+      "node_count": 7,
+      "edge_count": 6,
+      "nodes": [
+        "a14",
+        "a15",
+        "a26",
+        "a8",
+        "a82",
+        "a83",
+        "a85"
+      ],
+      "edge_indices": [
+        10,
+        16,
+        17,
+        33,
+        34,
+        37
+      ],
+      "bbox": [
+        468,
+        45,
+        513,
+        122
+      ],
+      "deadends": [
+        "a15",
+        "a8",
+        "a83",
+        "a85"
+      ],
+      "isolated": [],
+      "free_mask_labels": [
+        1
+      ],
+      "before_opening_labels": [
+        1
+      ],
+      "interpretation": "026 sol bolum; D3 belirsiz kenar filtresi ayiriyor."
+    },
+    {
+      "id": "C4",
+      "node_count": 4,
+      "edge_count": 3,
+      "nodes": [
+        "a10",
+        "a27",
+        "a34",
+        "a86"
+      ],
+      "edge_indices": [
+        13,
+        39,
+        40
+      ],
+      "bbox": [
+        543,
+        47,
+        575,
+        115
+      ],
+      "deadends": [
+        "a10",
+        "a34",
+        "a86"
+      ],
+      "isolated": [],
+      "free_mask_labels": [
+        1
+      ],
+      "before_opening_labels": [
+        1
+      ],
+      "interpretation": "026 sag bolum; D1 bosluguna dokunan D1-D2 yatay kenar filtresi ayiriyor."
+    },
+    {
+      "id": "C5",
+      "node_count": 3,
+      "edge_count": 2,
+      "nodes": [
+        "a37",
+        "a39",
+        "a93"
+      ],
+      "edge_indices": [
+        54,
+        55
+      ],
+      "bbox": [
+        393,
+        115,
+        430,
+        123
+      ],
+      "deadends": [
+        "a37",
+        "a39"
+      ],
+      "isolated": [],
+      "free_mask_labels": [
+        6
+      ],
+      "before_opening_labels": [
+        5
+      ],
+      "interpretation": "Elektrik sembolu/duvar arasindaki ince bolge; acma oncesinde de ayri. Fiziksel gecis islevi belirsiz."
+    },
+    {
+      "id": "C6",
+      "node_count": 2,
+      "edge_count": 1,
+      "nodes": [
+        "a0",
+        "a5"
+      ],
+      "edge_indices": [
+        0
+      ],
+      "bbox": [
+        366,
+        16,
+        370,
+        40
+      ],
+      "deadends": [
+        "a0",
+        "a5"
+      ],
+      "isolated": [],
+      "free_mask_labels": [
+        2
+      ],
+      "before_opening_labels": [
+        1
+      ],
+      "interpretation": "WC bolmesi: acma oncesi C1 ile ayni bilesen; dar/ortulu gecis acmada kayboluyor."
+    },
+    {
+      "id": "C7",
+      "node_count": 2,
+      "edge_count": 1,
+      "nodes": [
+        "a1",
+        "a11"
+      ],
+      "edge_indices": [
+        1
+      ],
+      "bbox": [
+        428,
+        16,
+        433,
+        48
+      ],
+      "deadends": [
+        "a1",
+        "a11"
+      ],
+      "isolated": [],
+      "free_mask_labels": [
+        5
+      ],
+      "before_opening_labels": [
+        1
+      ],
+      "interpretation": "WC bolmesi: acma oncesi C1 ile ayni bilesen; dar/ortulu gecis acmada kayboluyor."
+    },
+    {
+      "id": "C8",
+      "node_count": 2,
+      "edge_count": 1,
+      "nodes": [
+        "a16",
+        "a2"
+      ],
+      "edge_indices": [
+        2
+      ],
+      "bbox": [
+        389,
+        18,
+        389,
+        70
+      ],
+      "deadends": [
+        "a16",
+        "a2"
+      ],
+      "isolated": [],
+      "free_mask_labels": [
+        3
+      ],
+      "before_opening_labels": [
+        1
+      ],
+      "interpretation": "WC bolmesi: acma oncesi C1 ile ayni bilesen; dar/ortulu gecis acmada kayboluyor."
+    },
+    {
+      "id": "C9",
+      "node_count": 2,
+      "edge_count": 1,
+      "nodes": [
+        "a43",
+        "a47"
+      ],
+      "edge_indices": [
+        62
+      ],
+      "bbox": [
+        422,
+        147,
+        422,
+        161
+      ],
+      "deadends": [
+        "a43",
+        "a47"
+      ],
+      "isolated": [],
+      "free_mask_labels": [
+        7
+      ],
+      "before_opening_labels": [
+        1
+      ],
+      "interpretation": "Uyari sembolu/kolon yaninda ince ada; acma oncesi C1 ile ayni bilesen, morfoloji ayiriyor."
+    },
+    {
+      "id": "C10",
+      "node_count": 2,
+      "edge_count": 1,
+      "nodes": [
+        "a44",
+        "a61"
+      ],
+      "edge_indices": [
+        63
+      ],
+      "bbox": [
+        13,
+        153,
+        15,
+        212
+      ],
+      "deadends": [
+        "a44",
+        "a61"
+      ],
+      "isolated": [],
+      "free_mask_labels": [
+        8
+      ],
+      "before_opening_labels": [
+        7
+      ],
+      "interpretation": "Sol dis duvar girintisinde dis alan: disbukey zarf kaynakli yanlis pozitif."
+    },
+    {
+      "id": "C11",
+      "node_count": 2,
+      "edge_count": 1,
+      "nodes": [
+        "a45",
+        "a62"
+      ],
+      "edge_indices": [
+        64
+      ],
+      "bbox": [
+        608,
+        153,
+        610,
+        212
+      ],
+      "deadends": [
+        "a45",
+        "a62"
+      ],
+      "isolated": [],
+      "free_mask_labels": [
+        9
+      ],
+      "before_opening_labels": [
+        8
+      ],
+      "interpretation": "Sag dis duvar girintisinde dis alan: disbukey zarf kaynakli yanlis pozitif."
+    }
+  ],
+  "raw_deadend_count": 40,
+  "routing_deadend_count": 44,
+  "isolated_nodes": [],
+  "short_edges_under_10_pixels": [
+    {
+      "index": 14,
+      "source": "a12",
+      "target": "a13",
+      "weight": 2.0,
+      "terminal": true
+    },
+    {
+      "index": 16,
+      "source": "a14",
+      "target": "a15",
+      "weight": 2.0,
+      "terminal": true
+    },
+    {
+      "index": 19,
+      "source": "a78",
+      "target": "a25",
+      "weight": 8.82842712474619,
+      "terminal": false
+    },
+    {
+      "index": 31,
+      "source": "a25",
+      "target": "a81",
+      "weight": 5.656854249492381,
+      "terminal": false
+    },
+    {
+      "index": 44,
+      "source": "a28",
+      "target": "a31",
+      "weight": 9.0,
+      "terminal": true
+    },
+    {
+      "index": 45,
+      "source": "a29",
+      "target": "a30",
+      "weight": 9.414213562373096,
+      "terminal": true
+    },
+    {
+      "index": 46,
+      "source": "a32",
+      "target": "a33",
+      "weight": 2.0,
+      "terminal": true
+    },
+    {
+      "index": 58,
+      "source": "a38",
+      "target": "a40",
+      "weight": 5.414213562373095,
+      "terminal": true
+    },
+    {
+      "index": 68,
+      "source": "a97",
+      "target": "a98",
+      "weight": 8.65685424949238,
+      "terminal": false
+    },
+    {
+      "index": 73,
+      "source": "a50",
+      "target": "a51",
+      "weight": 2.0,
+      "terminal": true
+    },
+    {
+      "index": 74,
+      "source": "a50",
+      "target": "a56",
+      "weight": 8.0,
+      "terminal": false
+    },
+    {
+      "index": 89,
+      "source": "a56",
+      "target": "a59",
+      "weight": 1.0,
+      "terminal": false
+    },
+    {
+      "index": 94,
+      "source": "a58",
+      "target": "a59",
+      "weight": 2.0,
+      "terminal": false
+    },
+    {
+      "index": 101,
+      "source": "a64",
+      "target": "a65",
+      "weight": 4.414213562373095,
+      "terminal": true
+    },
+    {
+      "index": 109,
+      "source": "a66",
+      "target": "a67",
+      "weight": 1.0,
+      "terminal": false
+    },
+    {
+      "index": 110,
+      "source": "a67",
+      "target": "a117",
+      "weight": 8.82842712474619,
+      "terminal": false
+    }
+  ],
+  "invalid_mask_nodes": [],
+  "invalid_segments": [],
+  "invalid_weights": [],
+  "endpoint_errors": [],
+  "scenarios": [
+    {
+      "id": "T1",
+      "start": "a41",
+      "goal": "a60",
+      "start_xy": [
+        311,
+        141
+      ],
+      "goal_xy": [
+        311,
+        199
+      ],
+      "interpretation": "Ayni merkez koridor: maskede basarili; saha dogrulamasi degil.",
+      "path": [
+        "a41",
+        "a48",
+        "a54",
+        "a60"
+      ],
+      "distance": 60.485281374238575,
+      "status": "raster_route_only",
+      "units": "crop_pixel",
+      "edge_indices": [
+        59,
+        71,
+        84
+      ]
+    },
+    {
+      "id": "T2",
+      "start": "a48",
+      "goal": "a69",
+      "start_xy": [
+        311,
+        164
+      ],
+      "goal_xy": [
+        485,
+        266
+      ],
+      "interpretation": "Merkezden dogu yatay koridor adayina gecis; geometrik aday rota.",
+      "path": [
+        "a48",
+        "a54",
+        "a55",
+        "a105",
+        "a106",
+        "a63",
+        "a68",
+        "a69"
+      ],
+      "distance": 253.29646455628165,
+      "status": "raster_route_only",
+      "units": "crop_pixel",
+      "edge_indices": [
+        71,
+        83,
+        85,
+        86,
+        87,
+        100,
+        116
+      ]
+    },
+    {
+      "id": "T3",
+      "start": "a83",
+      "goal": "a84",
+      "start_xy": [
+        468,
+        122
+      ],
+      "goal_xy": [
+        468,
+        156
+      ],
+      "interpretation": "D3 kapisi gerektiren gecis; belirsiz kenar dislandigi icin rota yok.",
+      "status": "no_route",
+      "reason": "No reviewed route between endpoints",
+      "path": []
+    },
+    {
+      "id": "T4",
+      "start": "a85",
+      "goal": "a86",
+      "start_xy": [
+        513,
+        115
+      ],
+      "goal_xy": [
+        543,
+        115
+      ],
+      "interpretation": "D1 bolgesi yatay gecis; belirsiz kenar dislandigi icin rota yok.",
+      "status": "no_route",
+      "reason": "No reviewed route between endpoints",
+      "path": []
+    },
+    {
+      "id": "T5",
+      "start": "a48",
+      "goal": "a24",
+      "start_xy": [
+        311,
+        164
+      ],
+      "goal_xy": [
+        369,
+        81
+      ],
+      "interpretation": "WC bolgesine gecis; acma kaynakli maske kopuklugu.",
+      "status": "no_route",
+      "reason": "No reviewed route between endpoints",
+      "path": []
+    },
+    {
+      "id": "T6",
+      "start": "a44",
+      "goal": "a61",
+      "start_xy": [
+        15,
+        153
+      ],
+      "goal_xy": [
+        13,
+        212
+      ],
+      "interpretation": "Matematiksel rota var ancak bina disi yanlis pozitif; navigasyonda reddedilmeli.",
+      "path": [
+        "a44",
+        "a61"
+      ],
+      "distance": 59.828427124746185,
+      "status": "raster_route_only",
+      "units": "crop_pixel",
+      "edge_indices": [
+        63
+      ]
+    }
+  ],
+  "mask_pre_opening_components": 17,
+  "mask_post_opening_components": 9,
+  "perimeter_rows": [
+    6,
+    304
+  ],
+  "physical_accuracy": "not established: no independent labelled ground truth",
+  "preserved_sha256": {
+    "proje_gelistirme_plani.md": "211d88d227dfba872faf2664aeb850357608aa2f08209a32e60b223dc4097c38",
+    "AGENTS.md": "62ad03e05db5cb99b91254bb85191b72c1baecb7a20a87c785376e717d998d5b",
+    "betikler/kat_plani_deneyi.py": "84145c5c1ea365d8bf4fc3fdea98cb86c93de34ee145cac57adfdd873a56633d",
+    "testler/test_kat_plani.py": "57664616437b9dec8035db9e1937bb9e4866385dd26773121643144272c2abfb",
+    "veriler/kaynak_kat_planlari/fef_a_blok_zemin_tahliye_plani.pdf": "9b153d7176d3dd915130a8245b477f70a28dd40d80168b9c1e79870bb1c56ede",
+    "veriler/kaynak_kat_planlari/fef_a_blok_zemin_manuel_inceleme.json": "775c21988d7e794d12b9d7a3010319b6f0f2f0724487a73df6c7e0d4e4e6c98c",
+    "veriler/islenmis/fef_a_blok_zemin/pdf_ilk_sayfa.png": "ddc8703edcaf86e83b6ab5fd356794256249ef230fd09387b35c2c3c6bc79485",
+    "veriler/islenmis/fef_a_blok_zemin/kirpilmis_kat_plani.png": "44f906b3b0bfe3e126340cf8709873603b9f51876b274a3783718cc28a6ee1e3",
+    "veriler/islenmis/fef_a_blok_zemin/koyu_engel_maskesi.png": "9cc8b1b700acedcb293571352bf91405fda45d96f7a9989111fcd4b9d2ec6555",
+    "veriler/islenmis/fef_a_blok_zemin/manuel_bolgelerde_gecis_adaylari.png": "6a31ba08127a33b93c0f9d4703509847d179de3b39666db8b30448b4117c6227",
+    "veriler/islenmis/fef_a_blok_zemin/manuel_navigasyon_grafi.json": "ef085904895ac856ddd348522d82e48f150dce8d29501c53219bff9414a222a0",
+    "veriler/islenmis/fef_a_blok_zemin/manuel_rota.json": "6d7b0fc473f6f6f1d3232fd34c8ff5043d181d33323e1b2dd354ecc25ba87382",
+    "veriler/islenmis/fef_a_blok_zemin/manuel_rota.png": "d2e9a99e48fcf318a14c3248c7392ef028aeea9d664850cca140cbf3ecbe9994",
+    "veriler/islenmis/fef_a_blok_zemin/manuel_rota_tam_sayfa.png": "8d35d0b5e259df6ec9fe6aaf3b5df117028d2fd004f5b0a21289a9d3fb09fc83",
+    "veriler/islenmis/fef_a_blok_zemin/deney_yontemleri.md": "46b123681718b1803b0cb2f7346d6fcf840243b16386c18a677da3f978423116",
+    "veriler/islenmis/fef_a_blok_zemin/otomatik_graf_ve_rota.png": "d86494063ecca2d9243c4fed3371898501cc2cbb25a282e54ced035f9166c0d1",
+    "veriler/islenmis/fef_a_blok_zemin/otomatik_algilama_katmanlari.png": "99a84bb5b40004febab3010b4adb9285a2037d2af3ad35189cd9e2c39291b625",
+    "veriler/islenmis/fef_a_blok_zemin/otomatik_yurunebilir_alan_adaylari.png": "05e7eeeab3e8fcd6866ba38c586ef19d541fc8051756b4a83c3441546ac44bd1",
+    "veriler/islenmis/fef_a_blok_zemin/otomatik_navigasyon_grafi.json": "f8ba1e07cc9afadc3ca5213cf0c976c923fded492d76cdc1c49b7947cf114daa",
+    "veriler/islenmis/fef_a_blok_zemin/otomatik_rota.json": "b8d69fc0e8998a88fee4ca5f6f34cf8c4c25a869f8d0f72d0276bfd019fb981d",
+    "sunucu/uygulama/algoritmalar/en_kisa_yol.py": "47c0b036da4ec75c56cd36db814cc6778158b29b1cb575aa6c7229065e3e4d84",
+    "sunucu/uygulama/kat_planlari/goruntu_isleme.py": "16c40bc2be45d9bd24b53cc68888f3776fefc4932b759bb285c20d5330f1f15c"
+  }
+}

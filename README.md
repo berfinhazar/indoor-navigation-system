@@ -1,0 +1,102 @@
+# Kat Planı Tabanlı Donanımsız Kapalı Alan Navigasyon Sistemi
+
+Balıkesir Üniversitesi Bilgisayar Mühendisliği bitirme projesi. Amaç, ek konumlandırma donanımı kurmadan kat planı ve telefon sensörleriyle kapalı alan navigasyonu sağlamaktır. Mühendislik Ek Binası için tarayıcıda çalışan katlar arası navigasyon pilotu ve adım verisini işleyen Python konum prototipi vardır. Flutter prototipinde iPhone için QR başlangıcı, adım ve yön sensörü köprüsü eklendi. Cihaz üzerinde derleme ve saha doğrulaması bekliyor.
+
+## Flutter konum takibi
+
+[Flutter prototipi ve iPhone 13 deneyi](mobil/README.md). QR koddan kat ve başlangıç noktasını yükler. Adım ve yön değişimine göre kat planında tahmini konumu ve yürüyüş izini gösterir.
+
+## Ek bina navigasyon pilotu
+
+```sh
+/opt/anaconda3/bin/python betikler/kat_plani_etiketleme.py
+```
+
+Tarayıcıdan [Navigasyon pilotu](http://127.0.0.1:8765/navigasyon) sayfasını açın. Zemin referansından ikinci kat örnek hedefine rota oluşturun. Katları ayrı ayrı görüntüleyebilir ve okla yürüyüşü oynatabilirsiniz. `?anchor=zemin_demo` adres parametresi, başlangıç referansını bağlantıdan yüklemek için kullanılabilir. Konumu ayrı denemek için **Adım ve yön deneyi** bölümünü açın, **Referanstan başlat** düğmesine basın ve bir yön ile adım uzunluğu girin.
+
+Pilot, üç gerçek taramaya çizilen saha onayı bekleyen örnek bağlantıları kullanır. Koridor ve merdiven adayları, hedef konumları ve 20 piksel/metre ölçeği deney girdisidir. Asansör seçeneği, modelde asansör bağlantısı bulunmadığı sürece katlar arası rota vermeyecektir. Rota oynatımı simüle edilir. Adım servisi verilen konuma, harita yönüne ve adım uzunluğuna göre yeni koordinat üretir. Gerçek hedef oda, ölçülmüş ölçek, QR kurulumu ve iPhone saha yürüyüşü ayrıca doğrulanacaktır.
+
+**Oda arama ve rota:** `G-6101` ve `H-7210` kapıları pilot rotaya bağlıdır. `H72-10` gibi tire veya boşluk farkları oda numarası aramasını etkilemez. Taramadan okunup eklenen diğer numaralar, kapı bağlantıları oluşturulana kadar planda işaretlenir.
+
+**Yeni oda ekleme:** [Etiketleyicide](http://127.0.0.1:8765/) ek bina katını açın. Numarası katalogda olan bir odayı mavi noktadan veya **Plandaki oda** listesinden seçin. **Bu odayı etiketle** düğmesi numarayı çizim formuna taşır. Odayı, yürünebilir koridor çokgenini ve kapı açıklığının koridor tarafındaki noktayı çizin. Kapıyı oda ve koridorla eşleştirin, kontrol ettiğiniz üç işarette **Plan üzerinde manuel doğruladım** seçeneğini uygulayın. **Oda etiketlerini navigasyona aktar** düğmesi kat etiketlerini kaydeder. Bir kapının rota hedefi olması için kapıdan mevcut rota ağına çizilen bağlantının tamamı o eşleştirilmiş koridor çokgeninde kalmalıdır. Diğer etiketler aramada harita işareti olarak görünür.
+
+```sh
+/opt/anaconda3/bin/python -m unittest testler.test_pilot_api testler.test_pilot_rota testler.test_pdr -v
+```
+
+Yeni: [Engel mesafesi ve doğrulama kontrollü graf raporu](veriler/islenmis/fef_a_blok_zemin/iyilestirilmis_graf_raporu.md). Önceki sonuçlar korunmuştur.
+
+Yeni: [Manuel oda–kapı–koridor referans modeli](veriler/islenmis/fef_a_blok_zemin/oda_kapi_koridor_raporu.md). Çalıştırma: `/opt/anaconda3/bin/python betikler/kat_plani_deneyi.py --regions`.
+
+## Nereden başlamalı?
+
+- [Geliştirme planı ve araştırılan yöntemler](proje_gelistirme_plani.md)
+- [Proje yönergeleri](AGENTS.md)
+- [Güncel kat planı deneyi ve kısıtları](veriler/islenmis/fef_a_blok_zemin/deney_yontemleri.md)
+- [Sınır düzeltmesinin sonuçları](veriler/islenmis/fef_a_blok_zemin/sinir_iyilestirme_raporu.md)
+- [Eski → yeni dosya isimleri tablosu](dosya_adlandirma_tablosu.md)
+- [Güncel plan üzerinde otomatik graf ve rota](veriler/islenmis/fef_a_blok_zemin/otomatik_graf_ve_rota.png)
+- [Önceki sürümün doğruluk değerlendirmesi](veriler/islenmis/fef_a_blok_zemin/arsiv/surum_02/graf_dogruluk_degerlendirmesi.md)
+
+## Klasörler
+
+| Yol | İçerik |
+|---|---|
+| `sunucu/uygulama/algoritmalar/` | Dijkstra ile en kısa yol |
+| `sunucu/uygulama/kat_planlari/` | Görüntü işleme, sınır ve iskelet grafı |
+| `betikler/` | Deneyi çalıştırma |
+| `testler/` | Rota, geometri ve sınır regresyon testleri |
+| `veriler/kaynak_kat_planlari/` | Değiştirilmemiş PDF ve manuel inceleme girdisi |
+| `veriler/islenmis/fef_a_blok_zemin/` | Güncel görseller, JSON graf ve raporlar |
+| `veriler/islenmis/fef_a_blok_zemin/arsiv/surum_02/` | Sınır düzeltmesinden önceki deneyler |
+
+## Çalıştırma
+
+Proje kökünden, mevcut Anaconda ortamıyla; kurulum/indirme gerekmez:
+
+```sh
+/opt/anaconda3/bin/python betikler/kat_plani_deneyi.py
+/opt/anaconda3/bin/python betikler/kat_plani_deneyi.py --automatic
+/opt/anaconda3/bin/python betikler/kat_plani_deneyi.py --improved
+/opt/anaconda3/bin/python -m unittest discover -s testler -v
+```
+
+İlk komut manuel karşılaştırma grafını, ikincisi tarihsel otomatik aday grafı üretir. `--improved` eski çıktıları yazmadan engel açıklığı denetimli yeni aday ağı üretir; yalnızca açıkça onaylı kenarlarla rota yetkisi verir. Şu anda onaylı kenar yoktur. Standart `--help`, `--pdf`, `--review`, `--output`, `--raster`, `--start`, `--goal`, `--automatic` seçenekleri korunmuştur. `--start` ve `--goal` manuel akış içindir. PDF ilk sayfası macOS `sips` ile rasterleştirilir; diğer platformda mevcut raster `--raster` ile verilebilir. Çözünürlük ve kırpma inceleme girdisiyle uyuşmalıdır. `--output` kullanıldığında manuel karşılaştırma istatistiği için o dizinde manuel graf da bulunmalıdır; bulunmazsa otomatik graf yine üretilir, karşılaştırma alanı eklenmez.
+
+Otomatik graf **yürünebilir alan adayıdır**, fiziksel geçiş doğrulaması değildir. Kapılar ve kat geçişleri doğrulanmamıştır; belirsiz kenarlar örnek rotaya alınmaz. Ölçek bilinmediğinden bütün uzunluklar pikseldir. JSON alan adları, Python fonksiyonları ve CLI seçenekleri uyumluluk için korunmuştur; dosya ve klasörler ASCII Türkçe snake_case adlandırılmıştır.
+
+İşlem sırasında eski kaynak yolunda yeniden oluşan farklı PDF, `veriler/kaynak_kat_planlari/fef_a_blok_zemin_sonradan_eklenen_plan.pdf` adıyla ayrı korunmuştur. Kullanıcı tercihiyle mevcut deneyin ana kaynağı değiştirilmemiştir.
+
+## Yerel kat planı etiketleme arayüzü
+
+```sh
+/opt/anaconda3/bin/python betikler/kat_plani_etiketleme.py
+```
+
+Tarayıcıda **http://127.0.0.1:8765** adresini açın. Port doluysa `--port 8766` kullanabilirsiniz. Sunucuyu terminalde `Ctrl+C` ile durdurun. Flask geliştirme sunucusu yalnızca yerel bilgisayara bağlanır; yayınlama veya internet bağlantısı gerekmez. Kurulu Flask/Pillow/NumPy/SciPy kullanılır; paket indirilmez. Bu, mobil uygulama veya çok kullanıcılı bir sunucu değildir.
+
+**Ek bina pilotu:** “Ek bina planı” listesinden Zemin, 1. kat veya 2. katı seçip “Ek bina planını aç” düğmesine basın. Araç ilgili PNG'yi açar ve varsa navigasyona aktarılmış kat etiketlerini yükler. Bilgisayarınıza indirdiğiniz etiket belgesini “JSON aç” ile açabilirsiniz.
+
+1. **Görsel yükle:** PNG, JPEG veya WebP açın. PDF için önce raster görsel hazırlayın; arayüzde PDF rasterleştirme yoktur. Bina ve katı yazın. Araç bu alanları herhangi bir fakülteye sabitlemez.
+2. **Oda/koridor çokgeni:** Köşeleri tıklayın; “Çizimi bitir” veya Enter ile tamamlayın. Koridor merkez çizgisi için “Koridor çizgisi” seçin. “Son noktayı geri al” çizim sırasında son köşeyi kaldırır; Esc çizimi iptal eder.
+3. **Kapı noktası:** Konumu tıklayın. “Seç / kaydır” ile işareti seçip ilişkili oda/alan ve koridor **çokgenini** seçin. Çizgi koridora otomatik genişlik verilmediğinden kapı bölge eşleştirmesinde çokgen gerekir. Henüz eşleşmeyen kapı da aday olarak kaydedilebilir.
+4. **Bilgileri uygula:** Kimlik, oda numarası, isim, tür ve manuel doğrulama durumunu düzenleyin. Değişiklikleri bu düğmeyle uygulayın. Bina/kat belgeye aittir ve kayıtta etiketlere aktarılır. Odalar, açık alanlar ve merdivenler farklı türler olarak saklanabilir.
+5. **Düzenleme:** “Seç / kaydır” modunda şekli seçin; beyaz köşe tutamaçlarını sürükleyin. Kapı noktasını aynı şekilde taşıyabilirsiniz. Geometri değişince manuel onay kaldırılır. Seçileni silmek, o bölgeye bağlı kapı eşleşmesini de kaldırır. Fare tekerleği yakınlaştırır; boşluk + sürükle veya seçim modunda boş zemini sürükleme kaydırır. “Plana sığdır” görünümü sıfırlar.
+6. **JSON kaydet / JSON aç:** JSON tarayıcının indirme klasörüne kaydedilir; görselin tamamı dosyanın içindedir. Aynı dosya açıldığında plan, metadata ve etiketler birlikte geri gelir. Tam etiket belgesini saklayın; yalnızca graf referansı düzenleyicide yeniden açılacak belge değildir. Sayfa kapanınca kaydedilmeyen çalışma kaybolur; otomatik kalıcı kayıt yoktur.
+
+**Renkler:** Otomatik aday mavi, manuel inceleme bekleyen turuncu, manuel doğrulanmış yeşildir. FEF test düğmesi eski deneyden manuel zarflar ile otomatik kapı boşluğu adaylarını birlikte açar; kullanılması zorunlu değildir. Yeni görsel açmak mevcut etiketleri yeni plana taşımaz. Otomatik alan tanıma bu arayüz tarafından çalıştırılmaz; dışarıdan gelen `provenance='automatic'` etiketleri gösterilebilir.
+
+**Graf uyumluluğu:** Tam belgenin `regions`, `doors`, `corridor_lines` koleksiyonları vardır. Bölge `polygon`, kapı `xy` ve `regions`, doğrulama `verification_status`, kaynak `provenance` alanları mevcut modele karşılık gelir. Koordinatlar yüklenen rasterin sol üstünden, orijinal boyutta tam sayı pikseldir. Yakınlaştırma koordinatları değiştirmez. Poligonların sıfır alanlı veya kendiyle kesişiyor olması, görsel dışı noktalar ve bozuk kapı ilişkileri kayıtta reddedilir. Oda–koridor sınırlarının mimari doğruluğu otomatik doğrulanmaz.
+
+“Graf referansını indir” mevcut `bolge_kapi_modeli(graph, reference, image_size, walkable)` fonksiyonuna uygun referans üretir. Çizgi koridorlar `corridor_lines` içinde ayrı kalır; poligona dönüştürülmez. Eşleştirilmemiş kapılar ayrı tutulur. Görsel boyutu ve SHA-256 özeti referansa eklenir; farklı bina/katın grafı veya farklı kırpma ile karıştırılmamalıdır. Çıktı, mevcut deneyin tam `--review` yapılandırmasının yerine doğrudan geçmez; uygun görsel/graf ile `region_door_reference` alanına bilinçli olarak aktarılabilir. Mevcut proje girdileri otomatik değiştirilmez.
+
+Arayüzde “manuel doğruladım” seçmek **graf kenarı açmaz**. Dışa aktarılan kapılarda `approach_nodes=null`, `geometry=null`, `routable=false` tutulur; mevcut kapı/alan onayı, yaklaşım geometrisi ve engel kontrolü hâlâ gerekir. Fiziksel genişlik ve saha durumu bu araç tarafından doğrulanmaz.
+
+Testler:
+
+```sh
+/opt/anaconda3/bin/python -m unittest discover -s testler -v
+node testler/test_etiketleme_arayuzu.js
+```
+
+Python testleri sunucu, görsel/JSON doğrulama, eşleştirme, örnek veri ve onaylı kapının dahi otomatik graf geçişi açmaması dahil 24 testi kapsar. Node testi paket gerektirmeyen bir DOM taklidiyle çizim, ardışık işaretleme, eşleştirme, onay, zoom koordinatları ve silmeyi denetler. Gerçek tarayıcıda görsel/dokunmatik uyumluluk testi bu oturumda yapılamadı; DOM testi tarayıcı render kontrolünün yerine geçmez.

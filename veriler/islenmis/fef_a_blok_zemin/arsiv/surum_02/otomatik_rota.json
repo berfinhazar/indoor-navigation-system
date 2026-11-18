@@ -1,0 +1,33 @@
+{
+  "path": [
+    "a9",
+    "a77",
+    "a18",
+    "a19",
+    "a20",
+    "a21",
+    "a28",
+    "a87",
+    "a88",
+    "a35",
+    "a92",
+    "a41",
+    "a48",
+    "a54",
+    "a55",
+    "a105",
+    "a106",
+    "a63",
+    "a68",
+    "a69",
+    "a112",
+    "a65",
+    "a64"
+  ],
+  "units": "crop_pixel",
+  "status": "experimental_raster_route",
+  "endpoint_selection": "automatic extremes in largest raster-checked component",
+  "start": "a9",
+  "goal": "a64",
+  "distance": 704.6761902332486
+}
