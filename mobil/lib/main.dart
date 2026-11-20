@@ -178,11 +178,12 @@ class _TakipEkraniState extends State<TakipEkrani>
     hazirlik = Timer(const Duration(seconds: 12), () {
       durdur('Yön okunamadı. Telefonu dik tutmak yerine öne doğru yatırıp tekrar deneyin.');
     });
+    var adimSayaciHazir = false;
     akis = kanal.receiveBroadcastStream().listen((olay) {
       if (!canli) return;
-      if (olay['hazir'] == true) {
+      if (olay['kalibre'] == true) {
         hazirlik?.cancel();
-        setState(() => durum = 'Sensör takibi açık. Telefonun üst kenarı yürüyüş yönünü göstersin.');
+        setState(() => durum = 'Yön kalibre edildi. İzin istenirse verin ve ilk adımlarınızı atın.');
         return;
       }
       final donus = olay['donus'] as num?;
@@ -195,7 +196,12 @@ class _TakipEkraniState extends State<TakipEkrani>
         if (gecerli != yonGecerli) setState(() => yonGecerli = gecerli);
         return;
       }
-      ilerle(referans, olay['adim'] as int, planYonu);
+      final toplam = olay['adim'] as int;
+      if (!adimSayaciHazir) {
+        adimSayaciHazir = true;
+        setState(() => durum = 'Sensör takibi açık. Telefonun üst kenarı yürüyüş yönünü göstersin.');
+      }
+      ilerle(referans, toplam, planYonu);
     }, onError: (Object hata) {
       if (!canli) return;
       durdur(hata is PlatformException

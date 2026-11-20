@@ -142,11 +142,14 @@ private final class HareketAkisi: NSObject, FlutterStreamHandler {
     func onListen(withArguments arguments: Any?, eventSink events: @escaping FlutterEventSink) -> FlutterError? {
         durdur()
         guard CMPedometer.isStepCountingAvailable(), hareket.isDeviceMotionAvailable else {
-            return FlutterError(code: "sensor", message: "Adım veya yön sensörü kullanılamıyor.", details: nil)
+            // Flutter, onListen dönüşündeki hatayı akış dinleyicisine iletmez.
+            events(FlutterError(code: "sensor", message: "Adım veya yön sensörü kullanılamıyor.", details: nil))
+            return nil
         }
         let izin = CMPedometer.authorizationStatus()
         guard izin != .denied, izin != .restricted else {
-            return FlutterError(code: "izin", message: "Hareket ve Fitness erişimini iPhone ayarlarından açın.", details: nil)
+            events(FlutterError(code: "izin", message: "Hareket ve Fitness erişimini iPhone ayarlarından açın.", details: nil))
+            return nil
         }
 
         let kimlik = oturum
@@ -174,7 +177,7 @@ private final class HareketAkisi: NSObject, FlutterStreamHandler {
                         self.ilkAci = aci
                         self.yonGecmisi.append((zaman, 0))
                         self.sonOrnek = veri.timestamp
-                        events(["hazir": true])
+                        events(["kalibre": true])
                         self.adimlariDinle(kimlik, events)
                     }
                 } else {
