@@ -1,5 +1,6 @@
 import json
 from pathlib import Path
+import sys
 import unittest
 import numpy as np
 from PIL import Image
@@ -7,6 +8,15 @@ from sunucu.uygulama.algoritmalar.en_kisa_yol import dijkstra
 from sunucu.uygulama.kat_planlari.goruntu_isleme import segment_clear, obstacle_mask, candidate_space, build_graph, automatic_space, skeleton_graph, kat_siniri_maskesi
 
 ROOT = Path(__file__).resolve().parents[1]
+KAYNAKLAR = ROOT/'veriler/kaynak_kat_planlari'
+MANUEL_INCELEME = KAYNAKLAR/'fef_a_blok_zemin_manuel_inceleme.json'
+FEF_PDF = KAYNAKLAR/'fef_a_blok_zemin_tahliye_plani.pdf'
+
+
+def kaynak_gerekli(*yollar):
+    eksikler = [str(yol.relative_to(ROOT)) for yol in yollar if not yol.is_file()]
+    if eksikler:
+        raise unittest.SkipTest('Eksik FEF deney girdisi: ' + ', '.join(eksikler))
 
 
 class RoutingTests(unittest.TestCase):
@@ -35,7 +45,8 @@ class RoutingTests(unittest.TestCase):
 
     def test_actual_graph_is_in_candidate_space(self):
         folder = ROOT/'veriler/islenmis/fef_a_blok_zemin'
-        config = json.loads((ROOT/'veriler/kaynak_kat_planlari/fef_a_blok_zemin_manuel_inceleme.json').read_text())
+        kaynak_gerekli(MANUEL_INCELEME)
+        config = json.loads(MANUEL_INCELEME.read_text())
         plan = Image.open(folder/'kirpilmis_kat_plani.png')
         candidates = candidate_space(plan, obstacle_mask(plan),config['corridor_polygons'])
         graph = build_graph(config,candidates)
@@ -160,23 +171,28 @@ class KatSiniriRegresyonTestleri(unittest.TestCase):
         with self.assertRaises(ValueError):
             kat_siniri_maskesi(vertical)
 
-    def test_arsiv_manuel_graf_ve_pdf_korunumu(self):
-        import hashlib
+    def test_arsiv_manuel_graf_korunumu(self):
         folder=ROOT/'veriler/islenmis/fef_a_blok_zemin'
         archived=json.loads((folder/'arsiv/surum_02/manuel_navigasyon_grafi.json').read_text())
         current=json.loads((folder/'manuel_navigasyon_grafi.json').read_text())
         self.assertEqual(current['nodes'],archived['nodes'])
         self.assertEqual(current['edges'],archived['edges'])
-        pdf=ROOT/'veriler/kaynak_kat_planlari/fef_a_blok_zemin_tahliye_plani.pdf'
-        self.assertEqual(hashlib.sha256(pdf.read_bytes()).hexdigest(),archived['source']['sha256'])
         self.assertEqual(json.loads((folder/'arsiv/surum_02/otomatik_navigasyon_grafi.json').read_text())['statistics']['nodes'],121)
+
+    def test_arsiv_pdf_korunumu(self):
+        import hashlib
+        kaynak_gerekli(FEF_PDF)
+        folder=ROOT/'veriler/islenmis/fef_a_blok_zemin/arsiv/surum_02'
+        archived=json.loads((folder/'manuel_navigasyon_grafi.json').read_text())
+        self.assertEqual(hashlib.sha256(FEF_PDF.read_bytes()).hexdigest(),archived['source']['sha256'])
 
 
 class IyilestirilmisGrafTestleri(unittest.TestCase):
     def setUp(self):
         from sunucu.uygulama.kat_planlari.goruntu_isleme import iyilestirilmis_graf
         self.folder=ROOT/'veriler/islenmis/fef_a_blok_zemin'
-        self.review=json.loads((ROOT/'veriler/kaynak_kat_planlari/fef_a_blok_zemin_manuel_inceleme.json').read_text())
+        kaynak_gerekli(MANUEL_INCELEME)
+        self.review=json.loads(MANUEL_INCELEME.read_text())
         self.image=Image.open(self.folder/'kirpilmis_kat_plani.png')
         self.graph,self.layers=iyilestirilmis_graf(self.image,self.review)
 
@@ -215,9 +231,10 @@ class IyilestirilmisGrafTestleri(unittest.TestCase):
 
     def test_eski_ciktilar_yazilmaz(self):
         import hashlib,subprocess
+        kaynak_gerekli(MANUEL_INCELEME, FEF_PDF)
         existing=[p for p in self.folder.iterdir() if p.is_file() and not p.name.startswith(('._','iyilestirilmis_'))]
         before={p:hashlib.sha256(p.read_bytes()).hexdigest() for p in existing}
-        subprocess.run(['/opt/anaconda3/bin/python',str(ROOT/'betikler/kat_plani_deneyi.py'),'--improved'],check=True,capture_output=True)
+        subprocess.run([sys.executable,str(ROOT/'betikler/kat_plani_deneyi.py'),'--improved'],check=True,capture_output=True)
         self.assertTrue(all(hashlib.sha256(p.read_bytes()).hexdigest()==h for p,h in before.items()))
         saved=json.loads((self.folder/'iyilestirilmis_navigasyon_grafi.json').read_text())
         self.assertEqual(saved['edges'],self.graph['edges'])
@@ -265,10 +282,11 @@ class BolgeKapiModeliTestleri(unittest.TestCase):
 
     def test_gercek_model_tum_geometrileri_kayipsiz_ayirir(self):
         import hashlib,subprocess
+        kaynak_gerekli(MANUEL_INCELEME, FEF_PDF)
         folder=ROOT/'veriler/islenmis/fef_a_blok_zemin'
         existing=[p for p in folder.iterdir() if p.is_file() and not p.name.startswith(('._','oda_kapi_koridor_'))]
         before={p:hashlib.sha256(p.read_bytes()).hexdigest() for p in existing}
-        subprocess.run(['/opt/anaconda3/bin/python',str(ROOT/'betikler/kat_plani_deneyi.py'),'--regions'],check=True,capture_output=True)
+        subprocess.run([sys.executable,str(ROOT/'betikler/kat_plani_deneyi.py'),'--regions'],check=True,capture_output=True)
         self.assertTrue(all(hashlib.sha256(p.read_bytes()).hexdigest()==h for p,h in before.items()))
         model=json.loads((folder/'oda_kapi_koridor_modeli.json').read_text())
         source=json.loads((folder/'iyilestirilmis_navigasyon_grafi.json').read_text())

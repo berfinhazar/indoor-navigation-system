@@ -3,8 +3,8 @@
 ## Çalıştırma
 
 ```sh
-/opt/anaconda3/bin/python betikler/kat_plani_deneyi.py --regions
-/opt/anaconda3/bin/python -m unittest discover -s testler -v
+python3 betikler/kat_plani_deneyi.py --regions
+python3 -m unittest discover -s testler -v
 ```
 
 Mevcut `goruntu_isleme.py` ve ortak deney betiği geliştirildi; aynı işlevi yapan yeni modül veya paket eklenmedi. Kaynak, sürüm 04 iyileştirilmiş grafıdır. Yeni mod kayıtlı düğüm ve kenar geometrilerini sınıflandırır; kapı denetimi için mevcut iyileştirme fonksiyonunun güvenlik maskesini yeniden hesaplar. Kaynak PDF, kırpma ve raster özeti uyuşmazsa işlem durur. Eski graf, görsel ve raporların içerikleri korunmuştur; işlem öncesi/sonrası SHA-256 karşılaştırmasıyla denetlendi.

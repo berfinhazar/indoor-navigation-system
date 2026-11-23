@@ -1,4 +1,5 @@
 {
+  "schema_version": 2,
   "building": "Mühendislik Ek Binası",
   "demo_mode": true,
   "floors": [
@@ -8,7 +9,8 @@
       "width": 3400,
       "height": 2452,
       "pixels_per_metre": 20,
-      "image_url": "/api/pilot/image/zemin_kat"
+      "image_url": "/api/pilot/image/zemin_kat",
+      "scale_verified": false
     },
     {
       "id": "kat_1",
@@ -16,7 +18,8 @@
       "width": 3400,
       "height": 2250,
       "pixels_per_metre": 20,
-      "image_url": "/api/pilot/image/kat_1"
+      "image_url": "/api/pilot/image/kat_1",
+      "scale_verified": false
     },
     {
       "id": "kat_2",
@@ -24,7 +27,8 @@
       "width": 3400,
       "height": 2329,
       "pixels_per_metre": 20,
-      "image_url": "/api/pilot/image/kat_2"
+      "image_url": "/api/pilot/image/kat_2",
+      "scale_verified": false
     }
   ],
   "nodes": [
@@ -34,7 +38,8 @@
       "xy": [
         1864,
         1289
-      ]
+      ],
+      "kind": "anchor"
     },
     {
       "id": "zemin_kat:kavsak",
@@ -42,7 +47,8 @@
       "xy": [
         1944,
         1289
-      ]
+      ],
+      "kind": "junction"
     },
     {
       "id": "zemin_kat:merdiven",
@@ -50,7 +56,8 @@
       "xy": [
         1944,
         1196
-      ]
+      ],
+      "kind": "stairs"
     },
     {
       "id": "zemin_kat:bati",
@@ -58,7 +65,8 @@
       "xy": [
         1243,
         1289
-      ]
+      ],
+      "kind": "corridor"
     },
     {
       "id": "kat_1:merdiven",
@@ -66,7 +74,8 @@
       "xy": [
         2018,
         1119
-      ]
+      ],
+      "kind": "stairs"
     },
     {
       "id": "kat_1:kavsak",
@@ -74,7 +83,8 @@
       "xy": [
         2018,
         1372
-      ]
+      ],
+      "kind": "junction"
     },
     {
       "id": "kat_1:dogu",
@@ -82,7 +92,8 @@
       "xy": [
         2096,
         1372
-      ]
+      ],
+      "kind": "junction"
     },
     {
       "id": "kat_1:hedef",
@@ -90,7 +101,8 @@
       "xy": [
         2093,
         1515
-      ]
+      ],
+      "kind": "corridor"
     },
     {
       "id": "kat_2:merdiven",
@@ -98,7 +110,8 @@
       "xy": [
         2015,
         1175
-      ]
+      ],
+      "kind": "stairs"
     },
     {
       "id": "kat_2:kavsak",
@@ -106,7 +119,8 @@
       "xy": [
         2015,
         1440
-      ]
+      ],
+      "kind": "junction"
     },
     {
       "id": "kat_2:dogu",
@@ -114,7 +128,8 @@
       "xy": [
         2102,
         1440
-      ]
+      ],
+      "kind": "corridor"
     },
     {
       "id": "kat_2:hedef",
@@ -122,7 +137,8 @@
       "xy": [
         2099,
         1567
-      ]
+      ],
+      "kind": "corridor"
     },
     {
       "id": "kat_1:g_6101_kavsak",
@@ -130,7 +146,8 @@
       "xy": [
         2100,
         1481
-      ]
+      ],
+      "kind": "junction"
     },
     {
       "id": "kat_1:g_6101_kapi",
@@ -138,7 +155,8 @@
       "xy": [
         2202,
         1481
-      ]
+      ],
+      "kind": "door"
     },
     {
       "id": "kat_2:h_7210_alt",
@@ -146,7 +164,8 @@
       "xy": [
         2002,
         1175
-      ]
+      ],
+      "kind": "corridor"
     },
     {
       "id": "kat_2:h_7210_kavsak",
@@ -154,7 +173,8 @@
       "xy": [
         2002,
         783
-      ]
+      ],
+      "kind": "junction"
     },
     {
       "id": "kat_2:h_7210_kapi",
@@ -162,7 +182,8 @@
       "xy": [
         1986,
         783
-      ]
+      ],
+      "kind": "door"
     }
   ],
   "edges": [
@@ -323,7 +344,11 @@
       "room_xy": [
         2221,
         1545
-      ]
+      ],
+      "aliases": [
+        "G 6101"
+      ],
+      "routable": true
     },
     {
       "id": "oda_h_7210",
@@ -333,7 +358,11 @@
       "room_xy": [
         1899,
         829
-      ]
+      ],
+      "aliases": [
+        "H 7210"
+      ],
+      "routable": true
     }
   ],
   "default_anchor": "zemin_demo",
@@ -347,7 +376,9 @@
       "xy": [
         2278,
         1545
-      ]
+      ],
+      "aliases": [],
+      "routable": false
     },
     {
       "id": "oda_g_6103",
@@ -357,7 +388,9 @@
       "xy": [
         2339,
         1545
-      ]
+      ],
+      "aliases": [],
+      "routable": false
     },
     {
       "id": "oda_g_6104",
@@ -367,7 +400,9 @@
       "xy": [
         2406,
         1545
-      ]
+      ],
+      "aliases": [],
+      "routable": false
     },
     {
       "id": "oda_g_6105",
@@ -377,7 +412,9 @@
       "xy": [
         2459,
         1545
-      ]
+      ],
+      "aliases": [],
+      "routable": false
     },
     {
       "id": "oda_g_6106",
@@ -387,7 +424,9 @@
       "xy": [
         2529,
         1545
-      ]
+      ],
+      "aliases": [],
+      "routable": false
     },
     {
       "id": "oda_g_6122",
@@ -397,7 +436,9 @@
       "xy": [
         1521,
         1453
-      ]
+      ],
+      "aliases": [],
+      "routable": false
     },
     {
       "id": "oda_h_7110",
@@ -407,7 +448,9 @@
       "xy": [
         1899,
         578
-      ]
+      ],
+      "aliases": [],
+      "routable": false
     },
     {
       "id": "oda_h_7112",
@@ -417,7 +460,9 @@
       "xy": [
         1893,
         954
-      ]
+      ],
+      "aliases": [],
+      "routable": false
     },
     {
       "id": "oda_h_7113",
@@ -427,7 +472,9 @@
       "xy": [
         1899,
         1092
-      ]
+      ],
+      "aliases": [],
+      "routable": false
     },
     {
       "id": "oda_m_9202",
@@ -437,7 +484,9 @@
       "xy": [
         1475,
         1551
-      ]
+      ],
+      "aliases": [],
+      "routable": false
     },
     {
       "id": "oda_m_9201",
@@ -447,7 +496,9 @@
       "xy": [
         1837,
         1548
-      ]
+      ],
+      "aliases": [],
+      "routable": false
     },
     {
       "id": "oda_h_7201",
@@ -457,7 +508,9 @@
       "xy": [
         2235,
         1138
-      ]
+      ],
+      "aliases": [],
+      "routable": false
     },
     {
       "id": "oda_h_7202",
@@ -467,7 +520,9 @@
       "xy": [
         2235,
         991
-      ]
+      ],
+      "aliases": [],
+      "routable": false
     },
     {
       "id": "oda_h_7203",
@@ -477,7 +532,9 @@
       "xy": [
         2235,
         829
-      ]
+      ],
+      "aliases": [],
+      "routable": false
     },
     {
       "id": "oda_h_7204",
@@ -487,7 +544,9 @@
       "xy": [
         2235,
         613
-      ]
+      ],
+      "aliases": [],
+      "routable": false
     },
     {
       "id": "oda_h_7205",
@@ -497,7 +556,9 @@
       "xy": [
         2235,
         475
-      ]
+      ],
+      "aliases": [],
+      "routable": false
     },
     {
       "id": "oda_h_7206",
@@ -507,7 +568,9 @@
       "xy": [
         2235,
         412
-      ]
+      ],
+      "aliases": [],
+      "routable": false
     },
     {
       "id": "oda_h_7207",
@@ -517,7 +580,9 @@
       "xy": [
         1902,
         415
-      ]
+      ],
+      "aliases": [],
+      "routable": false
     },
     {
       "id": "oda_h_7208",
@@ -527,7 +592,9 @@
       "xy": [
         1902,
         476
-      ]
+      ],
+      "aliases": [],
+      "routable": false
     },
     {
       "id": "oda_h_7209",
@@ -537,7 +604,9 @@
       "xy": [
         1902,
         626
-      ]
+      ],
+      "aliases": [],
+      "routable": false
     },
     {
       "id": "oda_h_7211",
@@ -547,7 +616,9 @@
       "xy": [
         1902,
         990
-      ]
+      ],
+      "aliases": [],
+      "routable": false
     },
     {
       "id": "oda_h_7212",
@@ -557,7 +628,9 @@
       "xy": [
         1902,
         1143
-      ]
+      ],
+      "aliases": [],
+      "routable": false
     },
     {
       "id": "oda_h_7101",
@@ -567,7 +640,9 @@
       "xy": [
         2238,
         1133
-      ]
+      ],
+      "aliases": [],
+      "routable": false
     },
     {
       "id": "oda_h_7102",
@@ -577,7 +652,9 @@
       "xy": [
         2235,
         950
-      ]
+      ],
+      "aliases": [],
+      "routable": false
     },
     {
       "id": "oda_h_7103",
@@ -587,7 +664,9 @@
       "xy": [
         2235,
         802
-      ]
+      ],
+      "aliases": [],
+      "routable": false
     },
     {
       "id": "oda_h_7104",
@@ -597,7 +676,9 @@
       "xy": [
         2231,
         630
-      ]
+      ],
+      "aliases": [],
+      "routable": false
     },
     {
       "id": "oda_h_7105",
@@ -607,7 +688,9 @@
       "xy": [
         2234,
         446
-      ]
+      ],
+      "aliases": [],
+      "routable": false
     },
     {
       "id": "oda_h_7106",
@@ -617,7 +700,9 @@
       "xy": [
         2232,
         387
-      ]
+      ],
+      "aliases": [],
+      "routable": false
     },
     {
       "id": "oda_h_7108",
@@ -627,7 +712,9 @@
       "xy": [
         1903,
         393
-      ]
+      ],
+      "aliases": [],
+      "routable": false
     },
     {
       "id": "oda_h_7109",
@@ -637,7 +724,9 @@
       "xy": [
         1903,
         452
-      ]
+      ],
+      "aliases": [],
+      "routable": false
     },
     {
       "id": "oda_h_7111",
@@ -647,7 +736,9 @@
       "xy": [
         1899,
         803
-      ]
+      ],
+      "aliases": [],
+      "routable": false
     },
     {
       "id": "oda_h_7001",
@@ -657,7 +748,9 @@
       "xy": [
         2121,
         1148
-      ]
+      ],
+      "aliases": [],
+      "routable": false
     },
     {
       "id": "oda_h_7002",
@@ -667,7 +760,9 @@
       "xy": [
         2120,
         990
-      ]
+      ],
+      "aliases": [],
+      "routable": false
     },
     {
       "id": "oda_h_7003",
@@ -677,7 +772,9 @@
       "xy": [
         2120,
         852
-      ]
+      ],
+      "aliases": [],
+      "routable": false
     },
     {
       "id": "oda_h_7004",
@@ -687,7 +784,9 @@
       "xy": [
         2120,
         664
-      ]
+      ],
+      "aliases": [],
+      "routable": false
     },
     {
       "id": "oda_h_7005",
@@ -697,7 +796,9 @@
       "xy": [
         2121,
         544
-      ]
+      ],
+      "aliases": [],
+      "routable": false
     },
     {
       "id": "oda_h_7006",
@@ -707,7 +808,9 @@
       "xy": [
         2120,
         489
-      ]
+      ],
+      "aliases": [],
+      "routable": false
     },
     {
       "id": "oda_h_7007",
@@ -717,7 +820,9 @@
       "xy": [
         1842,
         491
-      ]
+      ],
+      "aliases": [],
+      "routable": false
     },
     {
       "id": "oda_h_7008",
@@ -727,7 +832,9 @@
       "xy": [
         1842,
         546
-      ]
+      ],
+      "aliases": [],
+      "routable": false
     },
     {
       "id": "oda_h_7009",
@@ -737,7 +844,9 @@
       "xy": [
         1842,
         674
-      ]
+      ],
+      "aliases": [],
+      "routable": false
     },
     {
       "id": "oda_h_7010",
@@ -747,7 +856,9 @@
       "xy": [
         1842,
         853
-      ]
+      ],
+      "aliases": [],
+      "routable": false
     },
     {
       "id": "oda_h_7011",
@@ -757,7 +868,9 @@
       "xy": [
         1842,
         991
-      ]
+      ],
+      "aliases": [],
+      "routable": false
     },
     {
       "id": "oda_h_7012",
@@ -767,7 +880,9 @@
       "xy": [
         1842,
         1125
-      ]
+      ],
+      "aliases": [],
+      "routable": false
     },
     {
       "id": "oda_k_8101",
@@ -777,7 +892,9 @@
       "xy": [
         1367,
         1024
-      ]
+      ],
+      "aliases": [],
+      "routable": false
     },
     {
       "id": "oda_k_8102",
@@ -787,7 +904,9 @@
       "xy": [
         1367,
         871
-      ]
+      ],
+      "aliases": [],
+      "routable": false
     },
     {
       "id": "oda_k_8103",
@@ -797,7 +916,9 @@
       "xy": [
         1363,
         685
-      ]
+      ],
+      "aliases": [],
+      "routable": false
     },
     {
       "id": "oda_k_8104",
@@ -807,7 +928,9 @@
       "xy": [
         1360,
         540
-      ]
+      ],
+      "aliases": [],
+      "routable": false
     },
     {
       "id": "oda_k_8105",
@@ -817,7 +940,9 @@
       "xy": [
         1357,
         425
-      ]
+      ],
+      "aliases": [],
+      "routable": false
     },
     {
       "id": "oda_k_8106",
@@ -827,7 +952,9 @@
       "xy": [
         1021,
         420
-      ]
+      ],
+      "aliases": [],
+      "routable": false
     },
     {
       "id": "oda_k_8107",
@@ -837,7 +964,9 @@
       "xy": [
         1025,
         546
-      ]
+      ],
+      "aliases": [],
+      "routable": false
     },
     {
       "id": "oda_k_8108",
@@ -847,7 +976,9 @@
       "xy": [
         1023,
         690
-      ]
+      ],
+      "aliases": [],
+      "routable": false
     },
     {
       "id": "oda_k_8109",
@@ -857,7 +988,9 @@
       "xy": [
         1025,
         877
-      ]
+      ],
+      "aliases": [],
+      "routable": false
     },
     {
       "id": "oda_k_8110",
@@ -867,7 +1000,9 @@
       "xy": [
         1028,
         1063
-      ]
+      ],
+      "aliases": [],
+      "routable": false
     },
     {
       "id": "oda_k_8111",
@@ -877,7 +1012,9 @@
       "xy": [
         1032,
         1241
-      ]
+      ],
+      "aliases": [],
+      "routable": false
     },
     {
       "id": "oda_k_8201",
@@ -887,7 +1024,9 @@
       "xy": [
         1353,
         1106
-      ]
+      ],
+      "aliases": [],
+      "routable": false
     },
     {
       "id": "oda_k_8202",
@@ -897,7 +1036,9 @@
       "xy": [
         1351,
         912
-      ]
+      ],
+      "aliases": [],
+      "routable": false
     },
     {
       "id": "oda_k_8203",
@@ -907,7 +1048,9 @@
       "xy": [
         1350,
         715
-      ]
+      ],
+      "aliases": [],
+      "routable": false
     },
     {
       "id": "oda_k_8204",
@@ -917,7 +1060,9 @@
       "xy": [
         1350,
         563
-      ]
+      ],
+      "aliases": [],
+      "routable": false
     },
     {
       "id": "oda_k_8205",
@@ -927,7 +1072,9 @@
       "xy": [
         1346,
         437
-      ]
+      ],
+      "aliases": [],
+      "routable": false
     },
     {
       "id": "oda_k_8206",
@@ -937,7 +1084,9 @@
       "xy": [
         1007,
         435
-      ]
+      ],
+      "aliases": [],
+      "routable": false
     },
     {
       "id": "oda_k_8207",
@@ -947,7 +1096,9 @@
       "xy": [
         1006,
         562
-      ]
+      ],
+      "aliases": [],
+      "routable": false
     },
     {
       "id": "oda_k_8208",
@@ -957,7 +1108,9 @@
       "xy": [
         1009,
         712
-      ]
+      ],
+      "aliases": [],
+      "routable": false
     },
     {
       "id": "oda_k_8209",
@@ -967,7 +1120,9 @@
       "xy": [
         1011,
         885
-      ]
+      ],
+      "aliases": [],
+      "routable": false
     },
     {
       "id": "oda_k_8210",
@@ -977,7 +1132,9 @@
       "xy": [
         1013,
         1071
-      ]
+      ],
+      "aliases": [],
+      "routable": false
     },
     {
       "id": "oda_k_8211",
@@ -987,7 +1144,9 @@
       "xy": [
         1014,
         1282
-      ]
+      ],
+      "aliases": [],
+      "routable": false
     },
     {
       "id": "oda_k_8001",
@@ -997,7 +1156,9 @@
       "xy": [
         1390,
         1094
-      ]
+      ],
+      "aliases": [],
+      "routable": false
     },
     {
       "id": "oda_k_8002",
@@ -1007,7 +1168,9 @@
       "xy": [
         1388,
         1041
-      ]
+      ],
+      "aliases": [],
+      "routable": false
     },
     {
       "id": "oda_k_8003",
@@ -1017,7 +1180,9 @@
       "xy": [
         1386,
         921
-      ]
+      ],
+      "aliases": [],
+      "routable": false
     },
     {
       "id": "oda_k_8004",
@@ -1027,7 +1192,9 @@
       "xy": [
         1385,
         754
-      ]
+      ],
+      "aliases": [],
+      "routable": false
     },
     {
       "id": "oda_k_8005",
@@ -1037,7 +1204,9 @@
       "xy": [
         1381,
         654
-      ]
+      ],
+      "aliases": [],
+      "routable": false
     },
     {
       "id": "oda_k_8006",
@@ -1047,7 +1216,9 @@
       "xy": [
         1381,
         598
-      ]
+      ],
+      "aliases": [],
+      "routable": false
     },
     {
       "id": "oda_k_8007",
@@ -1057,7 +1228,9 @@
       "xy": [
         1382,
         542
-      ]
+      ],
+      "aliases": [],
+      "routable": false
     },
     {
       "id": "oda_k_8008",
@@ -1067,7 +1240,9 @@
       "xy": [
         1381,
         486
-      ]
+      ],
+      "aliases": [],
+      "routable": false
     },
     {
       "id": "oda_k_8009",
@@ -1077,7 +1252,9 @@
       "xy": [
         1101,
         484
-      ]
+      ],
+      "aliases": [],
+      "routable": false
     },
     {
       "id": "oda_k_8010",
@@ -1087,7 +1264,9 @@
       "xy": [
         1100,
         538
-      ]
+      ],
+      "aliases": [],
+      "routable": false
     },
     {
       "id": "oda_k_8011",
@@ -1097,7 +1276,9 @@
       "xy": [
         1102,
         595
-      ]
+      ],
+      "aliases": [],
+      "routable": false
     },
     {
       "id": "oda_k_8012",
@@ -1107,7 +1288,9 @@
       "xy": [
         1105,
         652
-      ]
+      ],
+      "aliases": [],
+      "routable": false
     },
     {
       "id": "oda_k_8013",
@@ -1117,7 +1300,9 @@
       "xy": [
         1104,
         753
-      ]
+      ],
+      "aliases": [],
+      "routable": false
     },
     {
       "id": "oda_k_8014",
@@ -1127,7 +1312,9 @@
       "xy": [
         1104,
         919
-      ]
+      ],
+      "aliases": [],
+      "routable": false
     },
     {
       "id": "oda_k_8015",
@@ -1137,7 +1324,9 @@
       "xy": [
         1104,
         1088
-      ]
+      ],
+      "aliases": [],
+      "routable": false
     },
     {
       "id": "oda_k_8016",
@@ -1147,7 +1336,9 @@
       "xy": [
         1107,
         1203
-      ]
+      ],
+      "aliases": [],
+      "routable": false
     },
     {
       "id": "oda_k_8017",
@@ -1157,7 +1348,9 @@
       "xy": [
         1107,
         1265
-      ]
+      ],
+      "aliases": [],
+      "routable": false
     },
     {
       "id": "oda_k_8018",
@@ -1167,7 +1360,22 @@
       "xy": [
         1108,
         1325
-      ]
+      ],
+      "aliases": [],
+      "routable": false
+    }
+  ],
+  "north_offset_deg": 0,
+  "floor_connections": [
+    {
+      "source": "zemin_kat:merdiven",
+      "target": "kat_1:merdiven",
+      "kind": "stairs"
+    },
+    {
+      "source": "kat_1:merdiven",
+      "target": "kat_2:merdiven",
+      "kind": "stairs"
     }
   ]
 }

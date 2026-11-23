@@ -73,7 +73,7 @@ details{margin-top:.9rem;border-top:1px solid var(--line);padding-top:.75rem}sum
 <form id="motionForm">
 <p>Başlangıç referansından itibaren ok, girdiğiniz adım ve yönle ilerler.</p>
 <div class="row">
-<label>Yön (0° yukarı, 90° sağ)<input id="heading" type="number" min="0" max="359.9" step="any" value="0" required></label>
+<label>Yön (referans kuzeyden saat yönünde)<input id="heading" type="number" min="0" max="359.9" step="any" value="0" required></label>
 <label>Adım (metre)<input id="stepLength" type="number" min="0.05" max="2" step="any" value="0.7" required></label>
 </div>
 <div class="row"><button id="motionStart" type="button" disabled>Referanstan başlat</button><button id="motionStep" type="submit" disabled>Adım at</button></div>
@@ -122,18 +122,19 @@ function filterTargets(preferred = targetSelect.value) {
   const numberQuery = query.replace(/[^a-z0-9]/g, '');
   const entries = query ? [...(model.rooms ?? []), ...model.targets] : model.targets;
   const matches = entries.filter(target =>
-    textKey(target.name).includes(query) ||
-    (target.room_number && numberQuery &&
-      textKey(target.room_number).replace(/[^a-z0-9]/g, '').includes(numberQuery))
+    [target.name, target.room_number, ...(target.aliases ?? [])].some(value => {
+      const key = textKey(value);
+      return key.includes(query) ||
+        (numberQuery && key.replace(/[^a-z0-9]/g, '').includes(numberQuery));
+    })
   );
-  targetSelect.replaceChildren(...matches.map(target => option(target.id, target.name)));
+  targetSelect.replaceChildren(...matches.map(target => option(
+    target.id, target.routable === false ? target.name + ' (rota yok)' : target.name
+  )));
   if (matches.some(target => String(target.id) === String(preferred))) {
     targetSelect.value = preferred;
   }
   if (!matches.length) targetSelect.append(option('', 'Kayıt bulunamadı'));
-  const feedback = byId('searchStatus');
-  feedback.hidden = !query || matches.length > 0;
-  feedback.textContent = 'Bu numara veya ad kayıtlı odalarda bulunamadı.';
   updateTargetAction();
 }
 function selectedRoom() {
@@ -141,6 +142,11 @@ function selectedRoom() {
 }
 function updateTargetAction() {
   const room = selectedRoom();
+  const feedback = byId('searchStatus');
+  feedback.hidden = !room && Boolean(targetSelect.value || !search.value.trim());
+  feedback.textContent = room
+    ? 'Bu oda planda gösterilebilir. Kapısına giden rota henüz kayıtlı değil.'
+    : 'Bu numara veya ad kayıtlı odalarda bulunamadı.';
   byId('showRoom').hidden = !room;
   byId('createRoute').hidden = Boolean(room);
   byId('createRoute').disabled = Boolean(room) || !targetSelect.value || !anchorSelect.value;
@@ -337,7 +343,7 @@ byId('motionStart').addEventListener('click', () => {
   if (!start) return;
   stopMotion();
   clearRoute();
-  motion = {floorId: start.floor_id, xy: start.xy, angle: Number(byId('heading').value) - 90};
+  motion = {floorId: start.floor_id, xy: start.xy, angle: Number(byId('heading').value) + (model.north_offset_deg ?? 0) - 90};
   cursor = motion;
   showFloor(motion.floorId);
   byId('motionStep').disabled = false;
@@ -358,7 +364,7 @@ byId('motionForm').addEventListener('submit', async event => {
     const result = await response.json();
     if (number !== motionRequest) return;
     if (!response.ok) throw Error(result.error ?? 'Adım hesaplanamadı.');
-    motion = {...motion, xy: result.xy, angle: (result.heading_deg ?? heading) - 90};
+    motion = {...motion, xy: result.xy, angle: (result.heading_deg ?? heading) + (model.north_offset_deg ?? 0) - 90};
     cursor = motion;
     mapFocus = null;
     showFloor(motion.floorId);

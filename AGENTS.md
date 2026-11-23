@@ -4,7 +4,7 @@
 
 - Proje adı: Kat Planı Tabanlı Donanımsız Kapalı Alan Navigasyon Sistemi.
 - Balıkesir Üniversitesi Bilgisayar Mühendisliği bitirme projesidir.
-- Proje kökü: `/Volumes/KINGSTON/indoor-navigation-system`.
+- Proje kökü: bu dosyanın bulunduğu dizin (`.`).
 - Amaç, binaya ek konumlandırma donanımı kurmadan kat planı ve telefon sensörleriyle kapalı alan navigasyonu sağlamaktır.
 
 ## Kesinleşen çalışma kararları

@@ -9,7 +9,7 @@ Balıkesir Üniversitesi Bilgisayar Mühendisliği bitirme projesi. Amaç, ek ko
 ## Ek bina navigasyon pilotu
 
 ```sh
-/opt/anaconda3/bin/python betikler/kat_plani_etiketleme.py
+python3 betikler/kat_plani_etiketleme.py
 ```
 
 Tarayıcıdan [Navigasyon pilotu](http://127.0.0.1:8765/navigasyon) sayfasını açın. Zemin referansından ikinci kat örnek hedefine rota oluşturun. Katları ayrı ayrı görüntüleyebilir ve okla yürüyüşü oynatabilirsiniz. `?anchor=zemin_demo` adres parametresi, başlangıç referansını bağlantıdan yüklemek için kullanılabilir. Konumu ayrı denemek için **Adım ve yön deneyi** bölümünü açın, **Referanstan başlat** düğmesine basın ve bir yön ile adım uzunluğu girin.
@@ -18,15 +18,24 @@ Pilot, üç gerçek taramaya çizilen saha onayı bekleyen örnek bağlantılar�
 
 **Oda arama ve rota:** `G-6101` ve `H-7210` kapıları pilot rotaya bağlıdır. `H72-10` gibi tire veya boşluk farkları oda numarası aramasını etkilemez. Taramadan okunup eklenen diğer numaralar, kapı bağlantıları oluşturulana kadar planda işaretlenir.
 
+**Pilot veri sözleşmesi (sürüm 2).** `nodes[].kind` için `corridor`, `junction`, `door`, `stairs`, `elevator` ve `anchor` kullanılır. Oda hedefleri `targets` içinde `room_number`, `aliases` ve koridora bağlı `door` türünde bir `node_id` taşır. Kapı bağlantısı olmayan 83 katalog kaydı `rooms` içinde `routable: false` olarak aranabilir. Beş hedefin ikisi oda, üçü örnek koridor noktasıdır.
+
+`floor_connections`, `edges` içindeki merdiven ve asansör bağlantılarının `source`, `target` ve `kind` alanlarını listeler. Rota ağırlığı ve yürünebilirlik durumu için kaynak `edges` listesidir. `pilot_candidate` kenarları demo modunda, `verified_walkable` kenarları normal rotada kullanılabilir. `north_offset_deg`, raster yukarısından saat yönünde referans kuzey açısıdır. Pilotta bu değer 0° varsayılmıştır ve kat ölçekleri `scale_verified: false` olarak işaretlidir. Sürüm alanı olmayan eski rota girdileri de Python tarafından okunur.
+
 **Yeni oda ekleme:** [Etiketleyicide](http://127.0.0.1:8765/) ek bina katını açın. Numarası katalogda olan bir odayı mavi noktadan veya **Plandaki oda** listesinden seçin. **Bu odayı etiketle** düğmesi numarayı çizim formuna taşır. Odayı, yürünebilir koridor çokgenini ve kapı açıklığının koridor tarafındaki noktayı çizin. Kapıyı oda ve koridorla eşleştirin, kontrol ettiğiniz üç işarette **Plan üzerinde manuel doğruladım** seçeneğini uygulayın. **Oda etiketlerini navigasyona aktar** düğmesi kat etiketlerini kaydeder. Bir kapının rota hedefi olması için kapıdan mevcut rota ağına çizilen bağlantının tamamı o eşleştirilmiş koridor çokgeninde kalmalıdır. Diğer etiketler aramada harita işareti olarak görünür.
 
 ```sh
-/opt/anaconda3/bin/python -m unittest testler.test_pilot_api testler.test_pilot_rota testler.test_pdr -v
+python3 betikler/pilot_dogrula.py
+python3 -m unittest testler.test_pilot_veri testler.test_pilot_api testler.test_pilot_rota testler.test_pdr -v
 ```
+
+Pilot doğrulayıcısı aynı kattaki kenarları ±0,1 m toleransla ve QR referans yönlerini aynı kattaki komşulara göre ±25° toleransla denetler. Kat geçişi ağırlıkları ayrı rasterların piksel mesafesinden hesaplanamaz. Veri denetimi saha doğrulamasının yerini tutmaz.
+
+FEF deneyinde `veriler/kaynak_kat_planlari/` altındaki `fef_a_blok_zemin_manuel_inceleme.json` veya `fef_a_blok_zemin_tahliye_plani.pdf` eksikse yalnız bu girdilere bağımlı testler gerekçeleriyle atlanır.
 
 Yeni: [Engel mesafesi ve doğrulama kontrollü graf raporu](veriler/islenmis/fef_a_blok_zemin/iyilestirilmis_graf_raporu.md). Önceki sonuçlar korunmuştur.
 
-Yeni: [Manuel oda–kapı–koridor referans modeli](veriler/islenmis/fef_a_blok_zemin/oda_kapi_koridor_raporu.md). Çalıştırma: `/opt/anaconda3/bin/python betikler/kat_plani_deneyi.py --regions`.
+Yeni: [Manuel oda–kapı–koridor referans modeli](veriler/islenmis/fef_a_blok_zemin/oda_kapi_koridor_raporu.md). Çalıştırma: `python3 betikler/kat_plani_deneyi.py --regions`.
 
 ## Nereden başlamalı?
 
@@ -55,10 +64,10 @@ Yeni: [Manuel oda–kapı–koridor referans modeli](veriler/islenmis/fef_a_blok
 Proje kökünden, mevcut Anaconda ortamıyla; kurulum/indirme gerekmez:
 
 ```sh
-/opt/anaconda3/bin/python betikler/kat_plani_deneyi.py
-/opt/anaconda3/bin/python betikler/kat_plani_deneyi.py --automatic
-/opt/anaconda3/bin/python betikler/kat_plani_deneyi.py --improved
-/opt/anaconda3/bin/python -m unittest discover -s testler -v
+python3 betikler/kat_plani_deneyi.py
+python3 betikler/kat_plani_deneyi.py --automatic
+python3 betikler/kat_plani_deneyi.py --improved
+python3 -m unittest discover -s testler -v
 ```
 
 İlk komut manuel karşılaştırma grafını, ikincisi tarihsel otomatik aday grafı üretir. `--improved` eski çıktıları yazmadan engel açıklığı denetimli yeni aday ağı üretir; yalnızca açıkça onaylı kenarlarla rota yetkisi verir. Şu anda onaylı kenar yoktur. Standart `--help`, `--pdf`, `--review`, `--output`, `--raster`, `--start`, `--goal`, `--automatic` seçenekleri korunmuştur. `--start` ve `--goal` manuel akış içindir. PDF ilk sayfası macOS `sips` ile rasterleştirilir; diğer platformda mevcut raster `--raster` ile verilebilir. Çözünürlük ve kırpma inceleme girdisiyle uyuşmalıdır. `--output` kullanıldığında manuel karşılaştırma istatistiği için o dizinde manuel graf da bulunmalıdır; bulunmazsa otomatik graf yine üretilir, karşılaştırma alanı eklenmez.
@@ -70,7 +79,7 @@ Otomatik graf **yürünebilir alan adayıdır**, fiziksel geçiş doğrulaması 
 ## Yerel kat planı etiketleme arayüzü
 
 ```sh
-/opt/anaconda3/bin/python betikler/kat_plani_etiketleme.py
+python3 betikler/kat_plani_etiketleme.py
 ```
 
 Tarayıcıda **http://127.0.0.1:8765** adresini açın. Port doluysa `--port 8766` kullanabilirsiniz. Sunucuyu terminalde `Ctrl+C` ile durdurun. Flask geliştirme sunucusu yalnızca yerel bilgisayara bağlanır; yayınlama veya internet bağlantısı gerekmez. Kurulu Flask/Pillow/NumPy/SciPy kullanılır; paket indirilmez. Bu, mobil uygulama veya çok kullanıcılı bir sunucu değildir.
@@ -95,7 +104,7 @@ Arayüzde “manuel doğruladım” seçmek **graf kenarı açmaz**. Dışa akta
 Testler:
 
 ```sh
-/opt/anaconda3/bin/python -m unittest discover -s testler -v
+python3 -m unittest discover -s testler -v
 node testler/test_etiketleme_arayuzu.js
 ```
 

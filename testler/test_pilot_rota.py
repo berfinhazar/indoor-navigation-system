@@ -50,6 +50,20 @@ class PilotRotaTestleri(unittest.TestCase):
         self.assertEqual(result['distance_m'], 20)
         self.assertIn('Asansörü kullanarak 1. kata geçin.', result['instructions'])
 
+    def test_surumlu_oda_hedefi_koridora_bagli_kapi_gerektirir(self):
+        model = _model()
+        model['schema_version'] = 2
+        target = model['targets'][0]
+        target.update(room_number='TEST-01', routable=True)
+        with self.assertRaisesRegex(ValueError, 'kapı bağlantısı'):
+            pilot_rota(model, 'qr', 'oda')
+        model['nodes'][-1]['kind'] = 'door'
+        model['nodes'][-2]['kind'] = 'corridor'
+        self.assertEqual(pilot_rota(model, 'qr', 'oda')['distance_m'], 23)
+        model['edges'][-1]['status'] = 'pilot_candidate'
+        with self.assertRaisesRegex(ValueError, 'kapı bağlantısı'):
+            pilot_rota(model, 'qr', 'oda')
+
     def test_bilinmeyen_referans_ve_hedef(self):
         with self.assertRaisesRegex(ValueError, 'Başlangıç'):
             pilot_rota(_model(), 'eksik', 'oda')

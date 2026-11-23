@@ -52,7 +52,7 @@ def etiketli_odalari_ekle(model, floor, reference):
             continue
         room_id = f"etiket:{floor_id}:{region['id']}"
         label = ' · '.join(filter(None, (number, name, floor['name'])))
-        room = dict(id=room_id, name=label, room_number=number, floor_id=floor_id)
+        room = dict(id=room_id, name=label, room_number=number, floor_id=floor_id, aliases=[])
         key = oda_anahtari(number)
         if key:
             existing_target = next((t for t in model['targets']
@@ -79,7 +79,7 @@ def etiketli_odalari_ekle(model, floor, reference):
                     candidates.append((dist(door['xy'], projection), door['xy'], projection, edge))
         if not candidates:
             polygon = region['polygon']
-            model['rooms'].append(dict(room, xy=[round(sum(p[i] for p in polygon) / len(polygon))
+            model['rooms'].append(dict(room, routable=False, xy=[round(sum(p[i] for p in polygon) / len(polygon))
                                                 for i in range(2)]))
             continue
 
@@ -87,12 +87,12 @@ def etiketli_odalari_ekle(model, floor, reference):
         projection_id = room_id + ':koridor'
         door_id = room_id + ':kapi'
         model['nodes'].extend([
-            dict(id=projection_id, floor_id=floor_id, xy=projection),
-            dict(id=door_id, floor_id=floor_id, xy=door_xy),
+            dict(id=projection_id, floor_id=floor_id, xy=projection, kind='junction'),
+            dict(id=door_id, floor_id=floor_id, xy=door_xy, kind='door'),
         ])
         for endpoint in (edge['source'], edge['target']):
             model['edges'].append(dict(source=endpoint, target=projection_id, kind='corridor',
                                        status=edge['status'], weight=dist(nodes[endpoint], projection) / scale))
         model['edges'].append(dict(source=projection_id, target=door_id, kind='corridor',
                                    status=edge['status'], weight=approach_length / scale))
-        model['targets'].append(dict(room, node_id=door_id))
+        model['targets'].append(dict(room, node_id=door_id, routable=True))

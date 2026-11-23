@@ -15,6 +15,36 @@ class PilotApiTestleri(unittest.TestCase):
         self.client = create_app().test_client()
         self.model = self.client.get('/api/pilot/model').get_json()
 
+    def test_surumlu_pilot_modeli(self):
+        model = self.model
+        self.assertEqual(model['schema_version'], 2)
+        self.assertEqual(model['north_offset_deg'], 0)
+        self.assertTrue(all(floor['scale_verified'] is False for floor in model['floors']))
+        nodes = {node['id']: node for node in model['nodes']}
+        self.assertEqual(len(model['rooms']), 83)
+        self.assertEqual(len(model['targets']), 5)
+        for room in model['rooms']:
+            self.assertFalse(room['routable'])
+            self.assertIsInstance(room['aliases'], list)
+            self.assertIn('room_number', room)
+        for target in model['targets']:
+            if 'room_number' in target:
+                self.assertTrue(target['routable'])
+                self.assertEqual(nodes[target['node_id']]['kind'], 'door')
+        self.assertEqual(
+            [{k: edge[k] for k in ('source', 'target', 'kind')} for edge in model['edges']
+             if edge['kind'] in ('stairs', 'elevator')],
+            model['floor_connections'],
+        )
+
+    def test_baglantisiz_oda_icin_rota_hatasi(self):
+        response = self.client.post('/api/pilot/route', json={
+            'anchor_id': 'zemin_demo',
+            'target_id': self.model['rooms'][0]['id'],
+        })
+        self.assertEqual(response.status_code, 400)
+        self.assertIn('kapı bağlantısı', response.get_json()['error'])
+
     def test_uc_katli_demo_rotasi(self):
         response = self.client.post('/api/pilot/route', json={
             'anchor_id': 'zemin_demo',
@@ -44,6 +74,16 @@ class PilotApiTestleri(unittest.TestCase):
             'step_m': 0.75,
             'heading_deg': 90,
         })
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.get_json()['xy'], [1015, 1200])
+
+    def test_adim_plan_kuzey_ofsetini_kullanir(self):
+        self.model['north_offset_deg'] = 90
+        with patch('betikler.kat_plani_etiketleme.pilot_modeli', return_value=self.model):
+            response = self.client.post('/api/pilot/step', json={
+                'floor_id': 'zemin_kat', 'xy': [1000, 1200],
+                'step_m': 0.75, 'heading_deg': 0,
+            })
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.get_json()['xy'], [1015, 1200])
 
@@ -90,6 +130,12 @@ class PilotApiTestleri(unittest.TestCase):
                                      regions=['test_oda', 'test_koridor'], **status)]
                 response = self.client.post('/api/pilot/rooms/kat_1', json=doc)
                 self.assertEqual(response.get_json(), {'located': 0, 'routable': 1})
+                model = self.client.get('/api/pilot/model').get_json()
+                target = next(t for t in model['targets'] if t['id'] == 'etiket:kat_1:test_oda')
+                door = next(n for n in model['nodes'] if n['id'] == target['node_id'])
+                self.assertEqual(door['kind'], 'door')
+                self.assertTrue(target['routable'])
+                self.assertEqual(target['aliases'], [])
                 route = self.client.post('/api/pilot/route', json={
                     'anchor_id': 'zemin_demo', 'target_id': 'etiket:kat_1:test_oda',
                 })

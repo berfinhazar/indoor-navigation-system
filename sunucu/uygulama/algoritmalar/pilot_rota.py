@@ -5,6 +5,9 @@ from math import atan2, degrees
 from .en_kisa_yol import dijkstra
 
 
+KAPI_BAGLANTISI_HATASI = 'Oda için koridora bağlı bir kapı bağlantısı bulunamadı.'
+
+
 def _donus(baslangic, kose, bitis):
     giris_x, giris_y = kose[0] - baslangic[0], kose[1] - baslangic[1]
     cikis_x, cikis_y = bitis[0] - kose[0], bitis[1] - kose[1]
@@ -28,6 +31,8 @@ def pilot_rota(model, anchor_id, target_id, elevator_only=False):
     if anchor_id not in anchors:
         raise ValueError('Başlangıç referansı bulunamadı.')
     if target_id not in targets:
+        if any(room['id'] == target_id for room in model.get('rooms', [])):
+            raise ValueError(KAPI_BAGLANTISI_HATASI)
         raise ValueError('Hedef bulunamadı.')
 
     anchor, target = anchors[anchor_id], targets[target_id]
@@ -57,6 +62,24 @@ def pilot_rota(model, anchor_id, target_id, elevator_only=False):
         selected = edge_by_nodes.get(key)
         if selected is None or edge['weight'] < selected['weight']:
             edge_by_nodes[key] = edge
+
+    if model.get('schema_version', 1) >= 2 and 'room_number' in target:
+        door_id = target['node_id']
+        corridor_nodes = set()
+        for edge in edges:
+            if edge['kind'] != 'corridor':
+                continue
+            if edge['source'] == door_id:
+                corridor_nodes.add(edge['target'])
+            if edge['target'] == door_id:
+                corridor_nodes.add(edge['source'])
+        if (
+            target.get('routable') is not True
+            or nodes.get(door_id, {}).get('kind') != 'door'
+            or not any(nodes[node_id].get('kind') in ('corridor', 'junction', 'anchor')
+                       for node_id in corridor_nodes)
+        ):
+            raise ValueError(KAPI_BAGLANTISI_HATASI)
 
     try:
         path, distance = dijkstra({'nodes': model['nodes'], 'edges': edges},

@@ -116,7 +116,8 @@ def create_app():
         data = request.get_json(silent=True)
         if not isinstance(data, dict):
             return jsonify(error='Adım bilgisi gerekli.'), 400
-        kat = next((floor for floor in pilot_modeli()['floors']
+        model = pilot_modeli()
+        kat = next((floor for floor in model['floors']
                     if floor['id'] == data.get('floor_id')), None)
         xy, mesafe, yon = data.get('xy'), data.get('step_m'), data.get('heading_deg')
         if (
@@ -125,7 +126,7 @@ def create_app():
             or not 0 < mesafe <= 2 or not 0 <= yon < 360
         ):
             return jsonify(error='Kat, konum, adım uzunluğu veya yön geçersiz.'), 400
-        yeni = advance(xy, mesafe, yon, kat['pixels_per_metre'])
+        yeni = advance(xy, mesafe, yon, kat['pixels_per_metre'], model.get('north_offset_deg', 0))
         if any(not (0 <= x < kat['width'] and 0 <= y < kat['height']) for x, y in (xy, yeni)):
             return jsonify(error='Konum planın sınırları dışında.'), 400
         return jsonify(xy=yeni, heading_deg=yon)

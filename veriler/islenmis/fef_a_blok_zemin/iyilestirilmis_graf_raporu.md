@@ -3,8 +3,8 @@
 ## Çalıştırma ve koruma
 
 ```sh
-/opt/anaconda3/bin/python betikler/kat_plani_deneyi.py --improved
-/opt/anaconda3/bin/python -m unittest discover -s testler -v
+python3 betikler/kat_plani_deneyi.py --improved
+python3 -m unittest discover -s testler -v
 ```
 
 Yeni mod mevcut `kirpilmis_kat_plani.png`, önceki otomatik grafın kaynak bilgisi ve manuel inceleme girdisini okur. Eski manuel/otomatik graf ve görselleri yeniden yazmaz. PDF ve kırpma uyumu denetlenir; yeni graf raster SHA-256 özetini de saklar. Eski modlar karşılaştırma deneyidir: `--automatic` geçmişteki raster aday rota davranışını korur, doğrulanmış navigasyon modu değildir. Yeni mod `--automatic` ile birlikte çalıştırılamaz.
