@@ -31,8 +31,8 @@ Sensörsüz örnek yürüyüş için `flutter run -d chrome` kullanılabilir.
 2. iPhone'da **QR okut ve takibi başlat** düğmesine basın. İlk kullanımda kamera
    ve Hareket ve Fitness izinlerini verin. Uygulama QR kimliğinden katı,
    başlangıç koordinatını ve başlangıç yönünü yükler.
-3. Karttaki yöne bakarken telefonu ekranı yukarı bakacak şekilde sabit tutun.
-   Takip açılınca telefonun üst kenarını yürüyüş yönünüzde tutarak ilerleyin.
+3. Karttaki yöne bakarken telefonu önünüzde sabit tutun. Dik tutuşta ekran
+   size dönük, öne eğik tutuşta üst kenar yürüyüş yönünüzle hizalı olsun.
 4. Düz yürüyüş ve 90° dönüş deneylerinde gerçek bitiş noktasını plan üzerindeki
    izle karşılaştırın. Takip sırasında başka bir kayıtlı noktaya ulaşırsanız
    **QR ile konumu düzelt** düğmesiyle o noktadan yeni bir takip başlatın.
@@ -40,16 +40,33 @@ Sensörsüz örnek yürüyüş için `flutter run -d chrome` kullanılabilir.
 ## Konum hesabı
 
 Core Motion telefon yönünü ve toplam adımı okur. Yön oku, adım sayımı
-beklenmeden yaklaşık 10 Hz sıklıkta güncellenir. Konum, iOS yeni adım
-bildirdiğinde adım boyu, plan ölçeği ve adım bildiriminin zamanına yakın yön
-örneğiyle ilerler. Yakın ve geçerli bir yön örneği bulunmayan adımlar ekranda
-ayrıca sayılır. Toplu adım bildirimleri tek bir açıyla işlendiği için dönüşlerde
-sapma oluşabilir.
+beklenmeden yaklaşık 10 Hz sıklıkta güncellenir. Yerçekimi vektörü, cihazın
+sağ ekseniyle birlikte yatay ileri yönü belirler. Bu hesap dik ve öne eğik
+tutuş arasında sürekli değişir. Telefon yana yatıp sağ ekseni yerçekimine
+yaklaştığında yön belirsizleşir. QR başlangıcındaki yön, sensörün göreli
+yönünü kat planına bağlar.
+
+Tek adımda bildirimin bitişine yakın yön kullanılır. Toplu bildirimde önceki
+adım güncellemesinden itibaren alınan geçerli açıların dairesel ortalaması
+kullanılır. Böylece 359° ve 1° gibi örnekler 0° çevresinde birleşir. Örnekler
+yetersiz veya birbirine zıtsa ilgili adımlar işlenemeyen adım sayısına eklenir.
 
 Adım uzunluğu varsayılan olarak 0,70 m ve pilot ölçeği 20 piksel/metredir.
 Takip ön planda ve QR ile belirlenen katta çalışır. Kat değiştirdiğinizde yeni
 katın QR kodunu okutun. QR bulunmayan noktadan otomatik başlangıç, sensörle kat
 değişimi algılama ve duvar/koridor düzeltmesi saha verisinden sonraki aşamalardır.
+
+Adım uzunluğunu ölçmek için takip kapalıyken düz bir hatta ölçtüğünüz mesafeyi
+girin. Başlangıç çizgisinde **Adım kalibrasyonunu başlat** düğmesine basın,
+başlangıç mesajından sonra yürüyün ve bitiş çizgisinde **Ölçümü bitir**
+düğmesine basın. Uygulama mesafeyi iOS adım sayısına böler ve sonucu cihazda
+saklar. Sonraki açılışta bu değer adım uzunluğu alanına yüklenir.
+
+iPhone 13 üzerinde dik ve eğik tutuşta yönün işareti ve kararlılığı, tutuş
+değiştirirken okunamayan adım sayısı, toplu bildirimin L dönüşteki hatası ve
+20 m ölçümünün tekrarlanabilirliği ile uygulama yeniden açıldığında kaydın
+yüklenmesi doğrulanmalıdır. Toplu bildirim her adımın açısını ayrı vermediği
+için keskin dönüşlerde ortalama yön hâlâ konum hatası üretebilir.
 
 ## Rota çekirdeği testleri
 

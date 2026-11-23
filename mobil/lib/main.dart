@@ -68,10 +68,12 @@ class _TakipEkraniState extends State<TakipEkrani>
     with WidgetsBindingObserver {
   static const qrKanali = MethodChannel('kapali_alan/qr');
   static const kanal = EventChannel('kapali_alan/hareket');
+  static const kalibrasyonKanali = MethodChannel('kapali_alan/kalibrasyon');
   static const yonler = {0: '↑ Yukarı', 90: '→ Sağa', 180: '↓ Aşağı', 270: '← Sola'};
 
   final veri = Referans.yukle();
   final adimAlani = TextEditingController(text: '0,70');
+  final mesafeAlani = TextEditingController(text: '20');
   final harita = TransformationController();
   StreamSubscription<dynamic>? akis;
   Timer? hazirlik;
@@ -84,6 +86,8 @@ class _TakipEkraniState extends State<TakipEkrani>
   bool canli = false;
   bool ornek = false;
   bool taraniyor = false;
+  bool olcumSuruyor = false;
+  bool olcumBekleniyor = false;
   bool yonGecerli = true;
   String durum = 'Başlangıç noktasındaki QR kodu okutun.';
 
@@ -94,6 +98,7 @@ class _TakipEkraniState extends State<TakipEkrani>
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    if (ios) kayitliAdimUzunlugunuOku();
   }
 
   @override
@@ -110,9 +115,63 @@ class _TakipEkraniState extends State<TakipEkrani>
     hazirlik?.cancel();
     akis?.cancel();
     adimAlani.dispose();
+    mesafeAlani.dispose();
     harita.dispose();
     sonYon.dispose();
     super.dispose();
+  }
+
+  String metreYaz(double metre) => metre.toStringAsFixed(3).replaceAll('.', ',');
+
+  Future<void> kayitliAdimUzunlugunuOku() async {
+    try {
+      final kayit = await kalibrasyonKanali.invokeMethod<num>('oku');
+      if (mounted && kayit != null && !takipAcik && !olcumSuruyor &&
+          !olcumBekleniyor && adimAlani.text == '0,70') {
+        adimAlani.text = metreYaz(kayit.toDouble());
+      }
+    } on PlatformException {
+      // Yerel kayıt okunamazsa kullanıcı adım uzunluğunu elle girebilir.
+    } on MissingPluginException {
+      // iOS köprüsü hazırlanmamışsa elle girilen değer kullanılabilir.
+    }
+  }
+
+  Future<void> adimKalibrasyonu(String islem) async {
+    if (olcumBekleniyor) return;
+    final mesafe = double.tryParse(mesafeAlani.text.trim().replaceAll(',', '.'));
+    if (islem != 'iptal' && (mesafe == null || !mesafe.isFinite || mesafe <= 0)) {
+      setState(() => durum = 'Ölçtüğünüz yürüyüş mesafesini metre olarak girin.');
+      return;
+    }
+    setState(() => olcumBekleniyor = true);
+    try {
+      if (islem == 'bitir') {
+        final sonuc = await kalibrasyonKanali.invokeMapMethod<String, num>(islem, mesafe);
+        if (!mounted || sonuc == null) return;
+        final olculen = metreYaz(sonuc['uzunluk']!.toDouble());
+        adimAlani.text = olculen;
+        setState(() {
+          olcumSuruyor = false;
+          durum = "${sonuc['adim']} adım ölçüldü. Adım uzunluğu $olculen m olarak kaydedildi.";
+        });
+      } else {
+        await kalibrasyonKanali.invokeMethod<void>(islem);
+        if (!mounted) return;
+        setState(() {
+          olcumSuruyor = islem == 'baslat';
+          durum = olcumSuruyor
+              ? 'Ölçtüğünüz mesafeyi yürüyün. Bitiş çizgisinde Ölçümü bitir düğmesine basın.'
+              : 'Adım kalibrasyonu iptal edildi.';
+        });
+      }
+    } on PlatformException catch (hata) {
+      if (mounted) setState(() => durum = hata.message ?? 'Adım kalibrasyonu yapılamadı.');
+    } on MissingPluginException {
+      if (mounted) setState(() => durum = 'iPhone kalibrasyon köprüsü yüklenemedi.');
+    } finally {
+      if (mounted) setState(() => olcumBekleniyor = false);
+    }
   }
 
   void durdur(String mesaj) {
@@ -170,13 +229,13 @@ class _TakipEkraniState extends State<TakipEkrani>
       canli = sensor;
       ornek = !sensor;
       durum = sensor
-          ? 'QR levhasındaki yöne bakın. Telefonu ekran yukarı bakacak şekilde sabit tutun.'
+          ? 'QR levhasındaki yöne bakın. Telefonu dik veya öne eğik ve sabit tutun.'
           : 'Örnek yürüyüş açık.';
     });
     if (!sensor) return;
 
     hazirlik = Timer(const Duration(seconds: 12), () {
-      durdur('Yön okunamadı. Telefonu dik tutmak yerine öne doğru yatırıp tekrar deneyin.');
+      durdur('Yön okunamadı. Telefonu yana yatırmadan sabit tutup tekrar deneyin.');
     });
     var adimSayaciHazir = false;
     akis = kanal.receiveBroadcastStream().listen((olay) {
@@ -199,7 +258,7 @@ class _TakipEkraniState extends State<TakipEkrani>
       final toplam = olay['adim'] as int;
       if (!adimSayaciHazir) {
         adimSayaciHazir = true;
-        setState(() => durum = 'Sensör takibi açık. Telefonun üst kenarı yürüyüş yönünü göstersin.');
+        setState(() => durum = 'Sensör takibi açık. Telefonu önünüzde, yürüyüş yönünüzle hizalı tutun.');
       }
       ilerle(referans, toplam, planYonu);
     }, onError: (Object hata) {
@@ -290,7 +349,7 @@ class _TakipEkraniState extends State<TakipEkrani>
                 const SizedBox(height: 8),
                 Text('$adim adım · $metre m tahmini'),
                 if (canli && !yonGecerli)
-                  const Text('Yön okunamıyor. Telefonu ekran yukarı bakacak şekilde tutun.'),
+                  const Text('Yön okunamıyor. Telefonu yana yatırmadan önünüzde tutun.'),
                 if (islenemeyenAdim > 0)
                   Text('$islenemeyenAdim adımda yön okunamadı.'),
                 if (iz.isNotEmpty && !(Offset.zero & referans.boyut).contains(iz.last))
@@ -301,16 +360,37 @@ class _TakipEkraniState extends State<TakipEkrani>
                 if (!takipAcik) ...[
                   TextField(
                     controller: adimAlani,
+                    enabled: !olcumSuruyor && !olcumBekleniyor,
                     decoration: const InputDecoration(labelText: 'Adım uzunluğu (m)'),
                     keyboardType: const TextInputType.numberWithOptions(decimal: true),
                   ),
                   const SizedBox(height: 12),
-                  if (ios)
+                  if (ios) ...[
                     FilledButton.icon(
-                      onPressed: taraniyor ? null : () => qrOku(referanslar),
+                      onPressed: taraniyor || olcumSuruyor || olcumBekleniyor
+                          ? null
+                          : () => qrOku(referanslar),
                       icon: const Icon(Icons.qr_code_scanner),
                       label: const Text('QR okut ve takibi başlat'),
                     ),
+                    TextField(
+                      controller: mesafeAlani,
+                      enabled: !olcumSuruyor && !olcumBekleniyor && !taraniyor,
+                      decoration: const InputDecoration(labelText: 'Kalibrasyon mesafesi (m)'),
+                      keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                    ),
+                    OutlinedButton(
+                      onPressed: olcumBekleniyor || taraniyor
+                          ? null
+                          : () => adimKalibrasyonu(olcumSuruyor ? 'bitir' : 'baslat'),
+                      child: Text(olcumSuruyor ? 'Ölçümü bitir' : 'Adım kalibrasyonunu başlat'),
+                    ),
+                    if (olcumSuruyor)
+                      TextButton(
+                        onPressed: olcumBekleniyor ? null : () => adimKalibrasyonu('iptal'),
+                        child: const Text('Ölçümü iptal et'),
+                      ),
+                  ],
                   if (!ios)
                     OutlinedButton(
                       onPressed: () => baslat(referans, sensor: false),
