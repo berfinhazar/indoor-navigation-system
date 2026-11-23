@@ -64,3 +64,14 @@ Test, sürüm 2 pilot verisini ve Python rota servisinin
 [`test/veri/rota_referans.json`](test/veri/rota_referans.json) çıktısını okur.
 Düğüm sırasını, mesafeyi, kat parçalarını, talimatları ve hata mesajlarını
 karşılaştırır.
+
+## Konum motoru testleri
+
+Geçerli katın rota parçasını alan saf Dart motoru, adım tahminini rota
+üzerine izdüşürür. Güven yarıçapı QR sonrasında 0,5 m'den başlar ve her
+adımda 0,1 m artar. Bu değerler saha kalibrasyonu bekleyen varsayımlardır.
+Motorun sensörsüz testini depo kökünden çalıştırın.
+
+```sh
+dart mobil/test/konum_motoru_test.dart
+```
