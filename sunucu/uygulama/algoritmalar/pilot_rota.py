@@ -120,4 +120,4 @@ def pilot_rota(model, anchor_id, target_id, elevator_only=False):
         points.append(current['xy'])
 
     instructions.append(f"{target['name']} hedefine vardınız.")
-    return {'segments': segments, 'instructions': instructions, 'distance_m': distance}
+    return {'path': path, 'segments': segments, 'instructions': instructions, 'distance_m': distance}

@@ -1,4 +1,5 @@
 from io import BytesIO
+import json
 from pathlib import Path
 from shutil import copyfile
 from tempfile import TemporaryDirectory
@@ -14,6 +15,19 @@ class PilotApiTestleri(unittest.TestCase):
     def setUp(self):
         self.client = create_app().test_client()
         self.model = self.client.get('/api/pilot/model').get_json()
+
+    def test_dart_rota_referansi_servisle_eslesir(self):
+        root = Path(__file__).resolve().parents[1]
+        file = root / 'mobil/test/veri/rota_referans.json'
+        reference = json.loads(file.read_text(encoding='utf-8'))
+        base = json.loads((PILOT_VERILERI / 'ek_bina.json').read_text(encoding='utf-8'))
+        self.assertEqual(reference['schema_version'], base['schema_version'])
+        with patch('betikler.kat_plani_etiketleme.pilot_modeli', return_value=base):
+            for case in reference['cases']:
+                with self.subTest(case=case['name']):
+                    response = self.client.post('/api/pilot/route', json=case['request'])
+                    self.assertEqual(response.status_code, case['status_code'])
+                    self.assertEqual(response.get_json(), case['result'])
 
     def test_surumlu_pilot_modeli(self):
         model = self.model

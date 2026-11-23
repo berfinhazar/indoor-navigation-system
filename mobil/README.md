@@ -50,3 +50,17 @@ Adım uzunluğu varsayılan olarak 0,70 m ve pilot ölçeği 20 piksel/metredir.
 Takip ön planda ve QR ile belirlenen katta çalışır. Kat değiştirdiğinizde yeni
 katın QR kodunu okutun. QR bulunmayan noktadan otomatik başlangıç, sensörle kat
 değişimi algılama ve duvar/koridor düzeltmesi saha verisinden sonraki aşamalardır.
+
+## Rota çekirdeği testleri
+
+Saf Dart graf yükleme, rota hesabı ve oda araması henüz mobil ekrana bağlı
+değildir. Depo kökünden aşağıdaki komutla ek paket kurmadan test edilebilir.
+
+```sh
+dart mobil/test/rota_test.dart
+```
+
+Test, sürüm 2 pilot verisini ve Python rota servisinin
+[`test/veri/rota_referans.json`](test/veri/rota_referans.json) çıktısını okur.
+Düğüm sırasını, mesafeyi, kat parçalarını, talimatları ve hata mesajlarını
+karşılaştırır.

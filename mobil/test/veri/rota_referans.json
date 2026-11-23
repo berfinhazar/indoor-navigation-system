@@ -1,0 +1,213 @@
+{
+  "schema_version": 2,
+  "cases": [
+    {
+      "name": "ayni_kat",
+      "request": {
+        "anchor_id": "zemin_demo",
+        "target_id": "zemin_bati",
+        "elevator_only": false
+      },
+      "status_code": 200,
+      "result": {
+        "distance_m": 31.05,
+        "instructions": [
+          "Zemin · plan referansı noktasından rotayı takip edin.",
+          "Düz ilerleyin.",
+          "Zemin · Batı koridoru (örnek) hedefine vardınız."
+        ],
+        "path": [
+          "zemin_kat:referans",
+          "zemin_kat:bati"
+        ],
+        "segments": [
+          {
+            "floor_id": "zemin_kat",
+            "points": [
+              [
+                1864,
+                1289
+              ],
+              [
+                1243,
+                1289
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "ayni_kat_kapi",
+      "request": {
+        "anchor_id": "kat_1_demo",
+        "target_id": "oda_g_6101",
+        "elevator_only": false
+      },
+      "status_code": 200,
+      "result": {
+        "distance_m": 27.1,
+        "instructions": [
+          "1. kat · sahanlık adayı noktasından rotayı takip edin.",
+          "Düz ilerleyin.",
+          "Sola dönün.",
+          "Sağa dönün.",
+          "Sola dönün.",
+          "G-6101 · 1. kat hedefine vardınız."
+        ],
+        "path": [
+          "kat_1:merdiven",
+          "kat_1:kavsak",
+          "kat_1:dogu",
+          "kat_1:g_6101_kavsak",
+          "kat_1:g_6101_kapi"
+        ],
+        "segments": [
+          {
+            "floor_id": "kat_1",
+            "points": [
+              [
+                2018,
+                1119
+              ],
+              [
+                2018,
+                1372
+              ],
+              [
+                2096,
+                1372
+              ],
+              [
+                2100,
+                1481
+              ],
+              [
+                2202,
+                1481
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "katlar_arasi",
+      "request": {
+        "anchor_id": "zemin_demo",
+        "target_id": "oda_h_7210",
+        "elevator_only": false
+      },
+      "status_code": 200,
+      "result": {
+        "distance_m": 45.699999999999996,
+        "instructions": [
+          "Zemin · plan referansı noktasından rotayı takip edin.",
+          "Düz ilerleyin.",
+          "Sola dönün.",
+          "Merdiveni kullanarak 1. kata geçin.",
+          "Merdiveni kullanarak 2. kata geçin.",
+          "Düz ilerleyin.",
+          "Sağa dönün.",
+          "Sola dönün.",
+          "H-7210 · 2. kat hedefine vardınız."
+        ],
+        "path": [
+          "zemin_kat:referans",
+          "zemin_kat:kavsak",
+          "zemin_kat:merdiven",
+          "kat_1:merdiven",
+          "kat_2:merdiven",
+          "kat_2:h_7210_alt",
+          "kat_2:h_7210_kavsak",
+          "kat_2:h_7210_kapi"
+        ],
+        "segments": [
+          {
+            "floor_id": "zemin_kat",
+            "points": [
+              [
+                1864,
+                1289
+              ],
+              [
+                1944,
+                1289
+              ],
+              [
+                1944,
+                1196
+              ]
+            ]
+          },
+          {
+            "floor_id": "kat_1",
+            "points": [
+              [
+                2018,
+                1119
+              ]
+            ]
+          },
+          {
+            "floor_id": "kat_2",
+            "points": [
+              [
+                2015,
+                1175
+              ],
+              [
+                2002,
+                1175
+              ],
+              [
+                2002,
+                783
+              ],
+              [
+                1986,
+                783
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "baglantisiz_oda",
+      "request": {
+        "anchor_id": "zemin_demo",
+        "target_id": "oda_g_6102",
+        "elevator_only": false
+      },
+      "status_code": 400,
+      "result": {
+        "error": "Oda için koridora bağlı bir kapı bağlantısı bulunamadı."
+      }
+    },
+    {
+      "name": "olmayan_hedef",
+      "request": {
+        "anchor_id": "zemin_demo",
+        "target_id": "olmayan_hedef",
+        "elevator_only": false
+      },
+      "status_code": 400,
+      "result": {
+        "error": "Hedef bulunamadı."
+      }
+    },
+    {
+      "name": "asansor_yok",
+      "request": {
+        "anchor_id": "zemin_demo",
+        "target_id": "kat_2_hedef",
+        "elevator_only": true
+      },
+      "status_code": 400,
+      "result": {
+        "error": "Seçilen başlangıç ile hedef arasında kullanılabilir rota bulunamadı."
+      }
+    }
+  ]
+}
