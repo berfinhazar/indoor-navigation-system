@@ -23,6 +23,7 @@ class _NavigasyonEkraniState extends State<NavigasyonEkrani>
   static const kanal = EventChannel('kapali_alan/hareket');
   static const kalibrasyonKanali = MethodChannel('kapali_alan/kalibrasyon');
   static const sesKanali = MethodChannel('kapali_alan/ses');
+  static const sahaKanali = MethodChannel('kapali_alan/saha');
   static const yonler = {0: 'Yukarı', 90: 'Sağ', 180: 'Aşağı', 270: 'Sol'};
 
   late final Future<NavigasyonDurumu> veri;
@@ -307,9 +308,10 @@ class _NavigasyonEkraniState extends State<NavigasyonEkrani>
       adim = toplam;
       if (yon == null) {
         islenemeyenAdim += fark;
+        nav.yonuOkunamayanAdimlar(toplam, fark);
       } else {
         for (var i = 0; i < fark; i++) {
-          nav.adimEkle(uzunluk, yon);
+          nav.adimEkle(uzunluk, yon, adimNo: toplam - fark + i + 1);
         }
       }
     });
@@ -322,6 +324,79 @@ class _NavigasyonEkraniState extends State<NavigasyonEkrani>
     ScaffoldMessenger.of(
       context,
     ).showSnackBar(SnackBar(content: Text(nav.mesaj ?? 'Hedefe vardınız.')));
+  }
+
+  Future<void> sahaGunlugunuAc(NavigasyonDurumu nav) async {
+    final gunluk = nav.gunluk;
+    final islem = await showDialog<String>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Saha günlüğü'),
+        content: Text(
+          gunluk.dolu
+              ? 'Kayıt sınırına ulaşıldı. CSV’yi kaydedip yeni ölçüme başlayın.'
+              : '${gunluk.acik ? "Kayıt açık" : "Kayıt kapalı"} · ${gunluk.olaySayisi} olay',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Kapat'),
+          ),
+          if (gunluk.olaySayisi > 0)
+            TextButton(
+              onPressed: () => Navigator.pop(context, 'temizle'),
+              child: const Text('Temizle'),
+            ),
+          if (ios && gunluk.olaySayisi > 0)
+            OutlinedButton(
+              onPressed: () => Navigator.pop(context, 'aktar'),
+              child: const Text('CSV dışa aktar'),
+            ),
+          if (!gunluk.dolu)
+            FilledButton(
+              onPressed: () =>
+                  Navigator.pop(context, gunluk.acik ? 'durdur' : 'baslat'),
+              child: Text(gunluk.acik ? 'Kaydı durdur' : 'Kaydı başlat'),
+            ),
+        ],
+      ),
+    );
+    if (!mounted || islem == null) return;
+    if (islem == 'baslat') {
+      setState(gunluk.baslat);
+    } else if (islem == 'durdur') {
+      setState(gunluk.durdur);
+    } else if (islem == 'temizle') {
+      final onay = await showDialog<bool>(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: const Text('Saha kaydını sil?'),
+          content: const Text(
+            'Bu oturumdaki olaylar silinecek. Dışa aktarılan CSV dosyaları saklanır.',
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context, false),
+              child: const Text('Vazgeç'),
+            ),
+            TextButton(
+              onPressed: () => Navigator.pop(context, true),
+              child: const Text('Sil'),
+            ),
+          ],
+        ),
+      );
+      if (mounted && onay == true) setState(gunluk.temizle);
+    } else if (islem == 'aktar') {
+      try {
+        await sahaKanali.invokeMethod<void>('csvPaylas', gunluk.csv());
+      } on PlatformException catch (hata) {
+        if (mounted)
+          setState(() => durum = hata.message ?? 'CSV dışa aktarılamadı.');
+      } on MissingPluginException {
+        if (mounted) setState(() => durum = 'iPhone CSV köprüsü yüklenemedi.');
+      }
+    }
   }
 
   void hedefSec(NavigasyonDurumu nav, Oda oda) {
@@ -506,6 +581,20 @@ class _NavigasyonEkraniState extends State<NavigasyonEkrani>
                     'Mühendislik Ek Binası',
                     style: TextStyle(fontSize: 19, fontWeight: FontWeight.w800),
                   ),
+                ),
+                IconButton(
+                  tooltip: nav.gunluk.acik
+                      ? 'Saha günlüğü · Kayıt açık'
+                      : 'Saha günlüğü',
+                  onPressed: dinleniyor || taraniyor
+                      ? null
+                      : () => sahaGunlugunuAc(nav),
+                  icon: Icon(
+                    nav.gunluk.acik
+                        ? Icons.fiber_manual_record
+                        : Icons.receipt_long_outlined,
+                  ),
+                  color: nav.gunluk.acik ? Colors.red.shade700 : null,
                 ),
                 IconButton(
                   tooltip: 'Kalibrasyon ayarları',

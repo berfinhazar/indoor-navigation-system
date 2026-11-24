@@ -4,13 +4,16 @@ import 'graf.dart';
 import 'konum.dart';
 import 'konum_motoru.dart';
 import 'rota.dart';
+import 'saha_gunlugu.dart';
 
 typedef Talimat = ({String metin, double mesafe});
 
 class NavigasyonDurumu {
-  NavigasyonDurumu(this.graf);
+  NavigasyonDurumu(this.graf, {SahaGunlugu? gunluk})
+    : gunluk = gunluk ?? SahaGunlugu();
 
   final Graf graf;
+  final SahaGunlugu gunluk;
   Oda? hedef;
   Baslangic? referans;
   Rota? rota;
@@ -23,6 +26,28 @@ class NavigasyonDurumu {
   List<Talimat> _talimatlar = [];
   int _adimSayisi = 0;
   double _parcaMesafesi = 0;
+
+  void _olay(
+    SahaOlayi olay, {
+    int? adimNo,
+    int? adimArtisi,
+    double? hamYon,
+    double? sapma,
+  }) {
+    gunluk.ekle(
+      olay,
+      kat: konumKati,
+      hedef: hedef?.id,
+      adimNo: adimNo,
+      adimArtisi: adimArtisi,
+      hamYon: hamYon,
+      tahmin: _tahmin,
+      eslenen: _motor?.durum.eslenenKonum,
+      guven: _tahmin == null ? null : guvenYaricapi,
+      sapma: sapma,
+      beklenenKat: beklenenKat,
+    );
+  }
 
   String? get konumKati =>
       referans == null ? null : graf.dugumler[referans!.dugumId]!.katId;
@@ -77,7 +102,7 @@ class NavigasyonDurumu {
     if (noktaMesafesi(dugum.konum, _tahmin!) <= 1e-6) {
       _referanstanRota();
     } else {
-      _konumdanRota();
+      _olay(_konumdanRota() ? SahaOlayi.rota : SahaOlayi.rotaBulunamadi);
     }
   }
 
@@ -93,6 +118,7 @@ class NavigasyonDurumu {
     _adimSayisi = 0;
     yon = yeni.yon + graf.kuzeyOfseti;
     _rotayiSil();
+    _olay(SahaOlayi.qr, adimNo: 0, hamYon: yon);
     if (hedef?.rotalanabilir == true) _referanstanRota();
     return true;
   }
@@ -106,7 +132,12 @@ class NavigasyonDurumu {
     yon = planYonu == null ? null : _motor?.yonHizala(planYonu) ?? planYonu;
   }
 
-  void adimEkle(double metre, double planYonu) {
+  void yonuOkunamayanAdimlar(int toplam, int artis) {
+    if (_tahmin == null || vardi || beklenenKat != null) return;
+    _olay(SahaOlayi.yonEksik, adimNo: toplam, adimArtisi: artis);
+  }
+
+  void adimEkle(double metre, double planYonu, {int? adimNo}) {
     if (_tahmin == null || vardi || beklenenKat != null) return;
     _adimSayisi++;
     final motor = _motor;
@@ -117,27 +148,45 @@ class NavigasyonDurumu {
         planYonu,
       );
       yon = planYonu;
+      _olay(SahaOlayi.adim, adimNo: adimNo, adimArtisi: 1, hamYon: planYonu);
       return;
     }
     final sonuc = motor.adimEkle(adimMetre: metre, planYonu: planYonu);
     _tahmin = sonuc.tahminiKonum;
     yon = sonuc.planYonu;
+    _olay(
+      SahaOlayi.adim,
+      adimNo: adimNo,
+      adimArtisi: 1,
+      hamYon: planYonu,
+      sapma: sonuc.sapmaMesafesi,
+    );
     if (sonuc.sapmaOlayi) {
+      _olay(
+        SahaOlayi.sapma,
+        adimNo: adimNo,
+        hamYon: planYonu,
+        sapma: sonuc.sapmaMesafesi,
+      );
       if (_konumdanRota()) {
+        _olay(SahaOlayi.yenidenRota, adimNo: adimNo, hamYon: planYonu);
         if (!vardi) mesaj = 'Sapma algılandı. Rota güncellendi.';
       } else {
+        _olay(SahaOlayi.rotaBulunamadi, adimNo: adimNo, hamYon: planYonu);
         mesaj = 'Sapma algılandı. Konumu düzeltmek için QR okutun.';
       }
       return;
     }
-    _bitiseBak();
+    _bitiseBak(adimNo: adimNo);
   }
 
   void _referanstanRota() {
     try {
       _rotayiKur(rotaHesapla(graf, referans!.id, hedef!.id));
+      _olay(SahaOlayi.rota);
     } on RotaHatasi catch (hata) {
       mesaj = hata.mesaj;
+      _olay(SahaOlayi.rotaBulunamadi);
     }
   }
 
@@ -240,7 +289,7 @@ class NavigasyonDurumu {
     _bitiseBak();
   }
 
-  void _bitiseBak() {
+  void _bitiseBak({int? adimNo}) {
     final parcalar = rota!.parcalar;
     final parca = parcalar.first;
     final olcek = graf.katlar[parca.katId]!.pikselMetre;
@@ -250,9 +299,11 @@ class NavigasyonDurumu {
     }
     if (parcalar.length > 1) {
       beklenenKat = parcalar[1].katId;
+      _olay(SahaOlayi.katQrBekleniyor, adimNo: adimNo);
     } else {
       vardi = true;
       mesaj = '${hedef!.ad} hedefine vardınız.';
+      _olay(SahaOlayi.varis, adimNo: adimNo);
     }
   }
 

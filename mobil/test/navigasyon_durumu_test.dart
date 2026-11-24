@@ -71,8 +71,10 @@ void main() {
   );
 
   final sapma = NavigasyonDurumu(graf);
+  sapma.gunluk.baslat();
   sapma.qrKonumu(zemin);
   sapma.hedefSec(bati);
+  sapma.yonuOkunamayanAdimlar(2, 2);
   for (var i = 0; i < 4; i++) {
     sapma.adimEkle(1, 90);
   }
@@ -89,6 +91,17 @@ void main() {
     'QR olmadan güven yarıçapı sıfırlanmamalı',
   );
   kontrol(!graf.dugumler.containsKey('gecici_konum'), 'Ana graf değişmemeli');
+  final kayit = sapma.gunluk.csv();
+  final sapmaSatiri = kayit.indexOf(',sapma,');
+  final yenidenRotaSatiri = kayit.indexOf(',yeniden_rota,');
+  kontrol(
+    sapmaSatiri >= 0 && yenidenRotaSatiri > sapmaSatiri,
+    'Sapma ve yeniden rota sırasıyla yazılmalı',
+  );
+  kontrol(
+    kayit.contains(',yon_eksik,zemin_kat,zemin_bati,2,2,'),
+    'Yönü bilinmeyen adımlar ayrı yazılmalı',
+  );
 
   print(
     'Arama hedefi, dönüş, kat QR geçişi, varış ve yeniden rota kontrolleri geçti.',

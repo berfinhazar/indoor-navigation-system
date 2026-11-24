@@ -14,6 +14,7 @@ import VisionKit
     private var qrKanali: FlutterMethodChannel?
     private var kalibrasyonKanali: FlutterMethodChannel?
     private var sesKanali: FlutterMethodChannel?
+    private var sahaKanali: FlutterMethodChannel?
     private var tarayici: AnyObject?
 
     func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
@@ -47,6 +48,26 @@ import VisionKit
         }
         self.sesKanali = sesKanali
 
+        if let sahaRegistrar = engineBridge.pluginRegistry.registrar(forPlugin: "KapaliAlanSaha") {
+            let sahaKanali = FlutterMethodChannel(
+                name: "kapali_alan/saha", binaryMessenger: sahaRegistrar.messenger()
+            )
+            sahaKanali.setMethodCallHandler { call, sonuc in
+                guard call.method == "csvPaylas" else {
+                    sonuc(FlutterMethodNotImplemented)
+                    return
+                }
+                guard let csv = call.arguments as? String, !csv.isEmpty,
+                      let ekran = sahaRegistrar.viewController,
+                      ekran.viewIfLoaded?.window != nil, ekran.presentedViewController == nil else {
+                    sonuc(FlutterError(code: "csv", message: "CSV paylaşım ekranı açılamadı.", details: nil))
+                    return
+                }
+                Self.csvPaylas(csv, ekranda: ekran, sonuc: sonuc)
+            }
+            self.sahaKanali = sahaKanali
+        }
+
         guard let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "KapaliAlanQR") else { return }
         let qrKanali = FlutterMethodChannel(name: "kapali_alan/qr", binaryMessenger: registrar.messenger())
         qrKanali.setMethodCallHandler { [weak self] call, sonuc in
@@ -68,6 +89,36 @@ import VisionKit
             tarayici.ac(ekran)
         }
         self.qrKanali = qrKanali
+    }
+
+    private static func csvPaylas(_ csv: String, ekranda ekran: UIViewController,
+                                  sonuc: @escaping FlutterResult) {
+        let dosyalar = FileManager.default
+        let klasor = dosyalar.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
+        let zaman = ISO8601DateFormatter().string(from: Date()).replacingOccurrences(of: ":", with: "-")
+        let dosya = klasor.appendingPathComponent("saha_gunlugu_\(zaman).csv")
+        do {
+            try dosyalar.createDirectory(at: klasor, withIntermediateDirectories: false)
+            try csv.write(to: dosya, atomically: true, encoding: .utf8)
+        } catch {
+            try? dosyalar.removeItem(at: klasor)
+            sonuc(FlutterError(code: "csv", message: "CSV dosyası yazılamadı.", details: nil))
+            return
+        }
+        let paylasim = UIActivityViewController(activityItems: [dosya], applicationActivities: nil)
+        paylasim.popoverPresentationController?.sourceView = ekran.view
+        paylasim.popoverPresentationController?.sourceRect = CGRect(
+            x: ekran.view.bounds.midX, y: ekran.view.bounds.midY, width: 1, height: 1
+        )
+        paylasim.completionWithItemsHandler = { _, _, _, hata in
+            try? dosyalar.removeItem(at: klasor)
+            if hata != nil {
+                sonuc(FlutterError(code: "csv", message: "CSV dışa aktarılamadı.", details: nil))
+            } else {
+                sonuc(nil)
+            }
+        }
+        ekran.present(paylasim, animated: true)
     }
 }
 
