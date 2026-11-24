@@ -1,8 +1,13 @@
 # Kapalı alan konum takibi
 
 Flutter prototipi, Mühendislik Ek Binası'nın üç kat planını ve pilot referans
-noktalarını yerel varlık olarak açar. iPhone uygulaması çalışırken sunucu ve
-internet gerekmez.
+noktalarını yerel varlık olarak açar. Kat planı, metin arama, rota ve hareket
+takibi telefon üzerinde işler. Sesle hedef arama, iOS'un cihazda Türkçe
+tanımayı desteklemesine bağlıdır.
+
+İmzalı iOS derlemesinin iPhone 13'e kurulup açıldığı doğrulandı. Aşağıdaki
+testler sensörsüz rota ve konum davranışını denetler. Sahada yürüyüş,
+çevrimdışı ses ve CSV paylaşımının cihazda uçtan uca doğrulaması bekleniyor.
 
 ## iPhone 13 deneyi
 
@@ -28,7 +33,7 @@ Sensörsüz örnek yürüyüş için `flutter run -d chrome` kullanılabilir.
    doğrulayın. Kat planında zemin başlangıcı sağa, 1. ve 2. kat sahanlıkları
    aşağıya bakacak şekilde tanımlıdır. Kartı doğru başlangıç noktasından,
    tanımlı yöne bakarken okutabileceğiniz şekilde yerleştirin.
-2. iPhone'da **QR okut ve takibi başlat** düğmesine basın. İlk kullanımda kamera
+2. iPhone'da **Başlangıç QR kodunu okut** düğmesine basın. İlk kullanımda kamera
    ve Hareket ve Fitness izinlerini verin. Uygulama QR kimliğinden katı,
    başlangıç koordinatını ve başlangıç yönünü yükler.
 3. Karttaki yöne bakarken telefonu önünüzde sabit tutun. Dik tutuşta ekran
@@ -116,4 +121,21 @@ uçak modundaki ses akışı cihazda doğrulanmalıdır.
 
 ```sh
 dart mobil/test/navigasyon_durumu_test.dart
+```
+
+## Saha günlüğü
+
+Sağ üstteki **Saha günlüğü** menüsünden **Kaydı başlat** seçeneğini kullanın.
+Günlük, adım ve yön verisini, ham ve eşlenmiş konumu, güven yarıçapını,
+sapmayı, yeniden rotayı, kat geçişini ve varışı zaman damgasıyla kaydeder.
+**Kaydı durdur → CSV dışa aktar** ile iOS paylaşım menüsünü açın ve
+**Dosyalara Kaydet** seçeneğini kullanın.
+
+Günlük uygulama oturumu boyunca bellekte tutulur. Uygulamayı kapatmadan
+önce veriyi dışa aktarın. Kayıt 10.000 satıra ulaştığında durur. Senaryolar,
+CSV alanları ve boş ölçüm tabloları [saha test protokolünde](saha_test_protokolu.md)
+yer alıyor.
+
+```sh
+dart --enable-asserts mobil/test/saha_gunlugu_test.dart
 ```

@@ -1,10 +1,12 @@
 # Kat Planı Tabanlı Donanımsız Kapalı Alan Navigasyon Sistemi
 
-Balıkesir Üniversitesi Bilgisayar Mühendisliği bitirme projesi. Amaç, ek konumlandırma donanımı kurmadan kat planı ve telefon sensörleriyle kapalı alan navigasyonu sağlamaktır. Mühendislik Ek Binası için tarayıcıda çalışan katlar arası navigasyon pilotu ve adım verisini işleyen Python konum prototipi vardır. Flutter prototipinde iPhone için QR başlangıcı, adım ve yön sensörü köprüsü eklendi. Cihaz üzerinde derleme ve saha doğrulaması bekliyor.
+Balıkesir Üniversitesi Bilgisayar Mühendisliği bitirme projesi. Amaç, ek konumlandırma donanımı kurmadan kat planı ve telefon sensörleriyle kapalı alan navigasyonu sağlamaktır. Mühendislik Ek Binası pilotu, çevrimdışı çalışan bir iPhone uygulaması ve tarayıcıdan erişilebilen yerel bir Python deneyi içerir.
 
 ## Flutter konum takibi
 
-[Flutter prototipi ve iPhone 13 deneyi](mobil/README.md). QR koddan kat ve başlangıç noktasını yükler. Adım ve yön değişimine göre kat planında tahmini konumu ve yürüyüş izini gösterir.
+- **Uygulandı.** QR başlangıcı ve konum düzeltme, oda arama, Dijkstra rotası, rota üzerinde konum eşleme, dönüş ve kalan mesafe kartları, sapma sonrası yeniden rota, kat QR geçişi ve saha günlüğü. Kurulum ve kullanım adımları [mobil README](mobil/README.md) dosyasında yer alıyor.
+- **Derlendi ve kısmen doğrulandı.** İmzalı uygulama iPhone 13'e yüklendi ve açıldı. Kat geçişi, dönüş ve yeniden rota simüle edilen adımlarla doğrulandı. Apple Speech ve yerel seslendirme, sensör tutuşu, canlı rota ve iOS CSV paylaşımı saha doğrulaması bekliyor. Ölçüm adımları [saha test protokolünde](mobil/saha_test_protokolu.md) yer alıyor.
+- **Planlandı.** Otomatik başlangıç konumlandırması, otomatik kat algılama, olasılıksal filtreleme ve kapı/koridorların saha onaylı otomatik çıkarımı [geliştirme planında](proje_gelistirme_plani.md) izleniyor.
 
 ## Ek bina navigasyon pilotu
 
@@ -55,6 +57,7 @@ Yeni: [Manuel oda–kapı–koridor referans modeli](veriler/islenmis/fef_a_blok
 | `sunucu/uygulama/kat_planlari/` | Görüntü işleme, sınır ve iskelet grafı |
 | `betikler/` | Deneyi çalıştırma |
 | `testler/` | Rota, geometri ve sınır regresyon testleri |
+| `mobil/` | Flutter istemcisi, Swift sensör köprüsü, Dart testleri ve saha protokolü |
 | `veriler/kaynak_kat_planlari/` | Değiştirilmemiş PDF ve manuel inceleme girdisi |
 | `veriler/islenmis/fef_a_blok_zemin/` | Güncel görseller, JSON graf ve raporlar |
 | `veriler/islenmis/fef_a_blok_zemin/arsiv/surum_02/` | Sınır düzeltmesinden önceki deneyler |
