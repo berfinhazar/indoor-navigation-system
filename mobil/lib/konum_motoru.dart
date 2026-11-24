@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'graf.dart';
+import 'konum.dart';
 import 'rota.dart';
 
 typedef KonumDurumu = ({
@@ -37,8 +38,9 @@ class KonumMotoru {
     required double pikselMetre,
     required Nokta baslangic,
     double sonrakiMesafe = 0,
-  })  : _pikselMetre = pikselMetre,
-        _sonrakiMesafe = sonrakiMesafe {
+    int oncekiAdimSayisi = 0,
+  }) : _pikselMetre = pikselMetre,
+       _sonrakiMesafe = sonrakiMesafe {
     if (!pikselMetre.isFinite || pikselMetre <= 0) {
       throw ArgumentError.value(pikselMetre, 'pikselMetre');
     }
@@ -66,7 +68,7 @@ class KonumMotoru {
       ));
       _parcaUzunlugu += uzunluk;
     }
-    qrIleBaslat(baslangic);
+    _konumuKur(baslangic, oncekiAdimSayisi);
   }
 
   static const _sapmaEsigi = 4.0;
@@ -83,14 +85,18 @@ class KonumMotoru {
   int _adimSayisi = 0;
   int _ardisikSapma = 0;
   late KonumDurumu _durum;
+  double? _eslenenKenarYonu;
 
   KonumDurumu get durum => _durum;
 
   /// Geçerli katın rotasını korur ve yeni QR konumundan odometriyi başlatır.
-  KonumDurumu qrIleBaslat(Nokta konum) {
+  KonumDurumu qrIleBaslat(Nokta konum) => _konumuKur(konum, 0);
+
+  KonumDurumu _konumuKur(Nokta konum, int adimSayisi) {
     if (!_gecerliNokta(konum)) throw ArgumentError.value(konum, 'konum');
     final esleme = _esle(konum, 0);
-    _adimSayisi = 0;
+    _eslenenKenarYonu = esleme.kenarYonu;
+    _adimSayisi = adimSayisi;
     _ardisikSapma = 0;
     return _durum = _durumOlustur(konum, esleme, null, false);
   }
@@ -102,31 +108,34 @@ class KonumMotoru {
     }
     if (!planYonu.isFinite) throw ArgumentError.value(planYonu, 'planYonu');
     final yon = planYonu % 360;
-    final aci = yon * math.pi / 180;
     final mesafe = adimMetre * _pikselMetre;
     // İzdüşümü odometriye geri beslemek ardışık sapmayı gizleyebilir.
     final onceki = _durum.tahminiKonum;
-    final tahmin = (
-      x: onceki.x + math.sin(aci) * mesafe,
-      y: onceki.y - math.cos(aci) * mesafe,
-    );
-    if (!_gecerliNokta(tahmin)) throw ArgumentError.value(adimMetre, 'adimMetre');
+    final tahmin = adimIlerle(onceki, mesafe, yon);
+    if (!_gecerliNokta(tahmin))
+      throw ArgumentError.value(adimMetre, 'adimMetre');
 
     final esleme = _esle(tahmin, _durum.ilerleme * _pikselMetre);
     final sapti = math.sqrt(esleme.uzaklikKaresi) / _pikselMetre > _sapmaEsigi;
     _ardisikSapma = sapti ? _ardisikSapma + 1 : 0;
     _adimSayisi++;
 
-    final kenarYonu = esleme.kenarYonu;
-    final fark = kenarYonu == null
-        ? 180.0
-        : ((yon - kenarYonu + 180) % 360 - 180).abs();
+    _eslenenKenarYonu = esleme.kenarYonu;
     return _durum = _durumOlustur(
       tahmin,
       esleme,
-      fark <= _yonToleransi ? kenarYonu : yon,
+      yonHizala(yon),
       _ardisikSapma == _sapmaGuncellemeSayisi,
     );
+  }
+
+  double yonHizala(double planYonu) {
+    final yon = planYonu % 360;
+    final kenarYonu = _eslenenKenarYonu;
+    final fark = kenarYonu == null
+        ? 180.0
+        : ((yon - kenarYonu + 180) % 360 - 180).abs();
+    return fark <= _yonToleransi ? kenarYonu ?? yon : yon;
   }
 
   _Esleme _esle(Nokta konum, double oncekiIlerleme) {
@@ -142,10 +151,10 @@ class KonumMotoru {
     for (final kenar in _kenarlar) {
       final dx = konum.x - kenar.baslangic.x;
       final dy = konum.y - kenar.baslangic.y;
-      final oran = ((dx * kenar.dx + dy * kenar.dy) /
-              (kenar.uzunluk * kenar.uzunluk))
-          .clamp(0.0, 1.0)
-          .toDouble();
+      final oran =
+          ((dx * kenar.dx + dy * kenar.dy) / (kenar.uzunluk * kenar.uzunluk))
+              .clamp(0.0, 1.0)
+              .toDouble();
       final izdusum = (
         x: kenar.baslangic.x + oran * kenar.dx,
         y: kenar.baslangic.y + oran * kenar.dy,
@@ -169,13 +178,17 @@ class KonumMotoru {
   }
 
   KonumDurumu _durumOlustur(
-      Nokta tahmin, _Esleme esleme, double? yon, bool sapmaOlayi) {
+    Nokta tahmin,
+    _Esleme esleme,
+    double? yon,
+    bool sapmaOlayi,
+  ) {
     return (
       tahminiKonum: tahmin,
       eslenenKonum: esleme.konum,
       ilerleme: esleme.ilerleme / _pikselMetre,
-      kalanMesafe: (_parcaUzunlugu - esleme.ilerleme) / _pikselMetre +
-          _sonrakiMesafe,
+      kalanMesafe:
+          (_parcaUzunlugu - esleme.ilerleme) / _pikselMetre + _sonrakiMesafe,
       planYonu: yon,
       sapmaMesafesi: math.sqrt(esleme.uzaklikKaresi) / _pikselMetre,
       sapmaOlayi: sapmaOlayi,

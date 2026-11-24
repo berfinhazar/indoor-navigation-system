@@ -9,6 +9,8 @@ typedef Rota = ({
   double mesafe,
   List<String> talimatlar,
   List<RotaParcasi> parcalar,
+  List<String> gecisTurleri,
+  double ilkKatAgirligi,
 });
 typedef _Komsu = ({String id, Kenar kenar});
 typedef _KuyrukOgesi = ({String id, double mesafe});
@@ -29,8 +31,12 @@ const _yolHatasi = RotaHatasi(
   'Seçilen başlangıç ile hedef arasında kullanılabilir rota bulunamadı.',
 );
 
-Rota rotaHesapla(Graf graf, String baslangicId, String hedefId,
-    {bool yalnizAsansor = false}) {
+Rota rotaHesapla(
+  Graf graf,
+  String baslangicId,
+  String hedefId, {
+  bool yalnizAsansor = false,
+}) {
   final baslangic = graf.baslangiclar[baslangicId];
   if (baslangic == null) {
     throw const RotaHatasi('Başlangıç referansı bulunamadı.');
@@ -74,14 +80,21 @@ Rota rotaHesapla(Graf graf, String baslangicId, String hedefId,
     final kapiKomsulari = komsular[sonId] ?? <_Komsu>[];
     if (!hedef.rotalanabilir ||
         graf.dugumler[sonId]?.tur != 'door' ||
-        !kapiKomsulari.any((komsu) =>
-            komsu.kenar.tur == 'corridor' &&
-            const {'corridor', 'junction', 'anchor'}
-                .contains(graf.dugumler[komsu.id]?.tur))) {
+        !kapiKomsulari.any(
+          (komsu) =>
+              komsu.kenar.tur == 'corridor' &&
+              const {
+                'corridor',
+                'junction',
+                'anchor',
+              }.contains(graf.dugumler[komsu.id]?.tur),
+        )) {
       throw _kapiHatasi;
     }
   }
-  if (sonId == null || !komsular.containsKey(ilkId) || !komsular.containsKey(sonId)) {
+  if (sonId == null ||
+      !komsular.containsKey(ilkId) ||
+      !komsular.containsKey(sonId)) {
     throw const RotaHatasi('Unknown start or goal');
   }
 
@@ -115,33 +128,51 @@ Rota rotaHesapla(Graf graf, String baslangicId, String hedefId,
   final ilk = graf.dugumler[ilkId]!;
   var parca = (katId: ilk.katId, noktalar: [ilk.konum]);
   final parcalar = <RotaParcasi>[parca];
+  final gecisTurleri = <String>[];
+  var ilkKatAgirligi = 0.0;
   final talimatlar = <String>[
     if (yol.length > 1) '${baslangic.ad} noktasından rotayı takip edin.',
   ];
   for (final id in yol.skip(1)) {
     final dugum = graf.dugumler[id]!;
+    final kenar = onceki[id]!.kenar;
     if (dugum.katId != parca.katId) {
-      final arac = onceki[id]!.kenar.tur == 'stairs' ? 'Merdiveni' : 'Asansörü';
+      gecisTurleri.add(kenar.tur);
+      final arac = kenar.tur == 'stairs' ? 'Merdiveni' : 'Asansörü';
       final katAdi = graf.katlar[dugum.katId]!.ad;
-      final varis = katAdi.toLowerCase().endsWith('kat') ? '${katAdi}a' : '$katAdi kata';
+      final varis = katAdi.toLowerCase().endsWith('kat')
+          ? '${katAdi}a'
+          : '$katAdi kata';
       talimatlar.add('$arac kullanarak $varis geçin.');
       parca = (katId: dugum.katId, noktalar: [dugum.konum]);
       parcalar.add(parca);
       continue;
     }
+    if (parcalar.length == 1) ilkKatAgirligi += kenar.agirlik;
     final noktalar = parca.noktalar;
     if (dugum.konum == noktalar.last) continue;
     final talimat = noktalar.length == 1
         ? 'Düz ilerleyin.'
-        : _donus(noktalar[noktalar.length - 2], noktalar.last, dugum.konum);
+        : donusTalimat(
+            noktalar[noktalar.length - 2],
+            noktalar.last,
+            dugum.konum,
+          );
     if (talimat != null) talimatlar.add(talimat);
     noktalar.add(dugum.konum);
   }
   talimatlar.add('${hedef.ad} hedefine vardınız.');
-  return (yol: yol, mesafe: mesafe, talimatlar: talimatlar, parcalar: parcalar);
+  return (
+    yol: yol,
+    mesafe: mesafe,
+    talimatlar: talimatlar,
+    parcalar: parcalar,
+    gecisTurleri: gecisTurleri,
+    ilkKatAgirligi: ilkKatAgirligi,
+  );
 }
 
-String? _donus(Nokta baslangic, Nokta kose, Nokta bitis) {
+String? donusTalimat(Nokta baslangic, Nokta kose, Nokta bitis) {
   final girisX = kose.x - baslangic.x;
   final girisY = kose.y - baslangic.y;
   final cikisX = bitis.x - kose.x;

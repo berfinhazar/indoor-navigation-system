@@ -3,17 +3,32 @@ import 'dart:convert';
 typedef Nokta = ({double x, double y});
 typedef Dugum = ({String id, String katId, Nokta konum, String tur});
 typedef Kenar = ({
-  String kaynak, String hedef, double agirlik, String tur, String durum,
+  String kaynak,
+  String hedef,
+  double agirlik,
+  String tur,
+  String durum,
 });
 typedef KatBaglantisi = ({String kaynak, String hedef, String tur});
 typedef Kat = ({
-  String id, String ad, int genislik, int yukseklik,
-  double pikselMetre, bool olcekDogrulandi,
+  String id,
+  String ad,
+  int genislik,
+  int yukseklik,
+  double pikselMetre,
+  bool olcekDogrulandi,
 });
 typedef Baslangic = ({String id, String ad, String dugumId, double yon});
 typedef Oda = ({
-  String id, String ad, String numara, List<String> takmaAdlar,
-  String? katId, Nokta? konum, String? dugumId, bool rotalanabilir, bool odaKaydi,
+  String id,
+  String ad,
+  String numara,
+  List<String> takmaAdlar,
+  String? katId,
+  Nokta? konum,
+  String? dugumId,
+  bool rotalanabilir,
+  bool odaKaydi,
 });
 
 class Graf {
@@ -40,6 +55,23 @@ class Graf {
   final Map<String, Baslangic> baslangiclar;
   final Map<String, Oda> odalar;
   final Map<String, Oda> hedefler;
+
+  Graf geciciBaslangicEkle(
+    Baslangic baslangic,
+    Dugum dugum,
+    List<Kenar> baglar,
+  ) => Graf._(
+    semaSurumu: semaSurumu,
+    demo: demo,
+    kuzeyOfseti: kuzeyOfseti,
+    katlar: katlar,
+    dugumler: {...dugumler, dugum.id: dugum},
+    kenarlar: [...kenarlar, ...baglar],
+    katBaglantilari: katBaglantilari,
+    baslangiclar: {...baslangiclar, baslangic.id: baslangic},
+    odalar: odalar,
+    hedefler: hedefler,
+  );
 
   factory Graf.jsonOku(String metin) {
     final veri = jsonDecode(metin) as Map<String, dynamic>;
@@ -125,8 +157,11 @@ List<Map<String, dynamic>> _kayitlar(Map<String, dynamic> veri, String alan) =>
 Nokta _nokta(dynamic xy) =>
     (x: (xy[0] as num).toDouble(), y: (xy[1] as num).toDouble());
 
-Oda _oda(Map<String, dynamic> kayit, Map<String, Dugum> dugumler,
-    {required bool hedef}) {
+Oda _oda(
+  Map<String, dynamic> kayit,
+  Map<String, Dugum> dugumler, {
+  required bool hedef,
+}) {
   final dugumId = kayit['node_id'] as String?;
   final xy = kayit['xy'] ?? kayit['room_xy'];
   return (

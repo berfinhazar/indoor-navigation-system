@@ -54,7 +54,7 @@ yetersiz veya birbirine zıtsa ilgili adımlar işlenemeyen adım sayısına ekl
 Adım uzunluğu varsayılan olarak 0,70 m ve pilot ölçeği 20 piksel/metredir.
 Takip ön planda ve QR ile belirlenen katta çalışır. Kat değiştirdiğinizde yeni
 katın QR kodunu okutun. QR bulunmayan noktadan otomatik başlangıç, sensörle kat
-değişimi algılama ve duvar/koridor düzeltmesi saha verisinden sonraki aşamalardır.
+değişimi algılama ve duvar geometrisiyle konum düzeltme araştırma konularıdır.
 
 Adım uzunluğunu ölçmek için takip kapalıyken düz bir hatta ölçtüğünüz mesafeyi
 girin. Başlangıç çizgisinde **Adım kalibrasyonunu başlat** düğmesine basın,
@@ -70,8 +70,8 @@ için keskin dönüşlerde ortalama yön hâlâ konum hatası üretebilir.
 
 ## Rota çekirdeği testleri
 
-Saf Dart graf yükleme, rota hesabı ve oda araması henüz mobil ekrana bağlı
-değildir. Depo kökünden aşağıdaki komutla ek paket kurmadan test edilebilir.
+Mobil ekranın kullandığı saf Dart graf yükleme, rota hesabı ve oda araması
+depo kökünden aşağıdaki komutla ek paket kurmadan test edilebilir.
 
 ```sh
 dart mobil/test/rota_test.dart
@@ -91,4 +91,26 @@ Motorun sensörsüz testini depo kökünden çalıştırın.
 
 ```sh
 dart mobil/test/konum_motoru_test.dart
+```
+
+## Navigasyon ekranı
+
+Kat planı uygulama açıldığında görünür. Oda adı veya numarası arayarak hedef
+seçin ve başlangıç QR kodunu okutun. Pilot ağdaki kayıtlı kapılara metinle rota
+alınabilir. Bağlantısız odalar haritada işaretlenir ve rota durumu gösterilir.
+Adım uzunluğu ve kalibrasyon sağ üstteki **Kalibrasyon ayarları** menüsündedir.
+
+Üst kart sıradaki dönüşü ve mesafesini, alt kart toplam kalan mesafeyi ve
+yaklaşık yürüyüş süresini gösterir. Mavi nokta konum tahminidir. Yön yukarı ve
+serbest gezinme harita üzerindeki düğmelerle seçilebilir. Kat geçişinde
+önerilen kattaki QR kodunu okutun. QR düzeltmesi hedefi korur. Konum rota
+dışına çıktığında yakın bir bağlantıdan yeniden rota denenir. Uygun bağlantı
+bulunamazsa konumu QR ile düzeltmek gerekir.
+
+Pilot rota ve ölçek saha doğrulaması bekler. Mikrofon düğmesi ses özelliğinin
+durumunu gösterir. Türkçe ses tanıma, hedef onayı ve sesli talimat için
+paket onayı ve iPhone'da çevrimdışı doğrulama gerekir.
+
+```sh
+dart mobil/test/navigasyon_durumu_test.dart
 ```
