@@ -28,6 +28,8 @@ from pathlib import Path
 path = Path(sys.argv[1])
 info = plistlib.loads(path.read_bytes())
 info["NSCameraUsageDescription"] = "Kat ve başlangıç noktasını belirleyen QR kodu okumak için kamera kullanılır."
+info["NSMicrophoneUsageDescription"] = "Oda numarasını veya hedef adını söyleyerek aramak için mikrofon kullanılır."
+info["NSSpeechRecognitionUsageDescription"] = "Söylediğiniz hedefi cihaz üzerinde Türkçe metne dönüştürmek için konuşma tanıma kullanılır."
 info["NSMotionUsageDescription"] = "Kat planında konum tahmini için adım sayısı ve telefon yönü, adım uzunluğunu kalibre etmek için ölçülen yürüyüşün adım sayısı kullanılır."
 info["UISupportedInterfaceOrientations"] = ["UIInterfaceOrientationPortrait"]
 info["UISupportedInterfaceOrientations~ipad"] = ["UIInterfaceOrientationPortrait"]

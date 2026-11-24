@@ -15,8 +15,9 @@ void main() {
   final pilot = Platform.script.resolve('../../veriler/pilot/ek_bina.json');
   final referans = Platform.script.resolve('veri/rota_referans.json');
   final graf = Graf.jsonOku(File.fromUri(pilot).readAsStringSync());
-  final veri = jsonDecode(File.fromUri(referans).readAsStringSync())
-      as Map<String, dynamic>;
+  final veri =
+      jsonDecode(File.fromUri(referans).readAsStringSync())
+          as Map<String, dynamic>;
   esit(graf.semaSurumu, veri['schema_version'], 'Şema sürümü');
   esit(graf.katlar.length, 3, 'Kat sayısı');
   esit(graf.katBaglantilari.length, 2, 'Kat bağlantıları');
@@ -27,18 +28,25 @@ void main() {
     final beklenen = ornek['result'] as Map<String, dynamic>;
     final ad = ornek['name'] as String;
     try {
-      final sonuc = rotaHesapla(graf, istek['anchor_id'] as String,
-          istek['target_id'] as String,
-          yalnizAsansor: istek['elevator_only'] as bool);
+      final sonuc = rotaHesapla(
+        graf,
+        istek['anchor_id'] as String,
+        istek['target_id'] as String,
+        yalnizAsansor: istek['elevator_only'] as bool,
+      );
       esit(ornek['status_code'], 200, ad);
       esit(sonuc.yol, beklenen['path'], '$ad düğümler');
       esit(sonuc.talimatlar, beklenen['instructions'], '$ad talimatlar');
       if ((sonuc.mesafe - (beklenen['distance_m'] as num)).abs() > 1e-9) {
         throw StateError('$ad: mesafe eşleşmedi');
       }
-      final parcalar = (beklenen['segments'] as List).cast<Map<String, dynamic>>();
-      esit(sonuc.parcalar.map((p) => p.katId).toList(),
-          parcalar.map((p) => p['floor_id']).toList(), '$ad katlar');
+      final parcalar = (beklenen['segments'] as List)
+          .cast<Map<String, dynamic>>();
+      esit(
+        sonuc.parcalar.map((p) => p.katId).toList(),
+        parcalar.map((p) => p['floor_id']).toList(),
+        '$ad katlar',
+      );
       for (var i = 0; i < parcalar.length; i++) {
         final gercek = sonuc.parcalar[i].noktalar;
         final noktalar = parcalar[i]['points'] as List;
@@ -63,10 +71,35 @@ void main() {
   esit(odaAra(graf, 'g 6102').single.rotalanabilir, false, 'Katalog sonucu');
   esit(odaAra(graf, 'g 610').length > 1, true, 'Birden çok aday');
   esit(odaAra(graf, 'olmayan yer').isEmpty, true, 'Eşleşmeyen sorgu');
+  for (final sorgu in [
+    'He yetmiş iki on',
+    'H yedi iki bir sıfır',
+    'H yedi bin iki yüz on odası',
+    'Haş 72 10',
+  ]) {
+    esit(sesliOdaAra(graf, sorgu).single.id, 'oda_h_7210', sorgu);
+  }
+  esit(
+    sesliOdaAra(graf, 'H yetmiş iki on bir').single.id,
+    'oda_h_7211',
+    'Yakın kod farklı bir oda olarak kalır',
+  );
+  esit(
+    sesliOdaAra(graf, 'Ge altmış bir bir').isEmpty,
+    true,
+    'Eksik sıfırla oda kodu varsayılmaz',
+  );
 
   final oda = (
-    id: 'bilgi', ad: 'Danışma', numara: '', takmaAdlar: ['Öğrenci İşleri'],
-    katId: 'kat_1', konum: null, dugumId: null, rotalanabilir: false, odaKaydi: true,
+    id: 'bilgi',
+    ad: 'Danışma',
+    numara: '',
+    takmaAdlar: ['Öğrenci İşleri'],
+    katId: 'kat_1',
+    konum: null,
+    dugumId: null,
+    rotalanabilir: false,
+    odaKaydi: true,
   );
   graf.odalar[oda.id] = oda;
   esit(odaAra(graf, 'DANISMA').single.id, oda.id, 'Türkçe ad');

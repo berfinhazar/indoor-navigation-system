@@ -1,6 +1,7 @@
 import AVFoundation
 import CoreMotion
 import Flutter
+import Speech
 import UIKit
 import VisionKit
 
@@ -8,9 +9,11 @@ import VisionKit
 @objc class AppDelegate: FlutterAppDelegate, FlutterImplicitEngineDelegate {
     private let takip = HareketAkisi()
     private let kalibrasyon = AdimKalibrasyonu()
+    private let ses = NavigasyonSesi()
     private var kanal: FlutterEventChannel?
     private var qrKanali: FlutterMethodChannel?
     private var kalibrasyonKanali: FlutterMethodChannel?
+    private var sesKanali: FlutterMethodChannel?
     private var tarayici: AnyObject?
 
     func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
@@ -34,6 +37,16 @@ import VisionKit
         }
         self.kalibrasyonKanali = kalibrasyonKanali
 
+        let sesKanali = FlutterMethodChannel(
+            name: "kapali_alan/ses",
+            binaryMessenger: engineBridge.applicationRegistrar.messenger()
+        )
+        sesKanali.setMethodCallHandler { [weak self] call, sonuc in
+            guard let self else { sonuc(FlutterMethodNotImplemented); return }
+            self.ses.isle(call, sonuc)
+        }
+        self.sesKanali = sesKanali
+
         guard let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "KapaliAlanQR") else { return }
         let qrKanali = FlutterMethodChannel(name: "kapali_alan/qr", binaryMessenger: registrar.messenger())
         qrKanali.setMethodCallHandler { [weak self] call, sonuc in
@@ -55,6 +68,172 @@ import VisionKit
             tarayici.ac(ekran)
         }
         self.qrKanali = qrKanali
+    }
+}
+
+@MainActor
+private final class NavigasyonSesi {
+    private let tanima = SFSpeechRecognizer(locale: Locale(identifier: "tr-TR"))
+    private let sentez = AVSpeechSynthesizer()
+    private let motor = AVAudioEngine()
+    private var istek: SFSpeechAudioBufferRecognitionRequest?
+    private var gorev: SFSpeechRecognitionTask?
+    private var sonuc: FlutterResult?
+    private var zamanlayici: Timer?
+    private var tapKuruldu = false
+    private var oturum = UUID()
+    private var duyulan: String?
+
+    func isle(_ call: FlutterMethodCall, _ yanit: @escaping FlutterResult) {
+        switch call.method {
+        case "dinle":
+            guard sonuc == nil else {
+                yanit(FlutterError(code: "mesgul", message: "Mikrofon zaten dinliyor.", details: nil))
+                return
+            }
+            guard let tanima, tanima.supportsOnDeviceRecognition else {
+                yanit(FlutterError(code: "cevrimdisi", message: "Bu iPhone’da çevrimdışı Türkçe tanıma kullanılamıyor.", details: nil))
+                return
+            }
+            sentez.stopSpeaking(at: .immediate)
+            sonuc = yanit
+            let kimlik = oturum
+            let ipuclari = Array((call.arguments as? [String] ?? []).prefix(100))
+            SFSpeechRecognizer.requestAuthorization { izin in
+                DispatchQueue.main.async {
+                    guard self.oturum == kimlik else { return }
+                    guard izin == .authorized else {
+                        self.hata("Konuşma Tanıma iznini iPhone ayarlarından açın.")
+                        return
+                    }
+                    self.mikrofonIzni { izin in
+                        guard self.oturum == kimlik else { return }
+                        guard izin else {
+                            self.hata("Mikrofon iznini iPhone ayarlarından açın.")
+                            return
+                        }
+                        self.baslat(tanima, ipuclari: ipuclari, kimlik: kimlik)
+                    }
+                }
+            }
+        case "iptal":
+            bitir(nil)
+            yanit(nil)
+        case "soyle":
+            guard sonuc == nil, let metin = call.arguments as? String, !metin.isEmpty,
+                  let ses = turkceSes() else { yanit(nil); return }
+            let cumle = AVSpeechUtterance(string: metin)
+            cumle.voice = ses
+            sentez.usesApplicationAudioSession = false
+            sentez.stopSpeaking(at: .immediate)
+            sentez.speak(cumle)
+            yanit(nil)
+        case "sustur":
+            sentez.stopSpeaking(at: .immediate)
+            yanit(nil)
+        default:
+            yanit(FlutterMethodNotImplemented)
+        }
+    }
+
+    private func turkceSes() -> AVSpeechSynthesisVoice? {
+        AVSpeechSynthesisVoice.speechVoices()
+            .filter { $0.language == "tr-TR" }
+            .max { $0.quality.rawValue < $1.quality.rawValue }
+            ?? AVSpeechSynthesisVoice(language: "tr-TR")
+    }
+
+    private func mikrofonIzni(_ devam: @escaping (Bool) -> Void) {
+        let tamamla: (Bool) -> Void = { izin in DispatchQueue.main.async { devam(izin) } }
+        if #available(iOS 17.0, *) {
+            AVAudioApplication.requestRecordPermission(completionHandler: tamamla)
+        } else {
+            AVAudioSession.sharedInstance().requestRecordPermission(tamamla)
+        }
+    }
+
+    private func baslat(_ tanima: SFSpeechRecognizer, ipuclari: [String], kimlik: UUID) {
+        guard tanima.supportsOnDeviceRecognition, tanima.isAvailable else {
+            hata("Çevrimdışı Türkçe tanıma şu anda hazır değil.")
+            return
+        }
+        let sesOturumu = AVAudioSession.sharedInstance()
+        do {
+            try sesOturumu.setCategory(.record, mode: .measurement)
+            try sesOturumu.setActive(true)
+            let dugum = motor.inputNode
+            let bicim = dugum.outputFormat(forBus: 0)
+            guard bicim.sampleRate > 0, bicim.channelCount > 0 else {
+                hata("Mikrofon sesi alınamadı.")
+                return
+            }
+            let istek = SFSpeechAudioBufferRecognitionRequest()
+            istek.requiresOnDeviceRecognition = true
+            istek.shouldReportPartialResults = true
+            istek.taskHint = .search
+            istek.contextualStrings = ipuclari
+            self.istek = istek
+            dugum.installTap(onBus: 0, bufferSize: 1024, format: bicim) { tampon, _ in
+                istek.append(tampon)
+            }
+            tapKuruldu = true
+            gorev = tanima.recognitionTask(with: istek) { metin, sorun in
+                DispatchQueue.main.async {
+                    guard self.oturum == kimlik else { return }
+                    if let metin {
+                        self.duyulan = metin.bestTranscription.formattedString
+                        if metin.isFinal { self.bitir(self.duyulan); return }
+                    }
+                    if sorun != nil {
+                        if let duyulan = self.duyulan { self.bitir(duyulan) }
+                        else { self.hata("Türkçe hedef anlaşılamadı. Tekrar deneyin veya hedefi yazın.") }
+                    }
+                }
+            }
+            motor.prepare()
+            try motor.start()
+            zamanlayici = Timer.scheduledTimer(withTimeInterval: 4, repeats: false) { [weak self] _ in
+                Task { @MainActor in
+                    guard let self, self.oturum == kimlik else { return }
+                    self.motor.stop()
+                    self.istek?.endAudio()
+                    self.istek = nil
+                    self.zamanlayici = Timer.scheduledTimer(withTimeInterval: 1, repeats: false) { [weak self] _ in
+                        Task { @MainActor in
+                            guard let self, self.oturum == kimlik else { return }
+                            if let duyulan = self.duyulan { self.bitir(duyulan) }
+                            else { self.hata("Ses algılanmadı. Tekrar deneyin veya hedefi yazın.") }
+                        }
+                    }
+                }
+            }
+        } catch {
+            hata("Mikrofon başlatılamadı.")
+        }
+    }
+
+    private func hata(_ mesaj: String) {
+        bitir(FlutterError(code: "ses", message: mesaj, details: nil))
+    }
+
+    private func bitir(_ deger: Any?) {
+        guard let yanit = sonuc else { return }
+        sonuc = nil
+        oturum = UUID()
+        zamanlayici?.invalidate()
+        zamanlayici = nil
+        motor.stop()
+        if tapKuruldu {
+            motor.inputNode.removeTap(onBus: 0)
+            tapKuruldu = false
+        }
+        istek?.endAudio()
+        gorev?.cancel()
+        istek = nil
+        gorev = nil
+        duyulan = nil
+        try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+        yanit(deger)
     }
 }
 

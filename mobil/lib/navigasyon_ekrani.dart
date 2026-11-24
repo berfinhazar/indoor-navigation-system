@@ -22,6 +22,7 @@ class _NavigasyonEkraniState extends State<NavigasyonEkrani>
   static const qrKanali = MethodChannel('kapali_alan/qr');
   static const kanal = EventChannel('kapali_alan/hareket');
   static const kalibrasyonKanali = MethodChannel('kapali_alan/kalibrasyon');
+  static const sesKanali = MethodChannel('kapali_alan/ses');
   static const yonler = {0: 'Yukarı', 90: 'Sağ', 180: 'Aşağı', 270: 'Sol'};
 
   late final Future<NavigasyonDurumu> veri;
@@ -44,6 +45,9 @@ class _NavigasyonEkraniState extends State<NavigasyonEkrani>
   bool aramaAcik = false;
   bool takip = true;
   bool yonYukari = false;
+  bool dinleniyor = false;
+  bool sesli = true;
+  String? sonSes;
   String? gorunenKat;
   String? durum;
 
@@ -62,6 +66,12 @@ class _NavigasyonEkraniState extends State<NavigasyonEkrani>
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (ios &&
+        (state == AppLifecycleState.paused ||
+            state == AppLifecycleState.detached)) {
+      if (dinleniyor) unawaited(sesKomutu('iptal'));
+      unawaited(sesKomutu('sustur'));
+    }
     if (canli &&
         !taraniyor &&
         (state == AppLifecycleState.paused ||
@@ -158,6 +168,7 @@ class _NavigasyonEkraniState extends State<NavigasyonEkrani>
 
   void durdur(String mesaj) {
     akisKapat();
+    if (ios) unawaited(sesKomutu('sustur'));
     setState(() {
       canli = false;
       ornek = false;
@@ -171,6 +182,8 @@ class _NavigasyonEkraniState extends State<NavigasyonEkrani>
       taraniyor = true;
       aramaAcik = false;
     });
+    await sesKomutu('sustur');
+    if (!mounted) return;
     try {
       final kod = await qrKanali.invokeMethod<String>('tara');
       if (!mounted || kod == null) return;
@@ -194,7 +207,10 @@ class _NavigasyonEkraniState extends State<NavigasyonEkrani>
     } on MissingPluginException {
       if (mounted) setState(() => durum = 'iPhone QR köprüsü yüklenemedi.');
     } finally {
-      if (mounted) setState(() => taraniyor = false);
+      if (mounted) {
+        setState(() => taraniyor = false);
+        sesliTalimat(nav);
+      }
     }
   }
 
@@ -231,7 +247,9 @@ class _NavigasyonEkraniState extends State<NavigasyonEkrani>
           ? 'QR levhasındaki yöne bakıp telefonu sabit tutun.'
           : 'Örnek yürüyüş açık.';
     });
+    sonSes = null;
     if (nav.vardi) varisiBildir(nav);
+    sesliTalimat(nav);
     if (!sensor) return;
 
     await akisKapanisi;
@@ -284,6 +302,7 @@ class _NavigasyonEkraniState extends State<NavigasyonEkrani>
     final fark = toplam - adim;
     if (fark <= 0) return;
     final vardi = nav.vardi;
+    final eskiRota = nav.rota;
     setState(() {
       adim = toplam;
       if (yon == null) {
@@ -295,6 +314,8 @@ class _NavigasyonEkraniState extends State<NavigasyonEkrani>
       }
     });
     if (!vardi && nav.vardi) varisiBildir(nav);
+    if (eskiRota != nav.rota) sonSes = null;
+    sesliTalimat(nav);
   }
 
   void varisiBildir(NavigasyonDurumu nav) {
@@ -312,25 +333,134 @@ class _NavigasyonEkraniState extends State<NavigasyonEkrani>
       gorunenKat = oda.rotalanabilir && nav.konum != null ? null : oda.katId;
       takip = gorunenKat == null;
     });
+    if (ios) unawaited(sesKomutu('sustur'));
+    sonSes = null;
     if (nav.vardi) varisiBildir(nav);
+    sesliTalimat(nav);
   }
 
-  void sesiAcikla() {
-    showDialog<void>(
+  Future<void> sesKomutu(String komut, [String? metin]) async {
+    if (!ios) return;
+    try {
+      await sesKanali.invokeMethod<void>(komut, metin);
+    } on PlatformException {
+      // Yazılı yönlendirme ses servisine bağlı kalmaz.
+    } on MissingPluginException {
+      // Önceki iOS derlemesinde ses köprüsü bulunmayabilir.
+    }
+  }
+
+  void sesliTalimat(NavigasyonDurumu nav) {
+    if (!ios || !sesli || dinleniyor || taraniyor) return;
+    final talimat = nav.talimat;
+    final metin = nav.vardi ? 'Hedefe vardınız.' : talimat?.metin;
+    if (metin == null) {
+      if (sonSes != null) unawaited(sesKomutu('sustur'));
+      sonSes = null;
+      return;
+    }
+    final mesafe = talimat?.mesafe.round() ?? 0;
+    final donus = metin.endsWith('dönün.');
+    final sesAnahtari = '$metin:${donus && mesafe <= 3}';
+    if (sesAnahtari == sonSes) return;
+    sonSes = sesAnahtari;
+    final cumle = mesafe <= 1 || !donus
+        ? metin
+        : '$mesafe metre sonra ${metin[0].toLowerCase()}${metin.substring(1)}';
+    unawaited(sesKomutu('soyle', cumle));
+  }
+
+  Future<void> sesleAra(NavigasyonDurumu nav) async {
+    if (dinleniyor) {
+      await sesKomutu('iptal');
+      return;
+    }
+    if (!ios) {
+      setState(() => durum = 'Türkçe sesli arama iPhone’da kullanılabilir.');
+      return;
+    }
+    FocusScope.of(context).unfocus();
+    final ipuclari = {
+      for (final oda in [
+        ...nav.graf.hedefler.values,
+        ...nav.graf.odalar.values,
+      ])
+        if (oda.numara.isNotEmpty) oda.numara else oda.ad,
+    }.take(100).toList();
+    setState(() {
+      dinleniyor = true;
+      aramaAcik = false;
+      durum = 'Dinleniyor. Oda numarasını veya hedef adını söyleyin.';
+    });
+    String? duyulan;
+    String? hata;
+    try {
+      duyulan = await sesKanali.invokeMethod<String>('dinle', ipuclari);
+    } on PlatformException catch (sorun) {
+      hata = sorun.message ?? 'Sesli arama açılamadı.';
+    } on MissingPluginException {
+      hata = 'iPhone ses köprüsü yüklenemedi.';
+    } finally {
+      if (mounted)
+        setState(() {
+          dinleniyor = false;
+          durum = hata;
+        });
+    }
+    if (!mounted || duyulan == null || duyulan.trim().isEmpty) return;
+
+    final adaylar = sesliOdaAra(nav.graf, duyulan);
+    if (adaylar.isEmpty) {
+      setState(
+        () => durum =
+            '“$duyulan” için oda bulunamadı. Tekrar söyleyin veya hedefi yazın.',
+      );
+      return;
+    }
+    final secilen = await showDialog<Oda>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Sesle hedef arama'),
-        content: const Text(
-          'Ses girişi henüz etkin değil. Şimdilik oda numarasını veya adını yazabilirsin.',
+        title: Text(
+          adaylar.length == 1
+              ? '${adaylar.single.ad} mı demek istediniz?'
+              : 'Hangi hedefi söylediniz?',
+        ),
+        content: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text('Duyulan: $duyulan'),
+              if (adaylar.length > 1)
+                for (final oda in adaylar)
+                  ListTile(
+                    title: Text(oda.ad),
+                    subtitle: oda.rotalanabilir
+                        ? null
+                        : const Text('Planda göster · Rota yok'),
+                    onTap: () => Navigator.pop(context, oda),
+                  ),
+            ],
+          ),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('Tamam'),
+            child: const Text('Vazgeç'),
           ),
+          if (adaylar.length == 1)
+            FilledButton(
+              onPressed: () => Navigator.pop(context, adaylar.single),
+              child: Text(
+                adaylar.single.rotalanabilir
+                    ? 'Hedefi onayla'
+                    : 'Planda göster',
+              ),
+            ),
         ],
       ),
     );
+    if (mounted && secilen != null) hedefSec(nav, secilen);
   }
 
   @override
@@ -379,19 +509,22 @@ class _NavigasyonEkraniState extends State<NavigasyonEkrani>
                 ),
                 IconButton(
                   tooltip: 'Kalibrasyon ayarları',
-                  onPressed: () => setState(() {
-                    ayarlar = !ayarlar;
-                    aramaAcik = false;
-                  }),
+                  onPressed: dinleniyor
+                      ? null
+                      : () => setState(() {
+                          ayarlar = !ayarlar;
+                          aramaAcik = false;
+                        }),
                   icon: Icon(ayarlar ? Icons.close : Icons.tune),
                 ),
               ],
             ),
             if (ayarlar)
-              _ayarAlani()
+              _ayarAlani(nav)
             else ...[
               TextField(
                 controller: aramaAlani,
+                readOnly: dinleniyor,
                 onTap: () => setState(() => aramaAcik = true),
                 onChanged: (_) => setState(() => aramaAcik = true),
                 onSubmitted: (_) {
@@ -408,18 +541,31 @@ class _NavigasyonEkraniState extends State<NavigasyonEkrani>
                         IconButton(
                           tooltip: 'Hedefi temizle',
                           icon: const Icon(Icons.clear),
-                          onPressed: () => setState(() {
-                            aramaAlani.clear();
-                            nav.hedefiTemizle();
-                            gorunenKat = null;
-                            takip = true;
-                            aramaAcik = false;
-                          }),
+                          onPressed: dinleniyor
+                              ? null
+                              : () {
+                                  setState(() {
+                                    aramaAlani.clear();
+                                    nav.hedefiTemizle();
+                                    gorunenKat = null;
+                                    takip = true;
+                                    aramaAcik = false;
+                                  });
+                                  sesliTalimat(nav);
+                                },
                         ),
                       IconButton(
-                        tooltip: 'Sesle hedef arama',
-                        icon: const Icon(Icons.mic_none),
-                        onPressed: sesiAcikla,
+                        tooltip: dinleniyor
+                            ? 'Dinlemeyi iptal et'
+                            : 'Sesle hedef arama',
+                        icon: Icon(
+                          dinleniyor
+                              ? Icons.stop_circle_outlined
+                              : Icons.mic_none,
+                        ),
+                        onPressed: taraniyor || olcumSuruyor || olcumBekleniyor
+                            ? null
+                            : () => sesleAra(nav),
                       ),
                     ],
                   ),
@@ -505,9 +651,21 @@ class _NavigasyonEkraniState extends State<NavigasyonEkrani>
     );
   }
 
-  Widget _ayarAlani() => Column(
+  Widget _ayarAlani(NavigasyonDurumu nav) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
+      if (ios)
+        SwitchListTile(
+          contentPadding: EdgeInsets.zero,
+          title: const Text('Sesli talimatlar'),
+          value: sesli,
+          onChanged: (acik) {
+            setState(() => sesli = acik);
+            sonSes = null;
+            if (acik && takipAcik) sesliTalimat(nav);
+            if (!acik) unawaited(sesKomutu('sustur'));
+          },
+        ),
       TextField(
         controller: adimAlani,
         enabled: !takipAcik && !olcumSuruyor && !olcumBekleniyor,
@@ -673,7 +831,8 @@ class _NavigasyonEkraniState extends State<NavigasyonEkrani>
               ),
             if (ios)
               FilledButton.icon(
-                onPressed: taraniyor || olcumSuruyor || olcumBekleniyor
+                onPressed:
+                    taraniyor || dinleniyor || olcumSuruyor || olcumBekleniyor
                     ? null
                     : () => qrOku(nav),
                 icon: const Icon(Icons.qr_code_scanner),

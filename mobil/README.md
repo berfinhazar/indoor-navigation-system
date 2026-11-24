@@ -107,9 +107,12 @@ serbest gezinme harita üzerindeki düğmelerle seçilebilir. Kat geçişinde
 dışına çıktığında yakın bir bağlantıdan yeniden rota denenir. Uygun bağlantı
 bulunamazsa konumu QR ile düzeltmek gerekir.
 
-Pilot rota ve ölçek saha doğrulaması bekler. Mikrofon düğmesi ses özelliğinin
-durumunu gösterir. Türkçe ses tanıma, hedef onayı ve sesli talimat için
-paket onayı ve iPhone'da çevrimdışı doğrulama gerekir.
+Pilot rota ve ölçek saha doğrulaması bekler. iPhone’da mikrofon düğmesi
+Apple Speech ile kısa bir Türkçe hedef dinler. Sonuç ekranda onaylanınca
+hedef seçilir. Cihaz çevrimdışı Türkçe tanımayı desteklemiyorsa metin
+araması kullanılabilir. Sesli talimatlar ayarlardan kapatılabilir ve
+cihazdaki Türkçe sistem seslerini kullanır. Türkçe tanıma kalitesi ve
+uçak modundaki ses akışı cihazda doğrulanmalıdır.
 
 ```sh
 dart mobil/test/navigasyon_durumu_test.dart
