@@ -1,7 +1,8 @@
 # Kapalı alan konum takibi
 
-Flutter prototipi, Mühendislik Ek Binası'nın üç kat planını ve pilot referans
-noktalarını yerel varlık olarak açar. Kat planı, metin arama, rota ve hareket
+Flutter prototipi, Mühendislik Ek Binası'nın dört kat planını ve pilot
+referans noktalarını yerel varlık olarak açar. 3. kat planı görüntülenebilir,
+rota ağı ve ölçek etiketleme sonrasında hazırlanacaktır. Kat planı, metin arama, rota ve hareket
 takibi telefon üzerinde işler. Sesle hedef arama, iOS'un cihazda Türkçe
 tanımayı desteklemesine bağlıdır.
 

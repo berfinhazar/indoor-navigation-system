@@ -392,7 +392,7 @@ def etiketleri_dogrula(document):
             elif collection=='corridor_lines':points(item.get('polyline'),2)
             else:
                 polygon=item.get('polygon');points(polygon,3)
-                if item.get('type') not in ('room_candidate','corridor_candidate','stairs','open_area'):raise ValueError('Gecersiz bolge turu')
+                if item.get('type') not in ('room_candidate','corridor_candidate','stairs','elevator','open_area'):raise ValueError('Gecersiz bolge turu')
                 area=sum(a[0]*b[1]-b[0]*a[1] for a,b in zip(polygon,polygon[1:]+polygon[:1]))
                 if abs(area)<1:raise ValueError('Cokgen alani sifir')
                 def orientation(a,b,c):return (b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0])
@@ -409,7 +409,7 @@ def etiketleri_dogrula(document):
         if pair==[]:continue # henüz eşleştirilmemiş kapı adayı kaydedilebilir
         if len(pair)!=2 or pair[0]==pair[1] or any(r not in regions for r in pair):raise ValueError('Kapi bolge eslestirmesi gecersiz')
         kinds={regions[r]['type'] for r in pair}
-        if 'corridor_candidate' not in kinds or not kinds.intersection({'room_candidate','open_area','stairs'}):raise ValueError('Kapi bir alan ve koridor cokgeni ile eslestirilmeli')
+        if 'corridor_candidate' not in kinds or not kinds.intersection({'room_candidate','open_area','stairs','elevator'}):raise ValueError('Kapi bir alan ve koridor cokgeni ile eslestirilmeli')
     return document
 
 

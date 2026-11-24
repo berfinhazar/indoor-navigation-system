@@ -39,6 +39,15 @@ class EtiketlemeTestleri(unittest.TestCase):
         model=bolge_kapi_modeli({'nodes':[],'edges':[]},ref,(100,100))
         self.assertEqual(model['door_transitions'],[])
 
+    def test_asansor_ve_kapisi_referansta_korunur(self):
+        self.doc['regions'][0].update(type='elevator', name='Asansör')
+        result = self.client.post('/api/validate', json=self.doc)
+        self.assertEqual(result.status_code, 200)
+        reference = result.get_json()['reference']
+        self.assertEqual(reference['regions'][0]['type'], 'elevator')
+        self.assertEqual(reference['doors'][0]['regions'], ['oda', 'koridor'])
+        self.assertFalse(reference['doors'][0]['routable'])
+
     def test_gecersiz_koordinat_eslesme_ve_cokgen_reddi(self):
         for update in [lambda d:d['doors'][0].update(xy=[101,0]),lambda d:d['doors'][0].update(regions=['oda','yok']),lambda d:d['regions'][0].update(polygon=[[1,1],[80,80],[1,80],[60,1]]),lambda d:d['regions'][0].update(id='koridor')]:
             value=copy.deepcopy(self.doc);update(value)

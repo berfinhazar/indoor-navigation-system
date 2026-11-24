@@ -25,7 +25,7 @@ GPS'in güvenilir çalışmadığı kapalı alanlarda (özellikle hastaneler, ü
 | Bileşen | Durum | Doğrulama |
 |---|---|---|
 | Flutter ve Swift iOS köprüsü | Uygulandı | İmzalı derleme iPhone 13'e kuruldu ve açıldı. |
-| Pilot graf, hedef arama ve Dijkstra | Uygulandı | Python servisinin altı referans vakası ve Dart rota testleri geçti. |
+| Pilot graf, hedef arama ve Dijkstra | Uygulandı | Zemin, 1. ve 2. katta Python ve Dart referans testleri geçti. 3. kat planı etiketlemeye hazır, rota grafı ve ölçeği hazırlanacak. |
 | QR konum düzeltme ve kat geçişi | Uygulandı | Dart akış testleri ve tarayıcı simülasyonu geçti. Gerçek kat QR yerleşimi sahada kontrol edilecek. |
 | Core Motion yönü, adım sayımı ve adım uzunluğu kalibrasyonu | Kısmen doğrulandı | Sentetik Swift hesap kontrolleri ve iOS derlemesi geçti. iPhone 13 ile farklı tutuşlarda doğrulama bekliyor. |
 | Rota izdüşümü, sapma tespiti ve yeniden rota | Uygulandı | Sentetik düz koridor, L dönüşü ve sapma testleri geçti. Fiziksel doğruluk ölçülecek. |

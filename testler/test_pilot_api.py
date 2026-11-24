@@ -159,3 +159,37 @@ class PilotApiTestleri(unittest.TestCase):
                 doc['regions'][1]['verification_status'] = 'pending_review'
                 response = self.client.post('/api/pilot/rooms/kat_1', json=doc)
                 self.assertEqual(response.get_json(), {'located': 1, 'routable': 0})
+
+    def test_kat_3_etiketleri_saklanir_ama_rota_acilmaz(self):
+        with TemporaryDirectory() as temp:
+            directory = Path(temp)
+            copyfile(PILOT_VERILERI / 'ek_bina.json', directory / 'ek_bina.json')
+            with patch('betikler.kat_plani_etiketleme.PILOT_VERILERI', directory):
+                response = self.client.get('/api/ek-bina/kat_3')
+                self.assertEqual(response.status_code, 200)
+                doc = response.get_json()
+                self.assertEqual(doc['floor'], '3')
+                self.assertEqual((doc['image']['width'], doc['image']['height']), (3400, 2405))
+                status = dict(provenance='manual_verification', verification_status='verified')
+                doc['regions'] = [
+                    dict(id='test_oda', type='room_candidate', number='TEST-03',
+                         polygon=[[100, 100], [160, 100], [160, 150], [100, 150]], **status),
+                    dict(id='test_koridor', type='corridor_candidate',
+                         polygon=[[100, 150], [160, 150], [160, 180], [100, 180]], **status),
+                ]
+                doc['doors'] = [dict(id='test_kapi', xy=[125, 150],
+                                     regions=['test_oda', 'test_koridor'], **status)]
+                kayit = self.client.post('/api/pilot/rooms/kat_3', json=doc)
+                self.assertEqual(kayit.status_code, 200)
+                self.assertEqual(kayit.get_json(), {'located': 1, 'routable': 0})
+                acilan = self.client.get('/api/ek-bina/kat_3').get_json()
+                self.assertEqual(acilan['doors'][0]['id'], 'test_kapi')
+                self.assertEqual(acilan['regions'][0]['number'], 'TEST-03')
+                model = self.client.get('/api/pilot/model').get_json()
+                self.assertTrue(any(room['id'] == 'etiket:kat_3:test_oda' for room in model['rooms']))
+                self.assertFalse(any(node['floor_id'] == 'kat_3' for node in model['nodes']))
+                adim = self.client.post('/api/pilot/step', json={
+                    'floor_id': 'kat_3', 'xy': [120, 155], 'step_m': 0.75, 'heading_deg': 90,
+                })
+                self.assertEqual(adim.status_code, 400)
+                self.assertIn('ölçeği', adim.get_json()['error'])

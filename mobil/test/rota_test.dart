@@ -19,7 +19,9 @@ void main() {
       jsonDecode(File.fromUri(referans).readAsStringSync())
           as Map<String, dynamic>;
   esit(graf.semaSurumu, veri['schema_version'], 'Şema sürümü');
-  esit(graf.katlar.length, 3, 'Kat sayısı');
+  esit(graf.katlar.length, 4, 'Kat sayısı');
+  esit(graf.katlar['kat_3']!.grafHazir, false, '3. katın hazırlık durumu');
+  esit(graf.katlar['kat_3']!.pikselMetre, null, '3. kat ölçeği');
   esit(graf.katBaglantilari.length, 2, 'Kat bağlantıları');
   esit(graf.odalar.length, 83, 'Katalog oda sayısı');
 

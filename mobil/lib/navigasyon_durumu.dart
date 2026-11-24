@@ -144,7 +144,7 @@ class NavigasyonDurumu {
     if (motor == null) {
       _tahmin = adimIlerle(
         _tahmin!,
-        metre * graf.katlar[konumKati]!.pikselMetre,
+        metre * graf.katlar[konumKati]!.pikselMetre!,
         planYonu,
       );
       yon = planYonu;
@@ -195,7 +195,7 @@ class NavigasyonDurumu {
     final kat = graf.katlar[konumKati]!;
     final konum = _tahmin!;
     ({Kenar kenar, Nokta nokta, double oran})? enYakin;
-    var yakinlik = 4 * kat.pikselMetre;
+    var yakinlik = 4 * kat.pikselMetre!;
     for (final kenar in graf.kenarlar) {
       if (kenar.tur != 'corridor' ||
           (kenar.durum != 'verified_walkable' &&
@@ -262,7 +262,7 @@ class NavigasyonDurumu {
   void _rotayiKur(Rota sonuc) {
     final parca = sonuc.parcalar.first;
     final noktalar = parca.noktalar;
-    final olcek = graf.katlar[parca.katId]!.pikselMetre;
+    final olcek = graf.katlar[parca.katId]!.pikselMetre!;
     rota = sonuc;
     final sonrakiMesafe = math.max(0.0, sonuc.mesafe - sonuc.ilkKatAgirligi);
     _motor = KonumMotoru(
@@ -292,7 +292,7 @@ class NavigasyonDurumu {
   void _bitiseBak({int? adimNo}) {
     final parcalar = rota!.parcalar;
     final parca = parcalar.first;
-    final olcek = graf.katlar[parca.katId]!.pikselMetre;
+    final olcek = graf.katlar[parca.katId]!.pikselMetre!;
     if (_parcaMesafesi - ilerleme > 1.2 ||
         noktaMesafesi(_tahmin!, parca.noktalar.last) / olcek > 1.2) {
       return;

@@ -18,7 +18,7 @@ from sunucu.uygulama.algoritmalar.pdr import advance
 from sunucu.uygulama.algoritmalar.pilot_rota import pilot_rota
 from sunucu.uygulama.kat_planlari.pilot_odalar import etiketli_odalari_ekle
 
-EK_BINA_KATLARI = {'zemin_kat': 'Zemin', 'kat_1': '1', 'kat_2': '2'}
+EK_BINA_KATLARI = {'zemin_kat': 'Zemin', 'kat_1': '1', 'kat_2': '2', 'kat_3': '3'}
 PILOT_VERILERI = ROOT / 'veriler/pilot'
 
 
@@ -126,7 +126,10 @@ def create_app():
             or not 0 < mesafe <= 2 or not 0 <= yon < 360
         ):
             return jsonify(error='Kat, konum, adım uzunluğu veya yön geçersiz.'), 400
-        yeni = advance(xy, mesafe, yon, kat['pixels_per_metre'], model.get('north_offset_deg', 0))
+        olcek = kat.get('pixels_per_metre')
+        if not sonlu_sayi(olcek) or olcek <= 0:
+            return jsonify(error='Bu kat için navigasyon ölçeği henüz tanımlı değil.'), 400
+        yeni = advance(xy, mesafe, yon, olcek, model.get('north_offset_deg', 0))
         if any(not (0 <= x < kat['width'] and 0 <= y < kat['height']) for x, y in (xy, yeni)):
             return jsonify(error='Konum planın sınırları dışında.'), 400
         return jsonify(xy=yeni, heading_deg=yon)

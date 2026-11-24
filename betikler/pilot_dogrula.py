@@ -75,7 +75,7 @@ def pilot_dogrula(model):
         kat_komsulari[kaynak].add(hedef)
         kat_komsulari[hedef].add(kaynak)
         olcek = katlar[kat_id]['pixels_per_metre']
-        if not isfinite(olcek) or olcek <= 0:
+        if olcek is None or not isfinite(olcek) or olcek <= 0:
             hatalar.append(f'{kat_id}: pixels_per_metre sonlu ve pozitif olmalı.')
             continue
         beklenen = dist(baslangic['xy'], bitis['xy']) / olcek
@@ -83,6 +83,10 @@ def pilot_dogrula(model):
             hatalar.append(f'{etiket}: ağırlık {agirlik} m, beklenen ağırlık {beklenen:.3f} m.')
 
     for kat_id, kimlikler in kat_dugumleri.items():
+        if katlar[kat_id].get('mapping_status') == 'unmapped':
+            if kimlikler:
+                hatalar.append(f'{kat_id}: grafı hazırlanmamış katta düğüm bulunmamalı.')
+            continue
         sayi = _bilesen_sayisi(kimlikler, kat_komsulari)
         if sayi != 1:
             hatalar.append(f'{kat_id}: {sayi} bağlı bileşen bulundu, beklenen 1.')

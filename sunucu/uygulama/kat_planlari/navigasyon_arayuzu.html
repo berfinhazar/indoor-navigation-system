@@ -202,7 +202,8 @@ function loadFloorImage(floor, previousImage) {
   image.addEventListener('load', () => {
     if (image !== byId('planImage')) return;
     drawing.style.visibility = 'visible';
-    mapStatus.hidden = true;
+    mapStatus.hidden = floor.mapping_status !== 'unmapped';
+    if (!mapStatus.hidden) mapStatus.textContent = floor.name + ' için rota ağı hazırlanıyor.';
   });
   image.addEventListener('error', () => {
     if (image !== byId('planImage')) return;

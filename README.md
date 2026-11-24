@@ -16,7 +16,7 @@ python3 betikler/kat_plani_etiketleme.py
 
 Tarayıcıdan [Navigasyon pilotu](http://127.0.0.1:8765/navigasyon) sayfasını açın. Zemin referansından ikinci kat örnek hedefine rota oluşturun. Katları ayrı ayrı görüntüleyebilir ve okla yürüyüşü oynatabilirsiniz. `?anchor=zemin_demo` adres parametresi, başlangıç referansını bağlantıdan yüklemek için kullanılabilir. Konumu ayrı denemek için **Adım ve yön deneyi** bölümünü açın, **Referanstan başlat** düğmesine basın ve bir yön ile adım uzunluğu girin.
 
-Pilot, üç gerçek taramaya çizilen saha onayı bekleyen örnek bağlantıları kullanır. Koridor ve merdiven adayları, hedef konumları ve 20 piksel/metre ölçeği deney girdisidir. Asansör seçeneği, modelde asansör bağlantısı bulunmadığı sürece katlar arası rota vermeyecektir. Rota oynatımı simüle edilir. Adım servisi verilen konuma, harita yönüne ve adım uzunluğuna göre yeni koordinat üretir. Gerçek hedef oda, ölçülmüş ölçek, QR kurulumu ve iPhone saha yürüyüşü ayrıca doğrulanacaktır.
+Ek Bina pilotu zemin, 1., 2. ve 3. kat planlarını gösterir. Zemin, 1. ve 2. katın koridor ve merdiven bağlantıları ile 20 piksel/metre ölçeği saha onayı bekleyen deney girdileridir. 3. kat etiketlemeye hazırdır. Grafı, QR referansı, kat geçişi ve ölçeği henüz tanımlanmadığı için bu katta konum takibi veya rota üretilmez. Tam plan olarak beş sayfalı [3. kat kaynak PDF’sinin](veriler/kaynak_kat_planlari/ek_bina_kat_3.pdf) 1. sayfasından üretilen 3400 × 2405 piksel [kat görseli](veriler/kaynak_kat_planlari/kat_3.png) kullanılır.
 
 **Oda arama ve rota:** `G-6101` ve `H-7210` kapıları pilot rotaya bağlıdır. `H72-10` gibi tire veya boşluk farkları oda numarası aramasını etkilemez. Taramadan okunup eklenen diğer numaralar, kapı bağlantıları oluşturulana kadar planda işaretlenir.
 
@@ -25,6 +25,16 @@ Pilot, üç gerçek taramaya çizilen saha onayı bekleyen örnek bağlantılar�
 `floor_connections`, `edges` içindeki merdiven ve asansör bağlantılarının `source`, `target` ve `kind` alanlarını listeler. Rota ağırlığı ve yürünebilirlik durumu için kaynak `edges` listesidir. `pilot_candidate` kenarları demo modunda, `verified_walkable` kenarları normal rotada kullanılabilir. `north_offset_deg`, raster yukarısından saat yönünde referans kuzey açısıdır. Pilotta bu değer 0° varsayılmıştır ve kat ölçekleri `scale_verified: false` olarak işaretlidir. Sürüm alanı olmayan eski rota girdileri de Python tarafından okunur.
 
 **Yeni oda ekleme:** [Etiketleyicide](http://127.0.0.1:8765/) ek bina katını açın. Numarası katalogda olan bir odayı mavi noktadan veya **Plandaki oda** listesinden seçin. **Bu odayı etiketle** düğmesi numarayı çizim formuna taşır. Odayı, yürünebilir koridor çokgenini ve kapı açıklığının koridor tarafındaki noktayı çizin. Kapıyı oda ve koridorla eşleştirin, kontrol ettiğiniz üç işarette **Plan üzerinde manuel doğruladım** seçeneğini uygulayın. **Oda etiketlerini navigasyona aktar** düğmesi kat etiketlerini kaydeder. Bir kapının rota hedefi olması için kapıdan mevcut rota ağına çizilen bağlantının tamamı o eşleştirilmiş koridor çokgeninde kalmalıdır. Diğer etiketler aramada harita işareti olarak görünür.
+
+3. katı etiketlerken koridor çokgenlerini, oda numaralarını ve oda-koridor
+eşleşmeli kapı noktalarını işaretleyin. Merdiven sahanlığını ve asansörü
+ayrı bölgeler olarak çizin. Plandan veya sahadan biliniyorsa bağlı olduğu
+katı etiketin adına yazın. **JSON kaydet**,
+görselle birlikte yeniden açılabilir bir çizim yedeği indirir.
+**Oda etiketlerini navigasyona aktar**, kat etiketlerini yerel sunucuda saklar.
+Bir sonraki graf çalışması için **Graf referansını indir** ile sadeleştirilmiş
+bölge ve kapı geometrilerini alın. Bu adımlar katın koridor grafını ve kat
+bağlantısını otomatik oluşturmaz.
 
 ```sh
 python3 betikler/pilot_dogrula.py

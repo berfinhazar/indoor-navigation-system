@@ -15,8 +15,9 @@ typedef Kat = ({
   String ad,
   int genislik,
   int yukseklik,
-  double pikselMetre,
+  double? pikselMetre,
   bool olcekDogrulandi,
+  bool grafHazir,
 });
 typedef Baslangic = ({String id, String ad, String dugumId, double yon});
 typedef Oda = ({
@@ -83,8 +84,9 @@ class Graf {
         ad: kat['name'] as String,
         genislik: kat['width'] as int,
         yukseklik: kat['height'] as int,
-        pikselMetre: (kat['pixels_per_metre'] as num).toDouble(),
+        pikselMetre: (kat['pixels_per_metre'] as num?)?.toDouble(),
         olcekDogrulandi: kat['scale_verified'] == true,
+        grafHazir: kat['mapping_status'] != 'unmapped',
       );
     }
     final dugumler = <String, Dugum>{};

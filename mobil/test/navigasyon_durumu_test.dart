@@ -11,7 +11,7 @@ void kontrol(bool kosul, String senaryo) {
 
 void katParcasiniYuru(NavigasyonDurumu nav) {
   final parca = nav.rota!.parcalar.first;
-  final olcek = nav.graf.katlar[parca.katId]!.pikselMetre;
+  final olcek = nav.graf.katlar[parca.katId]!.pikselMetre!;
   for (var i = 1; i < parca.noktalar.length; i++) {
     final ilk = parca.noktalar[i - 1];
     final son = parca.noktalar[i];

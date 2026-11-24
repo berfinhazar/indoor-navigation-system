@@ -32,7 +32,8 @@ def etiketli_odalari_ekle(model, floor, reference):
     nodes = {n['id']: n['xy'] for n in model['nodes'] if n['floor_id'] == floor_id}
     edges = [
         edge for edge in model['edges']
-        if edge['kind'] == 'corridor' and edge['source'] in nodes and edge['target'] in nodes
+        if scale is not None and edge['kind'] == 'corridor'
+        and edge['source'] in nodes and edge['target'] in nodes
         and (edge['status'] == 'verified_walkable'
              or model.get('demo_mode') is True and edge['status'] == 'pilot_candidate')
     ]

@@ -38,6 +38,6 @@ PY
 
 mkdir -p "$mobil/varliklar"
 cp "$kok/veriler/pilot/ek_bina.json" "$mobil/varliklar/"
-for kat in zemin_kat kat_1 kat_2; do
+for kat in zemin_kat kat_1 kat_2 kat_3; do
     cp "$kok/veriler/kaynak_kat_planlari/$kat.png" "$mobil/varliklar/"
 done

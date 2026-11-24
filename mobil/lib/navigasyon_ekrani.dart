@@ -841,6 +841,16 @@ class _NavigasyonEkraniState extends State<NavigasyonEkrani>
             ),
           ),
         ),
+        if (!kat.grafHazir)
+          const Positioned(
+            top: 64,
+            left: 12,
+            right: 12,
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: Chip(label: Text('3. kat için rota ağı hazırlanıyor')),
+            ),
+          ),
         if (nav.konum != null)
           Positioned(
             bottom: 12,
