@@ -140,3 +140,23 @@ yer alıyor.
 ```sh
 dart --enable-asserts mobil/test/saha_gunlugu_test.dart
 ```
+
+## Alternatif graf ve yerel kişi takma adları
+
+Varsayılan hazırlık komutu mevcut pilotu kullanır. Ayrı hibrit modeli denemek
+için depo kökünden:
+
+```sh
+bash mobil/hazirla.sh --veri veriler/pilot/ek_bina_otomatik.json
+```
+
+İsteğe bağlı `--kisiler veriler/yerel/kisiler.json` argümanı, oda kimliğini ad
+listesine eşleyen yerel JSON'dan kişi adlarını yalnızca
+`mobil/varliklar/ek_bina.json` dosyasına takma ad olarak yazar. Bu varlık
+kişisel adlar eklenmişse yalnız yerel test derlemelerinde kullanılmalıdır.
+`--kisiler` olmadan hazırlık betiğini yeniden çalıştırmak kişi adları içermeyen
+kaynak kopyayı geri yükler.
+
+Ölçeği ayarsız bir kat için piksel uzunluklarıyla rota seçilebilir. Arayüz
+mesafe ve süreyi gizler. Adımdan konum güncellemesi o katın ölçeği girilene
+kadar durur, QR ile konum doğrulanabilir.

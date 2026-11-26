@@ -3,6 +3,22 @@ set -euo pipefail
 
 mobil="$(cd "$(dirname "$0")" && pwd)"
 kok="$(dirname "$mobil")"
+veri="$kok/veriler/pilot/ek_bina.json"
+kisiler=()
+while (($#)); do
+    case "$1" in
+        --veri|--kisiler)
+            if (($# < 2)); then echo "$1 için dosya yolu gerekli." >&2; exit 2; fi
+            if [[ "$1" == --veri ]]; then veri="$2"; else kisiler=(--kisiler "$2"); fi
+            shift 2
+            ;;
+        -h|--help)
+            echo "Kullanım: bash mobil/hazirla.sh [--veri JSON] [--kisiler JSON]"
+            exit 0
+            ;;
+        *) echo "Geçersiz seçenek: $1" >&2; exit 2 ;;
+    esac
+done
 if ! command -v flutter >/dev/null; then
     echo "Flutter 3.41 veya üstü gerekli. Bu betik kurulum yapmaz." >&2
     exit 1
@@ -37,7 +53,11 @@ path.write_bytes(plistlib.dumps(info, sort_keys=False))
 PY
 
 mkdir -p "$mobil/varliklar"
-cp "$kok/veriler/pilot/ek_bina.json" "$mobil/varliklar/"
+if (("${#kisiler[@]}")); then
+    python3 "$kok/betikler/mobil_verisini_hazirla.py" "$veri" "$mobil/varliklar/ek_bina.json" "${kisiler[@]}"
+else
+    cp "$veri" "$mobil/varliklar/ek_bina.json"
+fi
 for kat in zemin_kat kat_1 kat_2 kat_3; do
     cp "$kok/veriler/kaynak_kat_planlari/$kat.png" "$mobil/varliklar/"
 done

@@ -3,17 +3,24 @@ import 'dart:math' as math;
 import 'graf.dart';
 
 List<Oda> odaAra(Graf graf, String sorgu) {
-  final aranan = _anahtar(sorgu);
+  final kelimeler = _kisiKelimeleri(sorgu);
+  final aranan = kelimeler.join();
   if (aranan.isEmpty) return [];
 
   final adaylar = <({Oda oda, int puan})>[];
+  final kisiAdaylari = <Oda>[];
   final odalar = {...graf.odalar, ...graf.hedefler};
   for (final oda in odalar.values) {
-    final anahtarlar = [
-      oda.numara,
-      oda.ad,
-      ...oda.takmaAdlar,
-    ].map(_anahtar).where((anahtar) => anahtar.isNotEmpty);
+    if (!RegExp(r'\d').hasMatch(aranan) &&
+        [oda.ad, ...oda.takmaAdlar].any((ad) {
+          final parcalar = _kisiKelimeleri(ad).toSet();
+          return kelimeler.every(parcalar.contains);
+        })) {
+      kisiAdaylari.add(oda);
+    }
+    final anahtarlar = [oda.numara, oda.ad, ...oda.takmaAdlar]
+        .map((metin) => _kisiKelimeleri(metin).join())
+        .where((anahtar) => anahtar.isNotEmpty);
     var puan = 3;
     for (final anahtar in anahtarlar) {
       if (anahtar == aranan) {
@@ -28,6 +35,9 @@ List<Oda> odaAra(Graf graf, String sorgu) {
     }
     if (puan < 3) adaylar.add((oda: oda, puan: puan));
   }
+  if (kisiAdaylari.isNotEmpty) {
+    return kisiAdaylari..sort((a, b) => a.id.compareTo(b.id));
+  }
   if (adaylar.isEmpty) return [];
   adaylar.sort((a, b) {
     final puanSirasi = a.puan.compareTo(b.puan);
@@ -38,6 +48,31 @@ List<Oda> odaAra(Graf graf, String sorgu) {
     for (final aday in adaylar)
       if (aday.puan == enIyi) aday.oda,
   ];
+}
+
+List<String> _kisiKelimeleri(String metin) {
+  final kelimeler = RegExp(r'[\p{L}\p{M}\d]+', unicode: true)
+      .allMatches(metin)
+      .map((eslesme) => _anahtar(eslesme[0]!))
+      .join(' ')
+      .replaceAll(
+        RegExp(r'\b(?:arastirma gorevlisi|ars gor|(?:ogr|ogretim) uyesi)\b'),
+        ' ',
+      )
+      .trim()
+      .split(RegExp(r'\s+'));
+  const unvanlar = {
+    'dr',
+    'prof',
+    'profesor',
+    'doc',
+    'docent',
+    'hoca',
+    'hocam',
+    'bey',
+    'hanim',
+  };
+  return kelimeler.where((k) => k.isNotEmpty && !unvanlar.contains(k)).toList();
 }
 
 List<Oda> sesliOdaAra(Graf graf, String metin) {

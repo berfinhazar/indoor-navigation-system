@@ -64,8 +64,14 @@ def pilot_dogrula(model):
             hatalar.append(f'{etiket}: koridor uçları aynı katta olmalı.')
             continue
 
-        agirlik = kenar['weight']
-        if not isfinite(agirlik) or agirlik < 0:
+        agirlik = kenar.get('weight')
+        uzunluk_px = kenar.get('length_px')
+        olcek = katlar[kat_id]['pixels_per_metre']
+        sadece_piksel = (not gecis and agirlik is None
+                         and type(uzunluk_px) in (int, float)
+                         and isfinite(uzunluk_px) and uzunluk_px >= 0)
+        if not sadece_piksel and (type(agirlik) not in (int, float)
+                                  or not isfinite(agirlik) or agirlik < 0):
             hatalar.append(f'{etiket}: ağırlık sonlu ve negatif olmayan bir sayı olmalı.')
         if kaynak != hedef:
             bagli_dugumler.update((kaynak, hedef))
@@ -74,12 +80,19 @@ def pilot_dogrula(model):
             continue
         kat_komsulari[kaynak].add(hedef)
         kat_komsulari[hedef].add(kaynak)
-        olcek = katlar[kat_id]['pixels_per_metre']
+        uzaklik_px = dist(baslangic['xy'], bitis['xy'])
+        if uzunluk_px is not None and (
+            type(uzunluk_px) not in (int, float)
+            or not isfinite(uzunluk_px) or abs(uzunluk_px - uzaklik_px) > 1e-4
+        ):
+            hatalar.append(f'{etiket}: length_px düğüm geometrisiyle uyuşmuyor.')
+        if olcek is None and sadece_piksel:
+            continue
         if olcek is None or not isfinite(olcek) or olcek <= 0:
             hatalar.append(f'{kat_id}: pixels_per_metre sonlu ve pozitif olmalı.')
             continue
-        beklenen = dist(baslangic['xy'], bitis['xy']) / olcek
-        if abs(agirlik - beklenen) > AGIRLIK_TOLERANSI_M + 1e-9:
+        beklenen = uzaklik_px / olcek
+        if type(agirlik) in (int, float) and abs(agirlik - beklenen) > AGIRLIK_TOLERANSI_M + 1e-9:
             hatalar.append(f'{etiket}: ağırlık {agirlik} m, beklenen ağırlık {beklenen:.3f} m.')
 
     for kat_id, kimlikler in kat_dugumleri.items():
@@ -99,6 +112,8 @@ def pilot_dogrula(model):
             referanslar = kayit.get('path', []) if alan == 'routes' else []
             if alan != 'routes' or 'node_id' in kayit:
                 referanslar = [kayit.get('node_id'), *referanslar]
+            if alan == 'targets' and kayit.get('node_ids'):
+                referanslar.extend(kayit['node_ids'])
             if not referanslar:
                 hatalar.append(f'{etiket}: düğüm referansı eksik.')
             for dugum_id in referanslar:
@@ -113,6 +128,10 @@ def pilot_dogrula(model):
     for anchor in model['anchors']:
         dugum_id = anchor.get('node_id')
         if dugum_id not in dugumler:
+            continue
+        if 'heading_valid' in anchor:
+            if not anchor['heading_valid']:
+                hatalar.append(f"{anchor['id']}: heading_deg koridor doğrultusuyla uyumsuz.")
             continue
         x, y = dugumler[dugum_id]['xy']
         yon = anchor['heading_deg'] + model.get('north_offset_deg', 0)

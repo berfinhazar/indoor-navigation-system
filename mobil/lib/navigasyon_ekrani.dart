@@ -434,7 +434,7 @@ class _NavigasyonEkraniState extends State<NavigasyonEkrani>
       sonSes = null;
       return;
     }
-    final mesafe = talimat?.mesafe.round() ?? 0;
+    final mesafe = nav.katOlcekli ? talimat?.mesafe.round() ?? 0 : 0;
     final donus = metin.endsWith('dönün.');
     final sesAnahtari = '$metin:${donus && mesafe <= 3}';
     if (sesAnahtari == sonSes) return;
@@ -725,7 +725,9 @@ class _NavigasyonEkraniState extends State<NavigasyonEkrani>
                           ),
                         ),
                       ),
-                      if (talimat != null && nav.beklenenKat == null)
+                      if (talimat != null &&
+                          nav.beklenenKat == null &&
+                          nav.katOlcekli)
                         Text(
                           '${talimat.mesafe.round()} m',
                           style: const TextStyle(color: Colors.white),
@@ -797,7 +799,8 @@ class _NavigasyonEkraniState extends State<NavigasyonEkrani>
     final buKatta = nav.konumKati == kat.id;
     final hedef = nav.hedef;
     final hedefNoktasi = hedef?.katId == kat.id
-        ? (graf.dugumler[hedef?.dugumId]?.konum ?? hedef?.konum)
+        ? (graf.dugumler[nav.rota?.yol.lastOrNull ?? hedef?.dugumId]?.konum ??
+              hedef?.konum)
         : null;
     return Stack(
       children: [
@@ -889,6 +892,8 @@ class _NavigasyonEkraniState extends State<NavigasyonEkrani>
     final kalan = nav.kalan;
     final dakika = kalan == null ? null : math.max(1, (kalan / 72).ceil());
     final uyarilar = [
+      if (nav.rota != null && !nav.rotaOlcekli)
+        'Ölçek ayarsız. Mesafe ve süre gösterilemiyor.',
       if (nav.graf.demo) 'Pilot demo · Rota ve ölçek saha onayı bekliyor.',
       if (nav.mesaj case final mesaj?) mesaj,
       if (durum case final mesaj?)

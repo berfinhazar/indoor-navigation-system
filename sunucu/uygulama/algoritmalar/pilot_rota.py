@@ -1,6 +1,6 @@
 """QR referansı ile hedef kapı arasında katlara ayrılmış pilot rota."""
 
-from math import atan2, degrees
+from math import atan2, degrees, isfinite
 
 from .en_kisa_yol import dijkstra
 
@@ -25,7 +25,7 @@ def _donus(baslangic, kose, bitis):
 
 
 def pilot_rota(model, anchor_id, target_id, elevator_only=False):
-    """Ağırlığı metre olan graf üzerinde başlangıç ve hedef arasında rota bul."""
+    """Metre ağırlığı ve ölçeksiz katlarda piksel uzunluğuyla rota bul."""
     anchors = {anchor['id']: anchor for anchor in model['anchors']}
     targets = {target['id']: target for target in model['targets']}
     if anchor_id not in anchors:
@@ -37,7 +37,7 @@ def pilot_rota(model, anchor_id, target_id, elevator_only=False):
 
     anchor, target = anchors[anchor_id], targets[target_id]
     nodes = {node['id']: node for node in model['nodes']}
-    floors = {floor['id']: floor['name'] for floor in model['floors']}
+    floors = {floor['id']: floor for floor in model['floors']}
     statuses = ('verified_walkable',)
     if model.get('demo_mode') is True:
         statuses += ('pilot_candidate',)
@@ -57,38 +57,58 @@ def pilot_rota(model, anchor_id, target_id, elevator_only=False):
         valid_kind = kind == 'corridor' if same_floor else kind in ('stairs', 'elevator')
         if not valid_kind:
             raise ValueError('Rota kenarı türü kat bağlantısıyla uyuşmuyor.')
+        agirlik = edge.get('weight')
+        piksel = edge.get('length_px')
+        olcek = floors[nodes[source]['floor_id']].get('pixels_per_metre') if same_floor else None
+        if olcek is not None and (type(olcek) not in (int, float) or not isfinite(olcek) or olcek <= 0):
+            raise ValueError('Kat ölçeği sonlu ve pozitif olmalı.')
+        metre_biliniyor = agirlik is not None or (piksel is not None and olcek is not None)
+        if model.get('schema_version', 1) >= 3 and same_floor and olcek is None:
+            metre_biliniyor = False
+        if agirlik is None and same_floor and isinstance(piksel, (int, float)):
+            # 20 px/m yalnız rota sıralamasında kullanılan referans ölçektir.
+            agirlik = piksel / (olcek if olcek is not None else 20)
+        if not isinstance(agirlik, (int, float)) or not isfinite(agirlik) or agirlik < 0:
+            raise ValueError('Weights must be finite and nonnegative')
+        edge = dict(edge, weight=agirlik, metre_biliniyor=metre_biliniyor)
         edges.append(edge)
         key = frozenset((source, destination))
         selected = edge_by_nodes.get(key)
         if selected is None or edge['weight'] < selected['weight']:
             edge_by_nodes[key] = edge
 
+    hedef_dugumleri = target.get('node_ids') or [target.get('node_id')]
     if model.get('schema_version', 1) >= 2 and 'room_number' in target:
-        door_id = target['node_id']
-        corridor_nodes = set()
+        koridora_bagli = set()
         for edge in edges:
             if edge['kind'] != 'corridor':
                 continue
-            if edge['source'] == door_id:
-                corridor_nodes.add(edge['target'])
-            if edge['target'] == door_id:
-                corridor_nodes.add(edge['source'])
-        if (
-            target.get('routable') is not True
-            or nodes.get(door_id, {}).get('kind') != 'door'
-            or not any(nodes[node_id].get('kind') in ('corridor', 'junction', 'anchor')
-                       for node_id in corridor_nodes)
-        ):
+            for kapi, komsu in ((edge['source'], edge['target']), (edge['target'], edge['source'])):
+                if nodes[kapi].get('kind') == 'door' and nodes[komsu].get('kind') in (
+                    'corridor', 'junction', 'anchor',
+                ):
+                    koridora_bagli.add(kapi)
+        hedef_dugumleri = [id for id in hedef_dugumleri if id in koridora_bagli]
+        if target.get('routable') is not True or not hedef_dugumleri:
             raise ValueError(KAPI_BAGLANTISI_HATASI)
 
-    try:
-        path, distance = dijkstra({'nodes': model['nodes'], 'edges': edges},
-                                  anchor['node_id'], target['node_id'],
-                                  allowed_statuses=statuses)
-    except ValueError as exc:
-        if str(exc) == 'No reviewed route between endpoints':
-            raise ValueError('Seçilen başlangıç ile hedef arasında kullanılabilir rota bulunamadı.') from exc
-        raise
+    adaylar = []
+    for hedef in hedef_dugumleri:
+        try:
+            path, distance = dijkstra({'nodes': model['nodes'], 'edges': edges},
+                                      anchor['node_id'], hedef, allowed_statuses=statuses)
+        except ValueError as exc:
+            if str(exc) != 'No reviewed route between endpoints':
+                raise
+            continue
+        adaylar.append((distance, hedef, path))
+    if not adaylar:
+        raise ValueError('Seçilen başlangıç ile hedef arasında kullanılabilir rota bulunamadı.')
+    distance, _, path = min(adaylar)
+    kullanilan = [edge_by_nodes[frozenset((a, b))] for a, b in zip(path, path[1:])]
+    metre_biliniyor = all(e['metre_biliniyor'] for e in kullanilan)
+    if not kullanilan and model.get('schema_version', 1) >= 3:
+        metre_biliniyor = floors[nodes[path[0]]['floor_id']].get('pixels_per_metre') is not None
 
     start = nodes[path[0]]
     segment = {'floor_id': start['floor_id'], 'points': [start['xy']]}
@@ -101,7 +121,7 @@ def pilot_rota(model, anchor_id, target_id, elevator_only=False):
         if floor != segment['floor_id']:
             kind = edge_by_nodes[frozenset((previous_id, node_id))]['kind']
             vehicle = 'Merdiveni' if kind == 'stairs' else 'Asansörü'
-            floor_name = floors[floor]
+            floor_name = floors[floor]['name']
             destination = (f'{floor_name}a' if floor_name.casefold().endswith('kat')
                            else f'{floor_name} kata')
             instructions.append(f'{vehicle} kullanarak {destination} geçin.')
@@ -120,4 +140,8 @@ def pilot_rota(model, anchor_id, target_id, elevator_only=False):
         points.append(current['xy'])
 
     instructions.append(f"{target['name']} hedefine vardınız.")
-    return {'path': path, 'segments': segments, 'instructions': instructions, 'distance_m': distance}
+    sonuc = {'path': path, 'segments': segments, 'instructions': instructions,
+             'distance_m': distance if metre_biliniyor else None}
+    if not metre_biliniyor:
+        sonuc['distance_px'] = sum(e.get('length_px') or 0 for e in kullanilan)
+    return sonuc

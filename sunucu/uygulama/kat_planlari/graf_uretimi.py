@@ -238,6 +238,7 @@ def graf_uret(etiket, kat_id, *, pixels_per_metre=None, snap_px=VARSAYILAN_SNAP_
     bolumler = [{a, b} for a, b in koridor]
     dugumler, kenarlar = {}, []
     baglar, anchors, gecisler, hatalar = [], [], [], []
+    uyarilar, bilgiler = [], []
     oda_kapilari = defaultdict(list)
     oda_numaralari = defaultdict(list)
 
@@ -304,8 +305,13 @@ def graf_uret(etiket, kat_id, *, pixels_per_metre=None, snap_px=VARSAYILAN_SNAP_
         if tur not in _GECIS_TURLERI:
             continue
         grup = alan.get('baglanti_grubu')
-        if not grup:
-            hata(id, 'baglanti_grubu_eksik', 'Merdiven/asansör için kat bağlantı grubu belirtilmedi.')
+        yerel = alan.get('yalniz_bu_katta', False)
+        if yerel:
+            bilgiler.append(dict(id=id, code='yalniz_bu_katta', message='Kat bağlantısı kapalı.'))
+            grup = None
+        elif not grup:
+            uyarilar.append(dict(id=id, code='baglanti_grubu_eksik',
+                                  message='Bağlantı grubu boş. Kat geçişi kapalı.'))
         polygon = poligonlar[id]
         izinli = [*yurunebilir.values(), polygon] if yurunebilir else []
         aday = _en_yakin(koridor, lambda a, b: _poligon_yaklasimlari(polygon, a, b), izinli, engeller)
@@ -372,7 +378,7 @@ def graf_uret(etiket, kat_id, *, pixels_per_metre=None, snap_px=VARSAYILAN_SNAP_
                 nodes=sorted(dugumler.values(), key=lambda n: n['id']),
                 edges=sorted(kenarlar, key=lambda e: (e['source'], e['target'])),
                 rooms=odalar, targets=hedefler, anchors=anchors, transitions=gecisler,
-                report=dict(snap_px=snap_px, snaps=kararlar, errors=hatalar,
+                report=dict(snap_px=snap_px, snaps=kararlar, errors=hatalar, warnings=uyarilar, info=bilgiler,
                             components=_bilesenler(dugumler, kenarlar)))
 
 

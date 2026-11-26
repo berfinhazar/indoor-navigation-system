@@ -1,0 +1,33 @@
+{
+  "floor": "3",
+  "regions": [
+    {
+      "id": "oda_test",
+      "type": "room_candidate",
+      "number": "TEST-301",
+      "name": "Örnek Laboratuvar",
+      "polygon": [[50, 35], [200, 35], [200, 85], [50, 85]]
+    },
+    {
+      "id": "koridor_test",
+      "type": "corridor_candidate",
+      "polygon": [[0, 85], [240, 85], [240, 115], [0, 115]]
+    },
+    {
+      "id": "merdiven_test",
+      "type": "stairs",
+      "baglanti_grubu": "h_kanadi_merdiveni",
+      "polygon": [[20, 100], [30, 100], [30, 120], [20, 120]]
+    }
+  ],
+  "doors": [
+    {"id": "kapi_a", "xy": [190, 85], "regions": ["oda_test", "koridor_test"]},
+    {"id": "kapi_b", "xy": [70, 85], "regions": ["oda_test", "koridor_test"]}
+  ],
+  "corridor_lines": [
+    {"id": "cizgi_test", "polyline": [[0, 100], [240, 100]]}
+  ],
+  "anchors": [
+    {"id": "qr_test", "xy": [20, 100], "heading_deg": 90}
+  ]
+}

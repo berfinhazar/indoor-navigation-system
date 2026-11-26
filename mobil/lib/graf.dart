@@ -6,6 +6,8 @@ typedef Kenar = ({
   String kaynak,
   String hedef,
   double agirlik,
+  double? uzunlukPx,
+  bool metreBiliniyor,
   String tur,
   String durum,
 });
@@ -28,6 +30,7 @@ typedef Oda = ({
   String? katId,
   Nokta? konum,
   String? dugumId,
+  List<String> dugumIdleri,
   bool rotalanabilir,
   bool odaKaydi,
 });
@@ -76,6 +79,7 @@ class Graf {
 
   factory Graf.jsonOku(String metin) {
     final veri = jsonDecode(metin) as Map<String, dynamic>;
+    final semaSurumu = veri['schema_version'] as int? ?? 1;
     final katlar = <String, Kat>{};
     for (final kat in _kayitlar(veri, 'floors')) {
       final id = kat['id'] as String;
@@ -99,16 +103,29 @@ class Graf {
         tur: dugum['kind'] as String? ?? 'corridor',
       );
     }
-    final kenarlar = <Kenar>[
-      for (final kenar in _kayitlar(veri, 'edges'))
-        (
-          kaynak: kenar['source'] as String,
-          hedef: kenar['target'] as String,
-          agirlik: (kenar['weight'] as num).toDouble(),
-          tur: kenar['kind'] as String,
-          durum: kenar['status'] as String? ?? '',
-        ),
-    ];
+    final kenarlar = <Kenar>[];
+    for (final kenar in _kayitlar(veri, 'edges')) {
+      final kaynak = kenar['source'] as String;
+      final hedef = kenar['target'] as String;
+      final ilkKat = dugumler[kaynak]?.katId;
+      final ayniKat = ilkKat != null && ilkKat == dugumler[hedef]?.katId;
+      final olcek = ayniKat ? katlar[ilkKat]?.pikselMetre : null;
+      final agirlik = (kenar['weight'] as num?)?.toDouble();
+      final piksel = (kenar['length_px'] as num?)?.toDouble();
+      kenarlar.add((
+        kaynak: kaynak,
+        hedef: hedef,
+        agirlik:
+            agirlik ??
+            (ayniKat && piksel != null ? piksel / (olcek ?? 20) : double.nan),
+        uzunlukPx: piksel,
+        metreBiliniyor:
+            (semaSurumu < 3 || !ayniKat || olcek != null) &&
+            (agirlik != null || (ayniKat && piksel != null && olcek != null)),
+        tur: kenar['kind'] as String,
+        durum: kenar['status'] as String? ?? '',
+      ));
+    }
     final baglantilar = [
       if (veri.containsKey('floor_connections'))
         for (final baglanti in _kayitlar(veri, 'floor_connections'))
@@ -133,7 +150,7 @@ class Graf {
       );
     }
     return Graf._(
-      semaSurumu: veri['schema_version'] as int? ?? 1,
+      semaSurumu: semaSurumu,
       demo: veri['demo_mode'] == true,
       kuzeyOfseti: (veri['north_offset_deg'] as num?)?.toDouble() ?? 0,
       katlar: katlar,
@@ -174,6 +191,9 @@ Oda _oda(
     katId: (kayit['floor_id'] as String?) ?? dugumler[dugumId]?.katId,
     konum: xy == null ? null : _nokta(xy),
     dugumId: dugumId,
+    dugumIdleri:
+        (kayit['node_ids'] as List?)?.cast<String>() ??
+        [if (dugumId != null) dugumId],
     rotalanabilir: kayit['routable'] as bool? ?? hedef,
     odaKaydi: !hedef || kayit.containsKey('room_number'),
   );

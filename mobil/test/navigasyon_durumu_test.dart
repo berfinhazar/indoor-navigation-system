@@ -103,6 +103,22 @@ void main() {
     'Yönü bilinmeyen adımlar ayrı yazılmalı',
   );
 
+  final hibrit = Graf.jsonOku(
+    File.fromUri(
+      Platform.script.resolve('veri/hibrit_graf.json'),
+    ).readAsStringSync(),
+  );
+  final olceksiz = NavigasyonDurumu(hibrit);
+  olceksiz.qrKonumu(hibrit.baslangiclar['kat_3:anchor_qr_test']!);
+  olceksiz.hedefSec(hibrit.hedefler['etiket:kat_3:oda_test']!);
+  kontrol(
+    olceksiz.rota != null && olceksiz.kalan == null,
+    'Ölçeksiz katta rota kurulmalı ve metre gizlenmeli',
+  );
+  final konum = olceksiz.konum;
+  olceksiz.adimEkle(1, 90);
+  kontrol(olceksiz.konum == konum, 'Ölçeksiz adım sahte konum üretmemeli');
+
   print(
     'Arama hedefi, dönüş, kat QR geçişi, varış ve yeniden rota kontrolleri geçti.',
   );

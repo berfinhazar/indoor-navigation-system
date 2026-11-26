@@ -6,7 +6,8 @@ import 'graf.dart';
 typedef RotaParcasi = ({String katId, List<Nokta> noktalar});
 typedef Rota = ({
   List<String> yol,
-  double mesafe,
+  double? mesafe,
+  double? pikselMesafe,
   List<String> talimatlar,
   List<RotaParcasi> parcalar,
   List<String> gecisTurleri,
@@ -75,26 +76,25 @@ Rota rotaHesapla(
   }
 
   final ilkId = baslangic.dugumId;
-  final sonId = hedef.dugumId;
+  var sonlar = hedef.dugumIdleri.toSet();
   if (graf.semaSurumu >= 2 && hedef.odaKaydi) {
-    final kapiKomsulari = komsular[sonId] ?? <_Komsu>[];
-    if (!hedef.rotalanabilir ||
-        graf.dugumler[sonId]?.tur != 'door' ||
-        !kapiKomsulari.any(
-          (komsu) =>
-              komsu.kenar.tur == 'corridor' &&
-              const {
-                'corridor',
-                'junction',
-                'anchor',
-              }.contains(graf.dugumler[komsu.id]?.tur),
-        )) {
-      throw _kapiHatasi;
-    }
+    sonlar = sonlar.where((id) {
+      return graf.dugumler[id]?.tur == 'door' &&
+          (komsular[id] ?? <_Komsu>[]).any(
+            (komsu) =>
+                komsu.kenar.tur == 'corridor' &&
+                const {
+                  'corridor',
+                  'junction',
+                  'anchor',
+                }.contains(graf.dugumler[komsu.id]?.tur),
+          );
+    }).toSet();
+    if (!hedef.rotalanabilir || sonlar.isEmpty) throw _kapiHatasi;
   }
-  if (sonId == null ||
+  if (sonlar.isEmpty ||
       !komsular.containsKey(ilkId) ||
-      !komsular.containsKey(sonId)) {
+      sonlar.any((id) => !komsular.containsKey(id))) {
     throw const RotaHatasi('Unknown start or goal');
   }
 
@@ -104,11 +104,18 @@ Rota rotaHesapla(
     final mesafeSirasi = a.mesafe.compareTo(b.mesafe);
     return mesafeSirasi != 0 ? mesafeSirasi : a.id.compareTo(b.id);
   })..add((id: ilkId, mesafe: 0.0));
+  String? enIyiHedef;
+  double? enIyiMesafe;
   while (kuyruk.isNotEmpty) {
     final siradaki = kuyruk.first;
     kuyruk.remove(siradaki);
     if (siradaki.mesafe != mesafeler[siradaki.id]) continue;
-    if (siradaki.id == sonId) break;
+    if (enIyiMesafe != null && siradaki.mesafe > enIyiMesafe) break;
+    if (sonlar.contains(siradaki.id) &&
+        (enIyiHedef == null || siradaki.id.compareTo(enIyiHedef) < 0)) {
+      enIyiHedef = siradaki.id;
+      enIyiMesafe = siradaki.mesafe;
+    }
     for (final komsu in komsular[siradaki.id]!) {
       final aday = siradaki.mesafe + komsu.kenar.agirlik;
       if (aday < (mesafeler[komsu.id] ?? double.infinity)) {
@@ -118,8 +125,8 @@ Rota rotaHesapla(
       }
     }
   }
-  final mesafe = mesafeler[sonId];
-  if (mesafe == null) throw _yolHatasi;
+  final sonId = enIyiHedef;
+  if (sonId == null || enIyiMesafe == null) throw _yolHatasi;
   final tersYol = [sonId];
   while (tersYol.last != ilkId) {
     tersYol.add(onceki[tersYol.last]!.id);
@@ -130,12 +137,19 @@ Rota rotaHesapla(
   final parcalar = <RotaParcasi>[parca];
   final gecisTurleri = <String>[];
   var ilkKatAgirligi = 0.0;
+  var metreBiliniyor =
+      yol.length > 1 ||
+      graf.semaSurumu < 3 ||
+      graf.katlar[ilk.katId]?.pikselMetre != null;
+  var pikselMesafe = 0.0;
   final talimatlar = <String>[
     if (yol.length > 1) '${baslangic.ad} noktasından rotayı takip edin.',
   ];
   for (final id in yol.skip(1)) {
     final dugum = graf.dugumler[id]!;
     final kenar = onceki[id]!.kenar;
+    metreBiliniyor = metreBiliniyor && kenar.metreBiliniyor;
+    pikselMesafe += kenar.uzunlukPx ?? 0;
     if (dugum.katId != parca.katId) {
       gecisTurleri.add(kenar.tur);
       final arac = kenar.tur == 'stairs' ? 'Merdiveni' : 'Asansörü';
@@ -164,7 +178,8 @@ Rota rotaHesapla(
   talimatlar.add('${hedef.ad} hedefine vardınız.');
   return (
     yol: yol,
-    mesafe: mesafe,
+    mesafe: metreBiliniyor ? enIyiMesafe : null,
+    pikselMesafe: metreBiliniyor ? null : pikselMesafe,
     talimatlar: talimatlar,
     parcalar: parcalar,
     gecisTurleri: gecisTurleri,

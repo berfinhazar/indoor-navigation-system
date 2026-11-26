@@ -49,7 +49,7 @@ def denetle(etiket, graf, grup_hatalari, *, kaynak, sha256, en_kisa=5, en_uzun=5
             if alan in odalar:
                 oda_kapilari[alan].append(id)
 
-    hatalar, uyarilar = [], []
+    hatalar, uyarilar, bilgiler = [], [], []
 
     def ekle(liste, kod, id, xy, metin):
         liste.append(dict(code=kod, id=id, xy=list(xy) if xy is not None else None, message=metin))
@@ -60,6 +60,10 @@ def denetle(etiket, graf, grup_hatalari, *, kaynak, sha256, en_kisa=5, en_uzun=5
         if id in bolgeler:
             xy = _merkez(bolgeler[id]['polygon'])
         ekle(hatalar, e['code'], id, xy, e['message'])
+
+    for alan, liste in [('warnings', uyarilar), ('info', bilgiler)]:
+        for e in b_raporu.get(alan, []):
+            ekle(liste, e['code'], e['id'], _merkez(bolgeler[e['id']]['polygon']), e['message'])
 
     numaralar = defaultdict(list)
     for id, oda in sorted(odalar.items()):
@@ -129,6 +133,7 @@ def denetle(etiket, graf, grup_hatalari, *, kaynak, sha256, en_kisa=5, en_uzun=5
     return dict(kat=kat, kaynak=kaynak, sha256=sha256,
                 hatalar=sorted(hatalar, key=lambda x: (x['code'], x['id'])),
                 uyarilar=sorted(uyarilar, key=lambda x: (x['code'], x['id'])),
+                bilgiler=sorted(bilgiler, key=lambda x: (x['code'], x['id'])),
                 toplam_oda=toplam, rotalanabilir_oda=len(rotali),
                 rotalanabilir_yuzde=round(100 * len(rotali) / toplam, 2) if toplam else 0)
 
@@ -142,7 +147,7 @@ def markdown(rapor):
     metin = [f"# {rapor['kat']} graf doğrulama raporu", '',
              f"Etiket dosyası: {rapor['kaynak']}",
              f"SHA-256: {rapor['sha256']}"]
-    for baslik, alan in [('Hatalar', 'hatalar'), ('Uyarılar', 'uyarilar')]:
+    for baslik, alan in [('Hatalar', 'hatalar'), ('Uyarılar', 'uyarilar'), ('Bilgi', 'bilgiler')]:
         metin.extend(['', f'## {baslik}', ''])
         if not rapor[alan]:
             metin.append('Bulunmadı.')

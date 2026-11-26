@@ -52,7 +52,13 @@ class NavigasyonDurumu {
   String? get konumKati =>
       referans == null ? null : graf.dugumler[referans!.dugumId]!.katId;
   Nokta? get konum => _motor?.durum.eslenenKonum ?? _tahmin;
-  double? get kalan => vardi ? 0 : _motor?.durum.kalanMesafe;
+  bool get katOlcekli => graf.katlar[konumKati]?.pikselMetre != null;
+  bool get rotaOlcekli => rota?.mesafe != null;
+  double? get kalan => vardi
+      ? 0
+      : rotaOlcekli
+      ? _motor?.durum.kalanMesafe
+      : null;
   double get ilerleme => _motor?.durum.ilerleme ?? 0;
   double get guvenYaricapi =>
       _motor?.durum.guvenYaricapi ?? 0.5 + _adimSayisi * 0.1;
@@ -138,7 +144,7 @@ class NavigasyonDurumu {
   }
 
   void adimEkle(double metre, double planYonu, {int? adimNo}) {
-    if (_tahmin == null || vardi || beklenenKat != null) return;
+    if (_tahmin == null || vardi || beklenenKat != null || !katOlcekli) return;
     _adimSayisi++;
     final motor = _motor;
     if (motor == null) {
@@ -195,7 +201,12 @@ class NavigasyonDurumu {
     final kat = graf.katlar[konumKati]!;
     final konum = _tahmin!;
     ({Kenar kenar, Nokta nokta, double oran})? enYakin;
-    var yakinlik = 4 * kat.pikselMetre!;
+    final olcek = kat.pikselMetre;
+    if (olcek == null) {
+      mesaj = 'Ölçek ayarsız. Konumu QR ile doğrulayın.';
+      return false;
+    }
+    var yakinlik = 4 * olcek;
     for (final kenar in graf.kenarlar) {
       if (kenar.tur != 'corridor' ||
           (kenar.durum != 'verified_walkable' &&
@@ -238,6 +249,10 @@ class NavigasyonDurumu {
           kaynak: id,
           hedef: kenar.kaynak,
           agirlik: kenar.agirlik * enYakin.oran,
+          uzunlukPx: kenar.uzunlukPx == null
+              ? null
+              : kenar.uzunlukPx! * enYakin.oran,
+          metreBiliniyor: kenar.metreBiliniyor,
           tur: kenar.tur,
           durum: kenar.durum,
         ),
@@ -245,6 +260,10 @@ class NavigasyonDurumu {
           kaynak: id,
           hedef: kenar.hedef,
           agirlik: kenar.agirlik * (1 - enYakin.oran),
+          uzunlukPx: kenar.uzunlukPx == null
+              ? null
+              : kenar.uzunlukPx! * (1 - enYakin.oran),
+          metreBiliniyor: kenar.metreBiliniyor,
           tur: kenar.tur,
           durum: kenar.durum,
         ),
@@ -262,20 +281,25 @@ class NavigasyonDurumu {
   void _rotayiKur(Rota sonuc) {
     final parca = sonuc.parcalar.first;
     final noktalar = parca.noktalar;
-    final olcek = graf.katlar[parca.katId]!.pikselMetre!;
+    final olcek = graf.katlar[parca.katId]!.pikselMetre;
     rota = sonuc;
-    final sonrakiMesafe = math.max(0.0, sonuc.mesafe - sonuc.ilkKatAgirligi);
-    _motor = KonumMotoru(
-      parca: parca,
-      pikselMetre: olcek,
-      baslangic: _tahmin!,
-      sonrakiMesafe: sonrakiMesafe,
-      oncekiAdimSayisi: _adimSayisi,
-    );
+    if (olcek != null) {
+      final toplam = sonuc.mesafe;
+      _motor = KonumMotoru(
+        parca: parca,
+        pikselMetre: olcek,
+        baslangic: _tahmin!,
+        sonrakiMesafe: toplam == null
+            ? 0
+            : math.max(0, toplam - sonuc.ilkKatAgirligi),
+        oncekiAdimSayisi: _adimSayisi,
+      );
+    }
     _parcaMesafesi = 0;
     _talimatlar = [];
     for (var i = 1; i < noktalar.length; i++) {
-      _parcaMesafesi += noktaMesafesi(noktalar[i - 1], noktalar[i]) / olcek;
+      _parcaMesafesi +=
+          noktaMesafesi(noktalar[i - 1], noktalar[i]) / (olcek ?? 1);
       if (i + 1 < noktalar.length) {
         final metin = donusTalimat(
           noktalar[i - 1],
@@ -292,9 +316,12 @@ class NavigasyonDurumu {
   void _bitiseBak({int? adimNo}) {
     final parcalar = rota!.parcalar;
     final parca = parcalar.first;
-    final olcek = graf.katlar[parca.katId]!.pikselMetre!;
-    if (_parcaMesafesi - ilerleme > 1.2 ||
-        noktaMesafesi(_tahmin!, parca.noktalar.last) / olcek > 1.2) {
+    final olcek = graf.katlar[parca.katId]!.pikselMetre;
+    final sonUzakligi = noktaMesafesi(_tahmin!, parca.noktalar.last);
+    final isabet = olcek == null
+        ? sonUzakligi <= 0.5
+        : _parcaMesafesi - ilerleme <= 1.2 && sonUzakligi / olcek <= 1.2;
+    if (!isabet) {
       return;
     }
     if (parcalar.length > 1) {

@@ -19,7 +19,9 @@ Mobil rota hesabı, kat planı ve hareket takibi cihaz üzerinde çalışır. Py
 | iPhone uygulaması | İmzalı iOS derlemesi iPhone 13’e kurulup açıldı. Konum eşleme, sapma ve kat geçişi sentetik adımlarla denetlendi. |
 | Ses ve saha günlüğü | Apple Speech ve Türkçe sistem sesi için iOS köprüsü eklendi. Çevrimdışı tanıma kalitesi, gerçek yürüyüş ve iPhone’da CSV kaydetme saha doğrulaması bekliyor. |
 
-Otomatik graf çıkarımı, ölçek kalibrasyonu ve QR gerektirmeyen başlangıç konumlandırması geliştirme planının sonraki çalışmalarındadır. Pilot rotalar araştırma amaçlıdır ve uygulamada saha onayı beklediği belirtilir.
+Manuel etiketlerden aday graf üretimi ve hibrit birleştirme sentetik verilerle denetlendi. Fiziksel ölçek kalibrasyonu ve QR gerektirmeyen başlangıç konumlandırması geliştirme planının sonraki çalışmalarındadır. Pilot rotalar araştırma amaçlıdır ve uygulamada saha onayı beklediği belirtilir.
+
+**Kat geçişi kaydı.** Kullanıcı doğrulaması: zemin→2. kat yürüyerek. Bildirim tarihi: 26 Kasım 2026. Eski merdiven düğümleri `h_kanadi_merdiveni` grubunda kayıtlıdır. 2↔3 geçişi kapalıdır. 3. kat için aynı grup ve türde bir merdiven etiketi işlenirse aday bağlantı 8 m tahmini maliyetle eklenir. Eşleştirme [bağlantı kaydına](veriler/pilot/baglanti_esleme.json) dayanır.
 
 ## Yerel pilotu çalıştırma
 
@@ -39,6 +41,8 @@ python3 -m unittest discover -s testler -v
 ```
 
 Python ve Dart rota çekirdekleri ortak referans çıktılarıyla karşılaştırılır. Dart test komutları [mobil uygulama belgesinde](mobil/README.md), fiziksel ölçüm senaryoları [saha test protokolünde](mobil/saha_test_protokolu.md) bulunur.
+
+[Hibrit pilot model](veriler/pilot/ek_bina_otomatik.json) ayrı bir veri dosyasıdır. Bilinen katlarda rota metre ağırlığıyla hesaplanır. Ölçeksiz katlarda `length_px` kullanılır. Birden çok katı kapsayan rota karşılaştırmasında ölçeksiz kenarlar 20 px/m referansıyla sıralanır. Bu değer ekranda fiziksel ölçek olarak gösterilmez. Ölçeksiz rota için mesafe ve süre gizlenir.
 
 ## Depo yapısı
 

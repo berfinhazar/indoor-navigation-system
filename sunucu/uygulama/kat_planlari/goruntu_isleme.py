@@ -404,6 +404,11 @@ def etiketleri_dogrula(document):
             else:
                 polygon=item.get('polygon');points(polygon,3)
                 if item.get('type') not in ('room_candidate','corridor_candidate','stairs','elevator','open_area'):raise ValueError('Gecersiz bolge turu')
+                if 'yalniz_bu_katta' in item and (
+                    item['type'] not in ('stairs','elevator') or type(item['yalniz_bu_katta']) is not bool
+                    or (item['yalniz_bu_katta'] and item.get('baglanti_grubu'))
+                ):
+                    raise ValueError('Kat bağlantısı seçeneği yalnız merdiven/asansörde ve grup boşken kullanılmalı')
                 if 'baglanti_grubu' in item:
                     grup=item['baglanti_grubu']
                     if (item['type'] not in ('stairs','elevator') or not isinstance(grup,str)

@@ -48,7 +48,12 @@ def sonlu_sayi(value):
     return type(value) in (int, float) and abs(value) <= 1e9 and math.isfinite(value)
 
 
-def create_app():
+def create_app(model_file=None):
+    def aktif_model():
+        if model_file is not None:
+            return json.loads(model_file.read_text(encoding='utf-8'))
+        return pilot_modeli()
+
     app=Flask(__name__)
     app.config['MAX_CONTENT_LENGTH']=40*1024*1024
     @app.get('/')
@@ -59,9 +64,11 @@ def create_app():
         return send_file(ROOT / 'sunucu/uygulama/kat_planlari/navigasyon_arayuzu.html')
     @app.get('/api/pilot/model')
     def model():
-        return jsonify(pilot_modeli())
+        return jsonify(aktif_model())
     @app.post('/api/pilot/rooms/<kat>')
     def pilot_odalari(kat):
+        if model_file is not None:
+            return jsonify(error='Alternatif model salt okunur.'), 409
         path = plan_gorseli(kat)
         try:
             document = request.get_json(silent=True)
@@ -99,7 +106,7 @@ def create_app():
             return jsonify(error='Başlangıç, hedef veya ulaşım tercihi geçersiz.'), 400
         try:
             result = pilot_rota(
-                pilot_modeli(), data['anchor_id'], data['target_id'],
+                aktif_model(), data['anchor_id'], data['target_id'],
                 elevator_only=data.get('elevator_only', False),
             )
         except ValueError as exc:
@@ -110,7 +117,7 @@ def create_app():
         data = request.get_json(silent=True)
         if not isinstance(data, dict):
             return jsonify(error='Adım bilgisi gerekli.'), 400
-        model = pilot_modeli()
+        model = aktif_model()
         kat = next((floor for floor in model['floors']
                     if floor['id'] == data.get('floor_id')), None)
         xy, mesafe, yon = data.get('xy'), data.get('step_m'), data.get('heading_deg')
@@ -184,6 +191,7 @@ def create_app():
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--port',type=int,default=8765)
+    parser.add_argument('--veri', type=Path, help='Salt okunur pilot model JSON dosyası')
     args=parser.parse_args()
     print(f'Etiketleme arayuzu: http://127.0.0.1:{args.port}',flush=True)
-    create_app().run(host='127.0.0.1',port=args.port,debug=False)
+    create_app(args.veri).run(host='127.0.0.1',port=args.port,debug=False)

@@ -209,5 +209,219 @@
         "error": "Seçilen başlangıç ile hedef arasında kullanılabilir rota bulunamadı."
       }
     }
+  ],
+  "hybrid_cases": [
+    {
+      "name": "eski_katlar_metre",
+      "request": {
+        "anchor_id": "zemin_demo",
+        "target_id": "kat_2_hedef"
+      },
+      "status_code": 200,
+      "result": {
+        "distance_m": 48.6,
+        "instructions": [
+          "Zemin · plan referansı noktasından rotayı takip edin.",
+          "Düz ilerleyin.",
+          "Sola dönün.",
+          "Merdiveni kullanarak 1. kata geçin.",
+          "Merdiveni kullanarak 2. kata geçin.",
+          "Düz ilerleyin.",
+          "Sola dönün.",
+          "Sağa dönün.",
+          "2. kat · Doğu koridoru (örnek) hedefine vardınız."
+        ],
+        "path": [
+          "zemin_kat:referans",
+          "zemin_kat:kavsak",
+          "zemin_kat:merdiven",
+          "kat_1:merdiven",
+          "kat_2:merdiven",
+          "kat_2:kavsak",
+          "kat_2:dogu",
+          "kat_2:hedef"
+        ],
+        "segments": [
+          {
+            "floor_id": "zemin_kat",
+            "points": [
+              [
+                1864,
+                1289
+              ],
+              [
+                1944,
+                1289
+              ],
+              [
+                1944,
+                1196
+              ]
+            ]
+          },
+          {
+            "floor_id": "kat_1",
+            "points": [
+              [
+                2018,
+                1119
+              ]
+            ]
+          },
+          {
+            "floor_id": "kat_2",
+            "points": [
+              [
+                2015,
+                1175
+              ],
+              [
+                2015,
+                1440
+              ],
+              [
+                2102,
+                1440
+              ],
+              [
+                2099,
+                1567
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "hibrit_olceksiz_kat_gecisi",
+      "request": {
+        "anchor_id": "zemin_demo",
+        "target_id": "etiket:kat_3:oda_test"
+      },
+      "status_code": 200,
+      "result": {
+        "distance_m": null,
+        "distance_px": 238.0,
+        "instructions": [
+          "Zemin · plan referansı noktasından rotayı takip edin.",
+          "Düz ilerleyin.",
+          "Sola dönün.",
+          "Merdiveni kullanarak 1. kata geçin.",
+          "Merdiveni kullanarak 2. kata geçin.",
+          "Merdiveni kullanarak 3. kata geçin.",
+          "Düz ilerleyin.",
+          "Sola dönün.",
+          "TEST-301 · Örnek Laboratuvar hedefine vardınız."
+        ],
+        "path": [
+          "zemin_kat:referans",
+          "zemin_kat:kavsak",
+          "zemin_kat:merdiven",
+          "kat_1:merdiven",
+          "kat_2:merdiven",
+          "kat_3:stairs_merdiven_test",
+          "kat_3:junction_3e2dd03a2daedc68",
+          "kat_3:junction_1ba1409970390f91",
+          "kat_3:door_test_301_kapi_b"
+        ],
+        "segments": [
+          {
+            "floor_id": "zemin_kat",
+            "points": [
+              [
+                1864,
+                1289
+              ],
+              [
+                1944,
+                1289
+              ],
+              [
+                1944,
+                1196
+              ]
+            ]
+          },
+          {
+            "floor_id": "kat_1",
+            "points": [
+              [
+                2018,
+                1119
+              ]
+            ]
+          },
+          {
+            "floor_id": "kat_2",
+            "points": [
+              [
+                2015,
+                1175
+              ]
+            ]
+          },
+          {
+            "floor_id": "kat_3",
+            "points": [
+              [
+                20.0,
+                100.0
+              ],
+              [
+                70.0,
+                100.0
+              ],
+              [
+                70.0,
+                85.0
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "olceksiz_ayni_kat",
+      "request": {
+        "anchor_id": "kat_3:anchor_qr_test",
+        "target_id": "etiket:kat_3:oda_test"
+      },
+      "status_code": 200,
+      "result": {
+        "distance_m": null,
+        "distance_px": 65.0,
+        "instructions": [
+          "QR qr_test noktasından rotayı takip edin.",
+          "Düz ilerleyin.",
+          "Sola dönün.",
+          "TEST-301 · Örnek Laboratuvar hedefine vardınız."
+        ],
+        "path": [
+          "kat_3:anchor_qr_test",
+          "kat_3:junction_3e2dd03a2daedc68",
+          "kat_3:junction_1ba1409970390f91",
+          "kat_3:door_test_301_kapi_b"
+        ],
+        "segments": [
+          {
+            "floor_id": "kat_3",
+            "points": [
+              [
+                20.0,
+                100.0
+              ],
+              [
+                70.0,
+                100.0
+              ],
+              [
+                70.0,
+                85.0
+              ]
+            ]
+          }
+        ]
+      }
+    }
   ]
 }

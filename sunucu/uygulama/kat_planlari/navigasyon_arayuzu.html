@@ -120,7 +120,10 @@ function textKey(value) {
 function filterTargets(preferred = targetSelect.value) {
   const query = textKey(search.value).trim();
   const numberQuery = query.replace(/[^a-z0-9]/g, '');
-  const entries = query ? [...(model.rooms ?? []), ...model.targets] : model.targets;
+  const targets = new Set(model.targets.map(target => target.id));
+  const entries = query
+    ? [...(model.rooms ?? []).filter(room => !targets.has(room.id)), ...model.targets]
+    : model.targets;
   const matches = entries.filter(target =>
     [target.name, target.room_number, ...(target.aliases ?? [])].some(value => {
       const key = textKey(value);
@@ -138,6 +141,7 @@ function filterTargets(preferred = targetSelect.value) {
   updateTargetAction();
 }
 function selectedRoom() {
+  if (model.targets.some(target => target.id === targetSelect.value)) return undefined;
   return (model.rooms ?? []).find(room => room.id === targetSelect.value);
 }
 function updateTargetAction() {
@@ -223,7 +227,7 @@ function redrawRoute() {
   byId('routeOutline').setAttribute('d', path);
   byId('routeLine').setAttribute('d', path);
   const destination = model.targets.find(target => String(target.id) === targetSelect.value);
-  const targetNode = shownRoom ?? (route && destination ? node(destination.node_id) : null);
+  const targetNode = shownRoom ?? (route && destination ? node(route.path?.at(-1) ?? destination.node_id) : null);
   const pin = byId('pin');
   if (targetNode && sameFloor(targetNode.floor_id, floorId)) {
     pin.setAttribute('transform', 'translate(' + targetNode.xy.join(' ') + ') scale(' + markerScale() + ')');
@@ -254,9 +258,10 @@ function showInstructions() {
   instructions.replaceChildren(...items);
   byId('noInstructions').hidden = items.length > 0;
   const distance = byId('distance');
-  distance.hidden = !Number.isFinite(route?.distance_m);
-  distance.textContent = distance.hidden ? '' : 'Tahmini mesafe ' +
-    new Intl.NumberFormat('tr-TR', {maximumFractionDigits: 1}).format(route.distance_m) + ' m';
+  distance.hidden = !route;
+  distance.textContent = distance.hidden ? '' : Number.isFinite(route.distance_m)
+    ? 'Tahmini mesafe ' + new Intl.NumberFormat('tr-TR', {maximumFractionDigits: 1}).format(route.distance_m) + ' m'
+    : 'Ölçek ayarsız';
 }
 function pause() {
   if (animation !== null) cancelAnimationFrame(animation);

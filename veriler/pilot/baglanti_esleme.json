@@ -1,0 +1,8 @@
+{
+  "_not": "Kullanıcı doğrulaması: zemin→2. kat yürüyerek. Bildirim tarihi: 2026-11-26.",
+  "eslemeler": {
+    "zemin_kat:merdiven": "h_kanadi_merdiveni",
+    "kat_1:merdiven": "h_kanadi_merdiveni",
+    "kat_2:merdiven": "h_kanadi_merdiveni"
+  }
+}
