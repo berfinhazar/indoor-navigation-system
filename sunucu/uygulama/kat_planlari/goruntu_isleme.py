@@ -423,9 +423,10 @@ def etiketleri_dogrula(document):
     for door in document['doors']:
         pair=door.get('regions',[])
         if pair==[]:continue # henüz eşleştirilmemiş kapı adayı kaydedilebilir
-        if len(pair)!=2 or pair[0]==pair[1] or any(r not in regions for r in pair):raise ValueError('Kapi bolge eslestirmesi gecersiz')
+        if len(pair) not in (1,2) or len(set(pair))!=len(pair) or any(r not in regions for r in pair):raise ValueError('Kapi bolge eslestirmesi gecersiz')
         kinds={regions[r]['type'] for r in pair}
-        if 'corridor_candidate' not in kinds or not kinds.intersection({'room_candidate','open_area','stairs','elevator'}):raise ValueError('Kapi bir alan ve koridor cokgeni ile eslestirilmeli')
+        if not kinds.intersection({'room_candidate','open_area','stairs','elevator'}) or (len(pair)==2 and 'corridor_candidate' not in kinds):
+            raise ValueError('Kapı bir alana ve varsa koridor çokgenine bağlanmalı')
     return document
 
 
@@ -444,8 +445,8 @@ def etiketleri_referansa_cevir(document):
         door.update(approach_nodes=None,geometry=None,routable=False)
     # Eşleştirilmemiş kapılar model doğrulamasından ayrı tutulur.
     return dict(coordinate_system='crop_pixel; origin top left',regions=regions,
-                doors=[d for d in doors if d.get('regions')],
-                unpaired_doors=[d for d in doors if not d.get('regions')],
+                doors=[d for d in doors if len(d.get('regions', []))==2],
+                unpaired_doors=[d for d in doors if len(d.get('regions', []))<2],
                 corridor_lines=copy.deepcopy(document['corridor_lines']),
                 anchors=[dict(a,xy=[int(v) for v in a['xy']]) for a in document.get('anchors',[])],
                 building=document['building'],floor=document['floor'],

@@ -61,6 +61,23 @@ python3 betikler/numarasiz_odalari_listele.py veriler/pilot/etiketler_kat_3.json
 
 Kaynak PDF’ler yerel olarak saklanır ve Git indeksine eklenmez. Hazırlık betiği ve testler depodaki PNG’leri kullanır. Yerel kopya yaklaşımı ek araç ve indirme gerektirmez. PDF’ye ihtiyaç duyan ekip üyelerine dosya ayrıca sağlanır. Git LFS büyük PDF’leri merkezi olarak dağıtabilir, ancak LFS kurulumu ve indirme gerektirir. Önceden yayımlanan PDF’ler ve kişi adları eski Git commit’lerinde kalır.
 
+## Çizim kılavuzu
+
+- **Oda:** Plandaki veya kapı tabelasındaki numarayı **Oda numarası** alanına yazın. Aramanın ana anahtarı oda numarasıdır. 3. kat taslağında 19 oda numarası eksik.
+- **Koridor:** **Koridor çizgisi** aracıyla yürünebilir hattın ortasını çizin. Dönüşte köşe ekleyin. Birleşmesi gereken çizgileri birbirine değdirin ya da kesiştirin. T bağlantısında yan çizginin ucunu ana çizginin üstüne koyun. Varsayılan `snap_px` değeri 15 pikseldir. Yakın uçlar birleştirilebilir ve yakın uç ana çizgiye izdüşürülebilir. Birleşmemesi gereken çizgileri ayrı tutun.
+- **Kapı:** Tek noktayı açıklığın koridora bakan tarafına koyup odaya ve varsa çizilmiş koridor çokgenine bağlayın. Bir oda için birden fazla kapı çizilebilir. Her kapıyı ayrı işaretleyin.
+- **Merdiven ve asansör:** Sahanlığı veya asansör alanını türüne göre çokgen olarak çizin. Graf üreticisi alanı koridora bağlamayı dener. Ayrı kapı etiketi zorunlu değildir. Fiziksel bir kapıyı göstermek gerektiğinde ayrıca işaretleyin. Katlar arası eşleşme için iki katta aynı **Bağlantı grubu** adını kullanın, örneğin `merdiven_a` veya `asansor_1`.
+- **QR:** **QR referansı** aracından plan üzerindeki okutma konumunu ve bakış yönünü girin. Yukarı 0°, sağ 90°. Noktayı koridor çizgisine yakın yerleştirin ve yürüyüş doğrultusuna bakacak şekilde işaretleyin.
+- **Kaydet:** **Çizimi denetle**, kapısız odaları ve 15 piksel içinde başka çizgiye yaklaşan açık uçları gösterir. Uyarılar kaydı engellemez. **JSON kaydet** ile tam belgeyi indirin. Sayfayı kapatmadan önce son çizimlerinizi kaydedin.
+
+Graf üreticisi aday kat grafını ve varsa kat bağlantılarını ayrı bir JSON olarak verir. Örnek komut:
+
+```sh
+python3 betikler/graf_uret.py kat_etiketi.json --cikti aday_graf.json
+```
+
+Birden fazla etiket dosyası verildiğinde kat geçişleri aynı bağlantı grubuyla eşleştirilir. `--snap-px` ile piksel toleransı değiştirilebilir. `--olcek kat_3=20` gibi bir değer verilirse kat içi ağırlık metreye çevrilir. Ölçek verilmediğinde kat içi uzunluk `length_px` olarak kalır. Yeni kenarlar saha onayı gerektiren `pilot_candidate` durumundadır.
+
 ## Nereden başlamalı?
 
 - [Geliştirme planı ve araştırılan yöntemler](proje_gelistirme_plani.md)
