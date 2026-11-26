@@ -89,7 +89,11 @@ def _guvenli_bag(a, b, yurunebilir, engeller):
         for p in _aralik_noktalari(a, b, yurunebilir)
     ):
         return False
-    return not any(
+    return not _odayi_kesiyor(a, b, engeller)
+
+
+def _odayi_kesiyor(a, b, engeller):
+    return any(
         _poligon_durumu(p, bolge) == 1
         for bolge in engeller
         for p in _aralik_noktalari(a, b, [bolge])
@@ -252,9 +256,10 @@ def graf_uret(etiket, kat_id, *, pixels_per_metre=None, snap_px=VARSAYILAN_SNAP_
                              weight=uzunluk / pixels_per_metre if pixels_per_metre is not None else None,
                              status='pilot_candidate'))
 
-    def bagla(id, tur, aday, bag_turu):
+    def bagla(id, tur, aday, bag_turu, etiket_id):
         p, q, i = aday
         dugum(id, tur, p)
+        dugumler[id]['label_id'] = etiket_id
         bolumler[i].add(q)
         baglar.append((id, q, bag_turu))
 
@@ -281,13 +286,15 @@ def graf_uret(etiket, kat_id, *, pixels_per_metre=None, snap_px=VARSAYILAN_SNAP_
         aday = _en_yakin(koridor, lambda a, b: (p,), izinli, engeller, tercih)
         if aday is None:
             hata(id, 'kapi_baglanamadi', 'Yürünebilir ve oda engeli içermeyen koridor bağlantısı bulunamadı.')
+            if any(_odayi_kesiyor(p, _izdusum(p, a, b), engeller) for a, b in koridor):
+                hata(id, 'duvar_kesen_baglanti', 'Reddedilen kapı yaklaşımı başka bir oda poligonunu kesiyor.')
             continue
         numara = oda_bolgeleri[oda_id].get('number', '').strip() if oda_id else ''
         anahtar = re.sub(r'[^\w]+', '_', numara.casefold()).strip('_')
         if len(oda_numaralari.get(re.sub(r'[^\w]', '', numara.casefold()), [])) != 1:
             anahtar = oda_id or ''
         kapi_id = f'{kat_id}:door_{anahtar}_{id}' if anahtar else f'{kat_id}:door_{id}'
-        bagla(kapi_id, 'door', aday, 'door')
+        bagla(kapi_id, 'door', aday, 'door', id)
         if oda_id:
             oda_kapilari[oda_id].append(kapi_id)
 
@@ -306,7 +313,7 @@ def graf_uret(etiket, kat_id, *, pixels_per_metre=None, snap_px=VARSAYILAN_SNAP_
             hata(id, 'gecis_baglanamadi', 'Merdiven/asansör için güvenli koridor bağlantısı bulunamadı.')
             continue
         dugum_id = f'{kat_id}:{tur}_{id}'
-        bagla(dugum_id, tur, aday, 'approach')
+        bagla(dugum_id, tur, aday, 'approach', id)
         gecisler.append(dict(node_id=dugum_id, kind=tur, baglanti_grubu=grup))
 
     for anchor in sorted(etiket.get('anchors', []), key=lambda a: a['id']):
@@ -328,7 +335,7 @@ def graf_uret(etiket, kat_id, *, pixels_per_metre=None, snap_px=VARSAYILAN_SNAP_
         if not gecerli:
             hata(id, 'qr_yonu_uyumsuz', 'QR bakış yönü koridor doğrultusuna ±25° içinde uymuyor.')
         anchor_id = f'{kat_id}:anchor_{id}'
-        bagla(anchor_id, 'anchor', aday, 'approach')
+        bagla(anchor_id, 'anchor', aday, 'approach', id)
         anchors.append(dict(id=anchor_id, node_id=anchor_id, name=f'QR {id}',
                             heading_deg=yon, heading_valid=gecerli))
 
