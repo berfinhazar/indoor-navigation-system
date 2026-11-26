@@ -48,6 +48,29 @@ class EtiketlemeTestleri(unittest.TestCase):
         self.assertEqual(reference['doors'][0]['regions'], ['oda', 'koridor'])
         self.assertFalse(reference['doors'][0]['routable'])
 
+    def test_qr_bakis_yonu_ve_baglanti_grubu(self):
+        self.doc['regions'][0].update(type='elevator', baglanti_grubu='asansor_1')
+        self.doc['anchors'] = [dict(id='qr_1', type='anchor', xy=[70, 30],
+                                    heading_deg=90, provenance='manual_reference',
+                                    verification_status='pending_review')]
+        ref = etiketleri_referansa_cevir(self.doc)
+        self.assertEqual(ref['anchors'], self.doc['anchors'])
+        self.assertEqual(ref['regions'][0]['baglanti_grubu'], 'asansor_1')
+        for field, value in [('heading_deg', 360), ('xy', [100, 20]), ('id', 'oda')]:
+            with self.subTest(field=field):
+                invalid = copy.deepcopy(self.doc)
+                invalid['anchors'][0][field] = value
+                with self.assertRaises(ValueError):
+                    etiketleri_dogrula(invalid)
+        self.doc['regions'][0]['baglanti_grubu'] = 'Asansör 1'
+        with self.assertRaises(ValueError):
+            etiketleri_dogrula(self.doc)
+
+    def test_kisi_listesi_tasinabilir_etikette_reddedilir(self):
+        self.doc['regions'][0]['kisiler'] = ['Örnek Kişi']
+        with self.assertRaisesRegex(ValueError, 'ayrı yerel'):
+            etiketleri_dogrula(self.doc)
+
     def test_gecersiz_koordinat_eslesme_ve_cokgen_reddi(self):
         for update in [lambda d:d['doors'][0].update(xy=[101,0]),lambda d:d['doors'][0].update(regions=['oda','yok']),lambda d:d['regions'][0].update(polygon=[[1,1],[80,80],[1,80],[60,1]]),lambda d:d['regions'][0].update(id='koridor')]:
             value=copy.deepcopy(self.doc);update(value)

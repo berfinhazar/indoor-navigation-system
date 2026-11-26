@@ -1,4 +1,5 @@
 from io import BytesIO
+from collections import Counter
 import json
 from pathlib import Path
 from shutil import copyfile
@@ -35,7 +36,11 @@ class PilotApiTestleri(unittest.TestCase):
         self.assertEqual(model['north_offset_deg'], 0)
         self.assertTrue(all(floor['scale_verified'] is False for floor in model['floors']))
         nodes = {node['id']: node for node in model['nodes']}
-        self.assertEqual(len(model['rooms']), 83)
+        temel = json.loads((PILOT_VERILERI / 'ek_bina.json').read_text(encoding='utf-8'))
+        self.assertEqual(Counter(room['floor_id'] for room in temel['rooms']),
+                         {'zemin_kat': 30, 'kat_1': 29, 'kat_2': 24})
+        self.assertTrue(all(room['floor_id'] in {kat['id'] for kat in model['floors']}
+                            for room in model['rooms']))
         self.assertEqual(len(model['targets']), 5)
         for room in model['rooms']:
             self.assertFalse(room['routable'])
@@ -162,7 +167,8 @@ class PilotApiTestleri(unittest.TestCase):
 
     def test_kat_3_etiketleri_saklanir_ama_rota_acilmaz(self):
         with TemporaryDirectory() as temp:
-            directory = Path(temp)
+            directory = Path(temp) / 'pilot'
+            directory.mkdir()
             copyfile(PILOT_VERILERI / 'ek_bina.json', directory / 'ek_bina.json')
             with patch('betikler.kat_plani_etiketleme.PILOT_VERILERI', directory):
                 response = self.client.get('/api/ek-bina/kat_3')
@@ -173,6 +179,7 @@ class PilotApiTestleri(unittest.TestCase):
                 status = dict(provenance='manual_verification', verification_status='verified')
                 doc['regions'] = [
                     dict(id='test_oda', type='room_candidate', number='TEST-03',
+                         name='Laboratuvar · Dr. Örnek Kişi',
                          polygon=[[100, 100], [160, 100], [160, 150], [100, 150]], **status),
                     dict(id='test_koridor', type='corridor_candidate',
                          polygon=[[100, 150], [160, 150], [160, 180], [100, 180]], **status),
@@ -185,6 +192,10 @@ class PilotApiTestleri(unittest.TestCase):
                 acilan = self.client.get('/api/ek-bina/kat_3').get_json()
                 self.assertEqual(acilan['doors'][0]['id'], 'test_kapi')
                 self.assertEqual(acilan['regions'][0]['number'], 'TEST-03')
+                self.assertEqual(acilan['regions'][0]['name'], 'Laboratuvar')
+                local_people = directory.parent / 'yerel' / 'kisiler_kat_3.json'
+                self.assertEqual(json.loads(local_people.read_text(encoding='utf-8')),
+                                 {'etiket:kat_3:test_oda': ['Dr. Örnek Kişi']})
                 model = self.client.get('/api/pilot/model').get_json()
                 self.assertTrue(any(room['id'] == 'etiket:kat_3:test_oda' for room in model['rooms']))
                 self.assertFalse(any(node['floor_id'] == 'kat_3' for node in model['nodes']))

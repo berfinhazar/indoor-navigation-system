@@ -62,7 +62,7 @@
       "building": "Mühendislik Ek Binası",
       "floor": "3",
       "number": "",
-      "name": "Dr. Öğretim Üyesi Mehmet Özcan",
+      "name": "",
       "verification_status": "pending_review",
       "provenance": "manual_reference",
       "polygon": [
@@ -90,7 +90,7 @@
       "building": "Mühendislik Ek Binası",
       "floor": "3",
       "number": "",
-      "name": "Dr. Öğretim Üyesi Sevdanur Genç",
+      "name": "",
       "verification_status": "pending_review",
       "provenance": "manual_reference",
       "polygon": [
@@ -118,7 +118,7 @@
       "building": "Mühendislik Ek Binası",
       "floor": "3",
       "number": "G-6303",
-      "name": "Dr. Hüseyin Güneş",
+      "name": "",
       "verification_status": "pending_review",
       "provenance": "manual_reference",
       "polygon": [
@@ -146,7 +146,7 @@
       "building": "Mühendislik Ek Binası",
       "floor": "3",
       "number": "",
-      "name": "Dr. Öğretim Üyesi Gani Kahraman",
+      "name": "",
       "verification_status": "pending_review",
       "provenance": "manual_reference",
       "polygon": [
@@ -174,7 +174,7 @@
       "building": "Mühendislik Ek Binası",
       "floor": "3",
       "number": "",
-      "name": "Araştırma Görevlisi Hüseyin Ezirmik",
+      "name": "",
       "verification_status": "pending_review",
       "provenance": "manual_reference",
       "polygon": [
@@ -202,7 +202,7 @@
       "building": "Mühendislik Ek Binası",
       "floor": "3",
       "number": "",
-      "name": "Dr. Öğretim Üyesi Kamil Topal",
+      "name": "",
       "verification_status": "pending_review",
       "provenance": "manual_reference",
       "polygon": [
@@ -230,7 +230,7 @@
       "building": "Mühendislik Ek Binası",
       "floor": "3",
       "number": "",
-      "name": "Dr. Öğretim Üyesi Gültekin Kuvat",
+      "name": "",
       "verification_status": "pending_review",
       "provenance": "manual_reference",
       "polygon": [
@@ -258,7 +258,7 @@
       "building": "Mühendislik Ek Binası",
       "floor": "3",
       "number": "",
-      "name": "Profesör Dr. Akmalbek Abdusallomov",
+      "name": "",
       "verification_status": "pending_review",
       "provenance": "manual_reference",
       "polygon": [
@@ -314,7 +314,7 @@
       "building": "Mühendislik Ek Binası",
       "floor": "3",
       "number": "",
-      "name": "Araştırma Görevlisi Mustafa Furkan Ceylan",
+      "name": "",
       "verification_status": "pending_review",
       "provenance": "manual_reference",
       "polygon": [
@@ -342,7 +342,7 @@
       "building": "Mühendislik Ek Binası",
       "floor": "3",
       "number": "",
-      "name": "Bilgisayar Mühendisliği Bölüm Başkanı Profesör Dr. Ayhan İstanbullu",
+      "name": "Bilgisayar Mühendisliği Bölüm Başkanlığı",
       "verification_status": "pending_review",
       "provenance": "manual_reference",
       "polygon": [
@@ -398,7 +398,7 @@
       "building": "Mühendislik Ek Binası",
       "floor": "3",
       "number": "",
-      "name": "Dr. Öğretim Üyesi Emre Ünsal",
+      "name": "",
       "verification_status": "pending_review",
       "provenance": "manual_reference",
       "polygon": [
@@ -426,7 +426,7 @@
       "building": "Mühendislik Ek Binası",
       "floor": "3",
       "number": "",
-      "name": "Doçent Dr. Fatma Korkmaz",
+      "name": "",
       "verification_status": "pending_review",
       "provenance": "manual_reference",
       "polygon": [
@@ -454,7 +454,7 @@
       "building": "Mühendislik Ek Binası",
       "floor": "3",
       "number": "",
-      "name": "Gıda Mühendisliği Bölüm Başkanı Profesör Dr. Mustafa Kıralan",
+      "name": "Gıda Mühendisliği Bölüm Başkanlığı",
       "verification_status": "pending_review",
       "provenance": "manual_reference",
       "polygon": [
@@ -482,7 +482,7 @@
       "building": "Mühendislik Ek Binası",
       "floor": "3",
       "number": "",
-      "name": "Doçent Dr. Elif Savaş",
+      "name": "",
       "verification_status": "pending_review",
       "provenance": "manual_reference",
       "polygon": [
@@ -510,7 +510,7 @@
       "building": "Mühendislik Ek Binası",
       "floor": "3",
       "number": "",
-      "name": "Profesör Dr. Sibel Yağcı",
+      "name": "",
       "verification_status": "pending_review",
       "provenance": "manual_reference",
       "polygon": [
@@ -538,7 +538,7 @@
       "building": "Mühendislik Ek Binası",
       "floor": "3",
       "number": "",
-      "name": "Doçent Öğretim Üyesi Yavuz Yüksel",
+      "name": "",
       "verification_status": "pending_review",
       "provenance": "manual_reference",
       "polygon": [
@@ -566,7 +566,7 @@
       "building": "Mühendislik Ek Binası",
       "floor": "3",
       "number": "",
-      "name": "Doçent Öğretim Üyesi Mustafa Özçelik",
+      "name": "",
       "verification_status": "pending_review",
       "provenance": "manual_reference",
       "polygon": [
@@ -594,7 +594,7 @@
       "building": "Mühendislik Ek Binası",
       "floor": "3",
       "number": "",
-      "name": "Profesör Dr. Sezer Kıralan",
+      "name": "",
       "verification_status": "pending_review",
       "provenance": "manual_reference",
       "polygon": [

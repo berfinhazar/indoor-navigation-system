@@ -7,7 +7,6 @@ import json
 import math
 from pathlib import Path
 import sys
-from tempfile import NamedTemporaryFile
 from flask import Flask, abort, jsonify, request, send_file
 from PIL import Image
 
@@ -17,6 +16,7 @@ from sunucu.uygulama.kat_planlari.goruntu_isleme import etiketleri_dogrula, etik
 from sunucu.uygulama.algoritmalar.pdr import advance
 from sunucu.uygulama.algoritmalar.pilot_rota import pilot_rota
 from sunucu.uygulama.kat_planlari.pilot_odalar import etiketli_odalari_ekle
+from betikler.kisi_etiketlerini_ayir import json_yaz, kisileri_ayir, yerel_kisileri_guncelle
 
 EK_BINA_KATLARI = {'zemin_kat': 'Zemin', 'kat_1': '1', 'kat_2': '2', 'kat_3': '3'}
 PILOT_VERILERI = ROOT / 'veriler/pilot'
@@ -73,15 +73,9 @@ def create_app():
             if any(not isinstance(region.get(field, ''), str)
                    for region in reference['regions'] for field in ('name', 'number')):
                 raise ValueError('Oda adı ve numarası metin olmalı.')
-            with NamedTemporaryFile(mode='w', encoding='utf-8', dir=PILOT_VERILERI,
-                                    delete=False) as file:
-                tmp_path = Path(file.name)
-                try:
-                    json.dump(reference, file, ensure_ascii=False, indent=2)
-                    file.flush()
-                    tmp_path.replace(etiket_dosyasi(kat))
-                finally:
-                    tmp_path.unlink(missing_ok=True)
+            kisiler = kisileri_ayir(reference, kat)
+            yerel_kisileri_guncelle(PILOT_VERILERI.parent / 'yerel' / f'kisiler_{kat}.json', kisiler)
+            json_yaz(etiket_dosyasi(kat), reference)
         except (ValueError, TypeError) as exc:
             return jsonify(error=str(exc)), 400
         updated = pilot_modeli()
@@ -150,13 +144,15 @@ def create_app():
             regions=saved.get('regions', []),
             doors=saved.get('doors', []) + saved.get('unpaired_doors', []),
             corridor_lines=saved.get('corridor_lines', []),
+            anchors=saved.get('anchors', []),
         )
     @app.post('/api/validate')
     def validate():
         try:
             document=request.get_json()
-            etiketleri_dogrula(document)
-            return jsonify(ok=True,reference=etiketleri_referansa_cevir(document))
+            reference = etiketleri_referansa_cevir(document)
+            kisileri_ayir(reference, 'onizleme')
+            return jsonify(ok=True,reference=reference)
         except (ValueError,TypeError) as exc:
             return jsonify(error=str(exc)),400
     @app.get('/api/sample')

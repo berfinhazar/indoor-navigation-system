@@ -181,8 +181,8 @@ def run_improved(args, config):
     if plan.size != (crop[2]-crop[0],crop[3]-crop[1]):
         raise ValueError('Manuel inceleme koordinatlari raster ile uyusmuyor')
     old=json.loads((args.output/'otomatik_navigasyon_grafi.json').read_text())
-    pdf_sha=hashlib.sha256(args.pdf.read_bytes()).hexdigest()
-    if old['source']['sha256']!=pdf_sha or old['source']['crop']!=crop:
+    if old['source']['crop']!=crop or (args.pdf.is_file()
+            and hashlib.sha256(args.pdf.read_bytes()).hexdigest()!=old['source']['sha256']):
         raise ValueError('Kaynak PDF veya kirpma onceki grafla uyusmuyor')
     graph,layers=iyilestirilmis_graf(plan,config)
     graph['source']=dict(old['source'], raster_sha256=hashlib.sha256(plan_path.read_bytes()).hexdigest())
@@ -234,7 +234,8 @@ def run_regions(args, config):
     plan=Image.open(plan_path).convert('RGB')
     if hashlib.sha256(plan_path.read_bytes()).hexdigest()!=graph['source']['raster_sha256']:
         raise ValueError('Incelenen graf ve plan rasteri farkli')
-    if hashlib.sha256(args.pdf.read_bytes()).hexdigest()!=graph['source']['sha256'] or config['crop']!=graph['source']['crop']:
+    if config['crop']!=graph['source']['crop'] or (args.pdf.is_file()
+            and hashlib.sha256(args.pdf.read_bytes()).hexdigest()!=graph['source']['sha256']):
         raise ValueError('Referans ve kaynak graf ayni plana ait olmali')
     # Yeni mod eski iyileştirilmiş grafı yeniden üretmez veya yazmaz.
     # Kapı denetimi de merdiven/belirsizlik ve piksel açıklığı kısıtlarını korur.

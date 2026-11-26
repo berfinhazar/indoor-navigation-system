@@ -16,7 +16,7 @@ python3 betikler/kat_plani_etiketleme.py
 
 Tarayıcıdan [Navigasyon pilotu](http://127.0.0.1:8765/navigasyon) sayfasını açın. Zemin referansından ikinci kat örnek hedefine rota oluşturun. Katları ayrı ayrı görüntüleyebilir ve okla yürüyüşü oynatabilirsiniz. `?anchor=zemin_demo` adres parametresi, başlangıç referansını bağlantıdan yüklemek için kullanılabilir. Konumu ayrı denemek için **Adım ve yön deneyi** bölümünü açın, **Referanstan başlat** düğmesine basın ve bir yön ile adım uzunluğu girin.
 
-Ek Bina pilotu zemin, 1., 2. ve 3. kat planlarını gösterir. Zemin, 1. ve 2. katın koridor ve merdiven bağlantıları ile 20 piksel/metre ölçeği saha onayı bekleyen deney girdileridir. 3. kat etiketlemeye hazırdır. Grafı, QR referansı, kat geçişi ve ölçeği henüz tanımlanmadığı için bu katta konum takibi veya rota üretilmez. Tam plan olarak beş sayfalı [3. kat kaynak PDF’sinin](veriler/kaynak_kat_planlari/ek_bina_kat_3.pdf) 1. sayfasından üretilen 3400 × 2405 piksel [kat görseli](veriler/kaynak_kat_planlari/kat_3.png) kullanılır.
+Ek Bina pilotu zemin, 1., 2. ve 3. kat planlarını gösterir. Zemin, 1. ve 2. katın koridor ve merdiven bağlantıları ile 20 piksel/metre ölçeği saha onayı bekleyen deney girdileridir. 3. kat etiketlemeye hazırdır. Grafı, QR referansı, kat geçişi ve ölçeği henüz tanımlanmadığı için bu katta konum takibi veya rota üretilmez. Tam plan olarak beş sayfalı yerel 3. kat kaynak PDF’sinin 1. sayfasından üretilen 3400 × 2405 piksel [kat görseli](veriler/kaynak_kat_planlari/kat_3.png) kullanılır.
 
 **Oda arama ve rota:** `G-6101` ve `H-7210` kapıları pilot rotaya bağlıdır. `H72-10` gibi tire veya boşluk farkları oda numarası aramasını etkilemez. Taramadan okunup eklenen diğer numaralar, kapı bağlantıları oluşturulana kadar planda işaretlenir.
 
@@ -43,11 +43,23 @@ python3 -m unittest testler.test_pilot_veri testler.test_pilot_api testler.test_
 
 Pilot doğrulayıcısı aynı kattaki kenarları ±0,1 m toleransla ve QR referans yönlerini aynı kattaki komşulara göre ±25° toleransla denetler. Kat geçişi ağırlıkları ayrı rasterların piksel mesafesinden hesaplanamaz. Veri denetimi saha doğrulamasının yerini tutmaz.
 
-FEF deneyinde `veriler/kaynak_kat_planlari/` altındaki `fef_a_blok_zemin_manuel_inceleme.json` veya `fef_a_blok_zemin_tahliye_plani.pdf` eksikse yalnız bu girdilere bağımlı testler gerekçeleriyle atlanır.
+FEF arşiv regresyonları işlenmiş PNG’leri kullanır. Yerel `fef_a_blok_zemin_manuel_inceleme.json` eksikse bu girdiye bağımlı testler gerekçeleriyle atlanır.
 
 Yeni: [Engel mesafesi ve doğrulama kontrollü graf raporu](veriler/islenmis/fef_a_blok_zemin/iyilestirilmis_graf_raporu.md). Önceki sonuçlar korunmuştur.
 
 Yeni: [Manuel oda–kapı–koridor referans modeli](veriler/islenmis/fef_a_blok_zemin/oda_kapi_koridor_raporu.md). Çalıştırma: `python3 betikler/kat_plani_deneyi.py --regions`.
+
+## Yerel kaynaklar ve kişi dizini
+
+Etiket belgesinde merdiven ve asansör bölgelerine `baglanti_grubu` verilebilir. Örneğin iki kattaki aynı asansörü `asansor_1` ile işaretleyin. **QR referansı** ile konum ve rasterın yukarısından saat yönünde bakış açısı saklanır. Bu işaretler henüz otomatik graf ve QR çıktısı üretmez.
+
+Oda kimliğine bağlı kişi listeleri Git tarafından izlenmeyen `veriler/yerel/kisiler_kat_3.json` dosyasında tutulur. Etiketin **İsim** alanını oda veya bölüm adı için kullanın. Unvanlı eski kayıtlar `python3 betikler/kisi_etiketlerini_ayir.py` ile yerel dizine taşınabilir. Ünvan içermeyen kişi adlarını doğrudan yerel dizine yazın. Numarası eksik odaları listelemek için:
+
+```sh
+python3 betikler/numarasiz_odalari_listele.py veriler/pilot/etiketler_kat_3.json
+```
+
+Kaynak PDF’ler yerel olarak saklanır ve Git indeksine eklenmez. Hazırlık betiği ve testler depodaki PNG’leri kullanır. Yerel kopya yaklaşımı ek araç ve indirme gerektirmez. PDF’ye ihtiyaç duyan ekip üyelerine dosya ayrıca sağlanır. Git LFS büyük PDF’leri merkezi olarak dağıtabilir, ancak LFS kurulumu ve indirme gerektirir. Önceden yayımlanan PDF’ler ve kişi adları eski Git commit’lerinde kalır.
 
 ## Nereden başlamalı?
 
@@ -68,7 +80,7 @@ Yeni: [Manuel oda–kapı–koridor referans modeli](veriler/islenmis/fef_a_blok
 | `betikler/` | Deneyi çalıştırma |
 | `testler/` | Rota, geometri ve sınır regresyon testleri |
 | `mobil/` | Flutter istemcisi, Swift sensör köprüsü, Dart testleri ve saha protokolü |
-| `veriler/kaynak_kat_planlari/` | Değiştirilmemiş PDF ve manuel inceleme girdisi |
+| `veriler/kaynak_kat_planlari/` | Depodaki kat PNG’leri ve yerel PDF kopyaları |
 | `veriler/islenmis/fef_a_blok_zemin/` | Güncel görseller, JSON graf ve raporlar |
 | `veriler/islenmis/fef_a_blok_zemin/arsiv/surum_02/` | Sınır düzeltmesinden önceki deneyler |
 

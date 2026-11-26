@@ -10,7 +10,6 @@ from sunucu.uygulama.kat_planlari.goruntu_isleme import segment_clear, obstacle_
 ROOT = Path(__file__).resolve().parents[1]
 KAYNAKLAR = ROOT/'veriler/kaynak_kat_planlari'
 MANUEL_INCELEME = KAYNAKLAR/'fef_a_blok_zemin_manuel_inceleme.json'
-FEF_PDF = KAYNAKLAR/'fef_a_blok_zemin_tahliye_plani.pdf'
 
 
 def kaynak_gerekli(*yollar):
@@ -179,12 +178,12 @@ class KatSiniriRegresyonTestleri(unittest.TestCase):
         self.assertEqual(current['edges'],archived['edges'])
         self.assertEqual(json.loads((folder/'arsiv/surum_02/otomatik_navigasyon_grafi.json').read_text())['statistics']['nodes'],121)
 
-    def test_arsiv_pdf_korunumu(self):
+    def test_graf_girdi_png_korunumu(self):
         import hashlib
-        kaynak_gerekli(FEF_PDF)
-        folder=ROOT/'veriler/islenmis/fef_a_blok_zemin/arsiv/surum_02'
-        archived=json.loads((folder/'manuel_navigasyon_grafi.json').read_text())
-        self.assertEqual(hashlib.sha256(FEF_PDF.read_bytes()).hexdigest(),archived['source']['sha256'])
+        folder=ROOT/'veriler/islenmis/fef_a_blok_zemin'
+        source=json.loads((folder/'iyilestirilmis_navigasyon_grafi.json').read_text())['source']
+        raster=folder/'kirpilmis_kat_plani.png'
+        self.assertEqual(hashlib.sha256(raster.read_bytes()).hexdigest(),source['raster_sha256'])
 
 
 class IyilestirilmisGrafTestleri(unittest.TestCase):
@@ -231,7 +230,7 @@ class IyilestirilmisGrafTestleri(unittest.TestCase):
 
     def test_eski_ciktilar_yazilmaz(self):
         import hashlib,subprocess
-        kaynak_gerekli(MANUEL_INCELEME, FEF_PDF)
+        kaynak_gerekli(MANUEL_INCELEME)
         existing=[p for p in self.folder.iterdir() if p.is_file() and not p.name.startswith(('._','iyilestirilmis_'))]
         before={p:hashlib.sha256(p.read_bytes()).hexdigest() for p in existing}
         subprocess.run([sys.executable,str(ROOT/'betikler/kat_plani_deneyi.py'),'--improved'],check=True,capture_output=True)
@@ -282,7 +281,7 @@ class BolgeKapiModeliTestleri(unittest.TestCase):
 
     def test_gercek_model_tum_geometrileri_kayipsiz_ayirir(self):
         import hashlib,subprocess
-        kaynak_gerekli(MANUEL_INCELEME, FEF_PDF)
+        kaynak_gerekli(MANUEL_INCELEME)
         folder=ROOT/'veriler/islenmis/fef_a_blok_zemin'
         existing=[p for p in folder.iterdir() if p.is_file() and not p.name.startswith(('._','oda_kapi_koridor_'))]
         before={p:hashlib.sha256(p.read_bytes()).hexdigest() for p in existing}

@@ -356,6 +356,7 @@ def etiketleri_dogrula(document):
     import base64
     import io
     import math
+    import re
     if not isinstance(document,dict) or document.get('schema_version') != 1:
         raise ValueError('Desteklenmeyen etiket dosyasi surumu')
     image=document.get('image',{})
@@ -379,20 +380,35 @@ def etiketleri_dogrula(document):
             if not isinstance(p,list) or len(p)!=2 or any(isinstance(v,bool) or not isinstance(v,(int,float)) or not math.isfinite(v) or int(v)!=v for v in p):raise ValueError('Gecersiz koordinat')
             if not (0<=p[0]<width and 0<=p[1]<height):raise ValueError('Koordinat gorsel disinda')
     ids=set()
-    for collection in ['regions','corridor_lines','doors']:
-        if not isinstance(document.get(collection),list):raise ValueError('Eksik etiket koleksiyonu')
-        for item in document[collection]:
+    if 'kisiler' in document:
+        raise ValueError('Kişi listesi ayrı yerel dosyada tutulmalı')
+    for collection in ['regions','corridor_lines','doors','anchors']:
+        records=document.get(collection,[] if collection=='anchors' else None)
+        if not isinstance(records,list):raise ValueError('Eksik etiket koleksiyonu')
+        for item in records:
             if not isinstance(item,dict):raise ValueError('Gecersiz etiket')
+            if 'kisiler' in item:
+                raise ValueError('Kişi listesi ayrı yerel dosyada tutulmalı')
             identity=item.get('id')
             if not isinstance(identity,str) or not identity.strip() or identity in ids:raise ValueError('Kimlik bos veya tekrarlaniyor')
             ids.add(identity)
             if item.get('verification_status') not in ('pending_review','verified'):raise ValueError('Gecersiz dogrulama durumu')
             if item.get('provenance') not in ('manual_reference','automatic','manual_verification'):raise ValueError('Gecersiz kaynak')
             if collection=='doors':points([item.get('xy')],1)
+            elif collection=='anchors':
+                points([item.get('xy')],1)
+                yon=item.get('heading_deg')
+                if item.get('type','anchor')!='anchor' or type(yon) not in (int,float) or not 0<=yon<360:
+                    raise ValueError('QR bakış yönü 0 ile 360 derece arasında olmalı')
             elif collection=='corridor_lines':points(item.get('polyline'),2)
             else:
                 polygon=item.get('polygon');points(polygon,3)
                 if item.get('type') not in ('room_candidate','corridor_candidate','stairs','elevator','open_area'):raise ValueError('Gecersiz bolge turu')
+                if 'baglanti_grubu' in item:
+                    grup=item['baglanti_grubu']
+                    if (item['type'] not in ('stairs','elevator') or not isinstance(grup,str)
+                            or not re.fullmatch(r'[a-z0-9]+(?:_[a-z0-9]+)*',grup)):
+                        raise ValueError('Bağlantı grubu merdiven veya asansör için snake_case olmalı')
                 area=sum(a[0]*b[1]-b[0]*a[1] for a,b in zip(polygon,polygon[1:]+polygon[:1]))
                 if abs(area)<1:raise ValueError('Cokgen alani sifir')
                 def orientation(a,b,c):return (b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0])
@@ -431,6 +447,7 @@ def etiketleri_referansa_cevir(document):
                 doors=[d for d in doors if d.get('regions')],
                 unpaired_doors=[d for d in doors if not d.get('regions')],
                 corridor_lines=copy.deepcopy(document['corridor_lines']),
+                anchors=[dict(a,xy=[int(v) for v in a['xy']]) for a in document.get('anchors',[])],
                 building=document['building'],floor=document['floor'],
                 image_size=[document['image']['width'],document['image']['height']],
                 image_sha256=hashlib.sha256(base64.b64decode(document['image']['data_url'].split(',',1)[1])).hexdigest())

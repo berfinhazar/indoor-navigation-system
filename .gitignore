@@ -5,3 +5,7 @@ __pycache__/
 # macOS yardımcı dosyaları
 ._*
 .DS_Store
+
+# Kişi dizini ve yerel kaynak PDF'ler
+/veriler/yerel/
+/veriler/kaynak_kat_planlari/*.pdf
