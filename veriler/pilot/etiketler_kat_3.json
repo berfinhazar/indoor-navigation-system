@@ -1,0 +1,631 @@
+{
+  "coordinate_system": "crop_pixel; origin top left",
+  "regions": [
+    {
+      "id": "oda_1",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "",
+      "name": "M-9301",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "polygon": [
+        [
+          1709,
+          1495
+        ],
+        [
+          1864,
+          1495
+        ],
+        [
+          1864,
+          1671
+        ],
+        [
+          1709,
+          1671
+        ]
+      ],
+      "type": "room_candidate"
+    },
+    {
+      "id": "oda_2",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "",
+      "name": "Asansör",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "polygon": [
+        [
+          1968,
+          1624
+        ],
+        [
+          1998,
+          1624
+        ],
+        [
+          1998,
+          1690
+        ],
+        [
+          1968,
+          1690
+        ]
+      ],
+      "type": "elevator"
+    },
+    {
+      "id": "oda_3",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "",
+      "name": "Dr. Öğretim Üyesi Mehmet Özcan",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "polygon": [
+        [
+          2007,
+          1590
+        ],
+        [
+          2057,
+          1590
+        ],
+        [
+          2057,
+          1691
+        ],
+        [
+          2007,
+          1691
+        ]
+      ],
+      "type": "room_candidate"
+    },
+    {
+      "id": "oda_4",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "",
+      "name": "Dr. Öğretim Üyesi Sevdanur Genç",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "polygon": [
+        [
+          2064,
+          1593
+        ],
+        [
+          2115,
+          1593
+        ],
+        [
+          2115,
+          1691
+        ],
+        [
+          2064,
+          1691
+        ]
+      ],
+      "type": "room_candidate"
+    },
+    {
+      "id": "oda_5",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "G-6303",
+      "name": "Dr. Hüseyin Güneş",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "polygon": [
+        [
+          2124,
+          1594
+        ],
+        [
+          2184,
+          1594
+        ],
+        [
+          2184,
+          1691
+        ],
+        [
+          2124,
+          1691
+        ]
+      ],
+      "type": "room_candidate"
+    },
+    {
+      "id": "oda_6",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "",
+      "name": "Dr. Öğretim Üyesi Gani Kahraman",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "polygon": [
+        [
+          2191,
+          1595
+        ],
+        [
+          2237,
+          1595
+        ],
+        [
+          2237,
+          1690
+        ],
+        [
+          2191,
+          1690
+        ]
+      ],
+      "type": "room_candidate"
+    },
+    {
+      "id": "oda_7",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "",
+      "name": "Araştırma Görevlisi Hüseyin Ezirmik",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "polygon": [
+        [
+          2247,
+          1595
+        ],
+        [
+          2292,
+          1595
+        ],
+        [
+          2292,
+          1692
+        ],
+        [
+          2247,
+          1692
+        ]
+      ],
+      "type": "room_candidate"
+    },
+    {
+      "id": "oda_8",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "",
+      "name": "Dr. Öğretim Üyesi Kamil Topal",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "polygon": [
+        [
+          2299,
+          1593
+        ],
+        [
+          2375,
+          1593
+        ],
+        [
+          2375,
+          1690
+        ],
+        [
+          2299,
+          1690
+        ]
+      ],
+      "type": "room_candidate"
+    },
+    {
+      "id": "oda_9",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "",
+      "name": "Dr. Öğretim Üyesi Gültekin Kuvat",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "polygon": [
+        [
+          2381,
+          1595
+        ],
+        [
+          2456,
+          1595
+        ],
+        [
+          2456,
+          1691
+        ],
+        [
+          2381,
+          1691
+        ]
+      ],
+      "type": "room_candidate"
+    },
+    {
+      "id": "oda_10",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "",
+      "name": "Profesör Dr. Akmalbek Abdusallomov",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "polygon": [
+        [
+          2473,
+          1593
+        ],
+        [
+          2544,
+          1593
+        ],
+        [
+          2544,
+          1691
+        ],
+        [
+          2473,
+          1691
+        ]
+      ],
+      "type": "room_candidate"
+    },
+    {
+      "id": "oda_11",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "",
+      "name": "Bilgisayar Mühendisliği Toplantı Odası",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "polygon": [
+        [
+          2553,
+          1596
+        ],
+        [
+          2625,
+          1596
+        ],
+        [
+          2625,
+          1691
+        ],
+        [
+          2553,
+          1691
+        ]
+      ],
+      "type": "room_candidate"
+    },
+    {
+      "id": "oda_12",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "",
+      "name": "Araştırma Görevlisi Mustafa Furkan Ceylan",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "polygon": [
+        [
+          2636,
+          1596
+        ],
+        [
+          2685,
+          1596
+        ],
+        [
+          2685,
+          1694
+        ],
+        [
+          2636,
+          1694
+        ]
+      ],
+      "type": "room_candidate"
+    },
+    {
+      "id": "oda_13",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "",
+      "name": "Bilgisayar Mühendisliği Bölüm Başkanı Profesör Dr. Ayhan İstanbullu",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "polygon": [
+        [
+          2692,
+          1597
+        ],
+        [
+          2788,
+          1597
+        ],
+        [
+          2788,
+          1694
+        ],
+        [
+          2692,
+          1694
+        ]
+      ],
+      "type": "room_candidate"
+    },
+    {
+      "id": "oda_14",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "",
+      "name": "Kat 3 Yangın Merdiveni",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "polygon": [
+        [
+          2748,
+          1321
+        ],
+        [
+          2791,
+          1321
+        ],
+        [
+          2791,
+          1421
+        ],
+        [
+          2748,
+          1421
+        ]
+      ],
+      "type": "stairs"
+    },
+    {
+      "id": "oda_15",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "",
+      "name": "Dr. Öğretim Üyesi Emre Ünsal",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "polygon": [
+        [
+          2691,
+          1322
+        ],
+        [
+          2739,
+          1322
+        ],
+        [
+          2739,
+          1420
+        ],
+        [
+          2691,
+          1420
+        ]
+      ],
+      "type": "room_candidate"
+    },
+    {
+      "id": "oda_16",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "",
+      "name": "Doçent Dr. Fatma Korkmaz",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "polygon": [
+        [
+          2637,
+          1322
+        ],
+        [
+          2686,
+          1322
+        ],
+        [
+          2686,
+          1422
+        ],
+        [
+          2637,
+          1422
+        ]
+      ],
+      "type": "room_candidate"
+    },
+    {
+      "id": "oda_17",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "",
+      "name": "Gıda Mühendisliği Bölüm Başkanı Profesör Dr. Mustafa Kıralan",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "polygon": [
+        [
+          2555,
+          1322
+        ],
+        [
+          2631,
+          1322
+        ],
+        [
+          2631,
+          1419
+        ],
+        [
+          2555,
+          1419
+        ]
+      ],
+      "type": "room_candidate"
+    },
+    {
+      "id": "oda_18",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "",
+      "name": "Doçent Dr. Elif Savaş",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "polygon": [
+        [
+          2474,
+          1321
+        ],
+        [
+          2546,
+          1321
+        ],
+        [
+          2546,
+          1418
+        ],
+        [
+          2474,
+          1418
+        ]
+      ],
+      "type": "room_candidate"
+    },
+    {
+      "id": "oda_19",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "",
+      "name": "Profesör Dr. Sibel Yağcı",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "polygon": [
+        [
+          2382,
+          1322
+        ],
+        [
+          2460,
+          1322
+        ],
+        [
+          2460,
+          1423
+        ],
+        [
+          2382,
+          1423
+        ]
+      ],
+      "type": "room_candidate"
+    },
+    {
+      "id": "oda_20",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "",
+      "name": "Doçent Öğretim Üyesi Yavuz Yüksel",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "polygon": [
+        [
+          2301,
+          1322
+        ],
+        [
+          2377,
+          1322
+        ],
+        [
+          2377,
+          1419
+        ],
+        [
+          2301,
+          1419
+        ]
+      ],
+      "type": "room_candidate"
+    },
+    {
+      "id": "oda_21",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "",
+      "name": "Doçent Öğretim Üyesi Mustafa Özçelik",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "polygon": [
+        [
+          2246,
+          1322
+        ],
+        [
+          2295,
+          1322
+        ],
+        [
+          2295,
+          1422
+        ],
+        [
+          2246,
+          1422
+        ]
+      ],
+      "type": "room_candidate"
+    },
+    {
+      "id": "oda_22",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "",
+      "name": "Profesör Dr. Sezer Kıralan",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "polygon": [
+        [
+          2187,
+          1322
+        ],
+        [
+          2239,
+          1322
+        ],
+        [
+          2239,
+          1420
+        ],
+        [
+          2187,
+          1420
+        ]
+      ],
+      "type": "room_candidate"
+    }
+  ],
+  "doors": [],
+  "unpaired_doors": [],
+  "corridor_lines": [],
+  "building": "Mühendislik Ek Binası",
+  "floor": "3",
+  "image_size": [
+    3400,
+    2405
+  ],
+  "image_sha256": "5099a44ec7dd7aef1e34d235a51d84553720e30efbf4c4dd42ce87c20a0e9cf3"
+}
