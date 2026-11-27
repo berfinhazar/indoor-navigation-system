@@ -5,8 +5,8 @@
       "id": "oda_1",
       "building": "Mühendislik Ek Binası",
       "floor": "3",
-      "number": "",
-      "name": "M-9301",
+      "number": "M-9301",
+      "name": "",
       "verification_status": "pending_review",
       "provenance": "manual_reference",
       "polygon": [
@@ -55,13 +55,14 @@
           1690
         ]
       ],
-      "type": "elevator"
+      "type": "elevator",
+      "baglanti_grubu": "asansor_personel"
     },
     {
       "id": "oda_3",
       "building": "Mühendislik Ek Binası",
       "floor": "3",
-      "number": "",
+      "number": "G-6301",
       "name": "",
       "verification_status": "pending_review",
       "provenance": "manual_reference",
@@ -89,7 +90,7 @@
       "id": "oda_4",
       "building": "Mühendislik Ek Binası",
       "floor": "3",
-      "number": "",
+      "number": "G-6302",
       "name": "",
       "verification_status": "pending_review",
       "provenance": "manual_reference",
@@ -145,7 +146,7 @@
       "id": "oda_6",
       "building": "Mühendislik Ek Binası",
       "floor": "3",
-      "number": "",
+      "number": "G-6304",
       "name": "",
       "verification_status": "pending_review",
       "provenance": "manual_reference",
@@ -173,7 +174,7 @@
       "id": "oda_7",
       "building": "Mühendislik Ek Binası",
       "floor": "3",
-      "number": "",
+      "number": "G-6305",
       "name": "",
       "verification_status": "pending_review",
       "provenance": "manual_reference",
@@ -201,7 +202,7 @@
       "id": "oda_8",
       "building": "Mühendislik Ek Binası",
       "floor": "3",
-      "number": "",
+      "number": "G-6306",
       "name": "",
       "verification_status": "pending_review",
       "provenance": "manual_reference",
@@ -229,7 +230,7 @@
       "id": "oda_9",
       "building": "Mühendislik Ek Binası",
       "floor": "3",
-      "number": "",
+      "number": "G-6307",
       "name": "",
       "verification_status": "pending_review",
       "provenance": "manual_reference",
@@ -257,7 +258,7 @@
       "id": "oda_10",
       "building": "Mühendislik Ek Binası",
       "floor": "3",
-      "number": "",
+      "number": "G-6308",
       "name": "",
       "verification_status": "pending_review",
       "provenance": "manual_reference",
@@ -285,7 +286,7 @@
       "id": "oda_11",
       "building": "Mühendislik Ek Binası",
       "floor": "3",
-      "number": "",
+      "number": "G-6309",
       "name": "Bilgisayar Mühendisliği Toplantı Odası",
       "verification_status": "pending_review",
       "provenance": "manual_reference",
@@ -313,7 +314,7 @@
       "id": "oda_12",
       "building": "Mühendislik Ek Binası",
       "floor": "3",
-      "number": "",
+      "number": "G-6310",
       "name": "",
       "verification_status": "pending_review",
       "provenance": "manual_reference",
@@ -341,7 +342,7 @@
       "id": "oda_13",
       "building": "Mühendislik Ek Binası",
       "floor": "3",
-      "number": "",
+      "number": "G-6311",
       "name": "Bilgisayar Mühendisliği Bölüm Başkanlığı",
       "verification_status": "pending_review",
       "provenance": "manual_reference",
@@ -370,7 +371,7 @@
       "building": "Mühendislik Ek Binası",
       "floor": "3",
       "number": "",
-      "name": "Kat 3 Yangın Merdiveni",
+      "name": "Yangın Merdiveni",
       "verification_status": "pending_review",
       "provenance": "manual_reference",
       "polygon": [
@@ -391,13 +392,14 @@
           1421
         ]
       ],
-      "type": "stairs"
+      "type": "stairs",
+      "baglanti_grubu": "yangin_merdiveni_personel"
     },
     {
       "id": "oda_15",
       "building": "Mühendislik Ek Binası",
       "floor": "3",
-      "number": "",
+      "number": "G-6312",
       "name": "",
       "verification_status": "pending_review",
       "provenance": "manual_reference",
@@ -425,7 +427,7 @@
       "id": "oda_16",
       "building": "Mühendislik Ek Binası",
       "floor": "3",
-      "number": "",
+      "number": "G-6313",
       "name": "",
       "verification_status": "pending_review",
       "provenance": "manual_reference",
@@ -453,7 +455,7 @@
       "id": "oda_17",
       "building": "Mühendislik Ek Binası",
       "floor": "3",
-      "number": "",
+      "number": "G-6314",
       "name": "Gıda Mühendisliği Bölüm Başkanlığı",
       "verification_status": "pending_review",
       "provenance": "manual_reference",
@@ -481,7 +483,7 @@
       "id": "oda_18",
       "building": "Mühendislik Ek Binası",
       "floor": "3",
-      "number": "",
+      "number": "G-6315",
       "name": "",
       "verification_status": "pending_review",
       "provenance": "manual_reference",
@@ -509,7 +511,7 @@
       "id": "oda_19",
       "building": "Mühendislik Ek Binası",
       "floor": "3",
-      "number": "",
+      "number": "G-6316",
       "name": "",
       "verification_status": "pending_review",
       "provenance": "manual_reference",
@@ -537,7 +539,7 @@
       "id": "oda_20",
       "building": "Mühendislik Ek Binası",
       "floor": "3",
-      "number": "",
+      "number": "G-6317",
       "name": "",
       "verification_status": "pending_review",
       "provenance": "manual_reference",
@@ -565,7 +567,7 @@
       "id": "oda_21",
       "building": "Mühendislik Ek Binası",
       "floor": "3",
-      "number": "",
+      "number": "G-6318",
       "name": "",
       "verification_status": "pending_review",
       "provenance": "manual_reference",
@@ -593,7 +595,7 @@
       "id": "oda_22",
       "building": "Mühendislik Ek Binası",
       "floor": "3",
-      "number": "",
+      "number": "G-6319",
       "name": "",
       "verification_status": "pending_review",
       "provenance": "manual_reference",
@@ -616,11 +618,2038 @@
         ]
       ],
       "type": "room_candidate"
+    },
+    {
+      "id": "oda_23",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "G-6320",
+      "name": "",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "polygon": [
+        [
+          2126,
+          1322
+        ],
+        [
+          2182,
+          1322
+        ],
+        [
+          2182,
+          1417
+        ],
+        [
+          2126,
+          1417
+        ]
+      ],
+      "type": "room_candidate"
+    },
+    {
+      "id": "oda_24",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "",
+      "name": "",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "polygon": [
+        [
+          1969,
+          1319
+        ],
+        [
+          2084,
+          1319
+        ],
+        [
+          2084,
+          1422
+        ],
+        [
+          1969,
+          1422
+        ]
+      ],
+      "type": "room_candidate"
+    },
+    {
+      "id": "oda_25",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "",
+      "name": "Merdiven",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "polygon": [
+        [
+          2247,
+          1486
+        ],
+        [
+          2453,
+          1486
+        ],
+        [
+          2453,
+          1529
+        ],
+        [
+          2247,
+          1529
+        ]
+      ],
+      "type": "stairs",
+      "baglanti_grubu": "personel_tarafi_merdiven"
+    },
+    {
+      "id": "oda_26",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "G-6321",
+      "name": "G.3.K. Elek Odası",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "polygon": [
+        [
+          2091,
+          1324
+        ],
+        [
+          2122,
+          1324
+        ],
+        [
+          2122,
+          1420
+        ],
+        [
+          2091,
+          1420
+        ]
+      ],
+      "type": "room_candidate"
+    },
+    {
+      "id": "oda_27",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "M-9302",
+      "name": "Yazılım Laboratuvarı",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "polygon": [
+        [
+          1541,
+          1494
+        ],
+        [
+          1696,
+          1494
+        ],
+        [
+          1696,
+          1668
+        ],
+        [
+          1541,
+          1668
+        ]
+      ],
+      "type": "room_candidate"
+    },
+    {
+      "id": "oda_28",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "M-9303",
+      "name": "Bilgisayar Laboratuvarı",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "polygon": [
+        [
+          1371,
+          1496
+        ],
+        [
+          1530,
+          1496
+        ],
+        [
+          1530,
+          1671
+        ],
+        [
+          1371,
+          1671
+        ]
+      ],
+      "type": "room_candidate"
+    },
+    {
+      "id": "oda_29",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "M-9304",
+      "name": "Rüzgar Enerjisi Bilgisayar Laboratuvarı",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "polygon": [
+        [
+          1196,
+          1498
+        ],
+        [
+          1364,
+          1498
+        ],
+        [
+          1364,
+          1672
+        ],
+        [
+          1196,
+          1672
+        ]
+      ],
+      "type": "room_candidate"
+    },
+    {
+      "id": "oda_30",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "M-9305",
+      "name": "",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "polygon": [
+        [
+          1026,
+          1500
+        ],
+        [
+          1183,
+          1500
+        ],
+        [
+          1183,
+          1671
+        ],
+        [
+          1026,
+          1671
+        ]
+      ],
+      "type": "room_candidate"
+    },
+    {
+      "id": "oda_31",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "M9306",
+      "name": "",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "polygon": [
+        [
+          858,
+          1504
+        ],
+        [
+          1016,
+          1504
+        ],
+        [
+          1016,
+          1674
+        ],
+        [
+          858,
+          1674
+        ]
+      ],
+      "type": "room_candidate"
+    },
+    {
+      "id": "oda_32",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "M-9307",
+      "name": "",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "polygon": [
+        [
+          689,
+          1507
+        ],
+        [
+          848,
+          1507
+        ],
+        [
+          848,
+          1676
+        ],
+        [
+          689,
+          1676
+        ]
+      ],
+      "type": "room_candidate"
+    },
+    {
+      "id": "oda_33",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "M-9308",
+      "name": "",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "polygon": [
+        [
+          524,
+          1504
+        ],
+        [
+          678,
+          1504
+        ],
+        [
+          678,
+          1676
+        ],
+        [
+          524,
+          1676
+        ]
+      ],
+      "type": "room_candidate"
+    },
+    {
+      "id": "oda_34",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "",
+      "name": "Yangın Merdiveni Kat 3",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "polygon": [
+        [
+          518,
+          1365
+        ],
+        [
+          683,
+          1365
+        ],
+        [
+          683,
+          1426
+        ],
+        [
+          518,
+          1426
+        ]
+      ],
+      "type": "stairs",
+      "baglanti_grubu": "yangin_merdiveni_sol"
+    },
+    {
+      "id": "oda_35",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "",
+      "name": "Engelli Wc",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "polygon": [
+        [
+          1963,
+          1286
+        ],
+        [
+          2121,
+          1286
+        ],
+        [
+          2121,
+          1312
+        ],
+        [
+          1963,
+          1312
+        ]
+      ],
+      "type": "room_candidate"
+    },
+    {
+      "id": "oda_36",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "",
+      "name": "Asansör",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "polygon": [
+        [
+          1291,
+          1219
+        ],
+        [
+          1334,
+          1219
+        ],
+        [
+          1334,
+          1281
+        ],
+        [
+          1291,
+          1281
+        ]
+      ],
+      "type": "elevator",
+      "baglanti_grubu": "asansor_m_h_sol"
+    },
+    {
+      "id": "oda_37",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "",
+      "name": "Asansör",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "polygon": [
+        [
+          1593,
+          1216
+        ],
+        [
+          1635,
+          1216
+        ],
+        [
+          1635,
+          1279
+        ],
+        [
+          1593,
+          1279
+        ]
+      ],
+      "type": "elevator",
+      "baglanti_grubu": "asansor_m_h_sag"
+    },
+    {
+      "id": "oda_38",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "H-7301",
+      "name": "Simülasyon Laboratuvarı",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "polygon": [
+        [
+          1969,
+          1094
+        ],
+        [
+          2116,
+          1094
+        ],
+        [
+          2116,
+          1269
+        ],
+        [
+          1969,
+          1269
+        ]
+      ],
+      "type": "room_candidate"
+    },
+    {
+      "id": "oda_39",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "H-7302",
+      "name": "Ergonomi Laboratuvarı",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "polygon": [
+        [
+          1972,
+          936
+        ],
+        [
+          2120,
+          936
+        ],
+        [
+          2120,
+          1086
+        ],
+        [
+          1972,
+          1086
+        ]
+      ],
+      "type": "room_candidate"
+    },
+    {
+      "id": "oda_40",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "H-7303",
+      "name": "Üretim Araştırma Laboratuvarı",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "polygon": [
+        [
+          1975,
+          778
+        ],
+        [
+          2122,
+          778
+        ],
+        [
+          2122,
+          929
+        ],
+        [
+          1975,
+          929
+        ]
+      ],
+      "type": "room_candidate"
+    },
+    {
+      "id": "oda_41",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "H-7304",
+      "name": "",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "polygon": [
+        [
+          1977,
+          522
+        ],
+        [
+          2124,
+          522
+        ],
+        [
+          2124,
+          763
+        ],
+        [
+          1977,
+          763
+        ]
+      ],
+      "type": "room_candidate"
+    },
+    {
+      "id": "oda_42",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "H-7305",
+      "name": "",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "polygon": [
+        [
+          1980,
+          457
+        ],
+        [
+          2127,
+          457
+        ],
+        [
+          2127,
+          512
+        ],
+        [
+          1980,
+          512
+        ]
+      ],
+      "type": "room_candidate"
+    },
+    {
+      "id": "oda_43",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "H-7306",
+      "name": "",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "polygon": [
+        [
+          1979,
+          391
+        ],
+        [
+          2129,
+          391
+        ],
+        [
+          2129,
+          448
+        ],
+        [
+          1979,
+          448
+        ]
+      ],
+      "type": "room_candidate"
+    },
+    {
+      "id": "oda_44",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "",
+      "name": "Yangın Merdiveni",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "polygon": [
+        [
+          1976,
+          332
+        ],
+        [
+          2131,
+          332
+        ],
+        [
+          2131,
+          379
+        ],
+        [
+          1976,
+          379
+        ]
+      ],
+      "type": "stairs",
+      "baglanti_grubu": "yangin_merdiveni_h_m"
+    },
+    {
+      "id": "oda_45",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "H-7307",
+      "name": "Ebitet endüstri mühendisliği bölümü. Öğrenci kariyer ve iletişim ofis",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "polygon": [
+        [
+          1655,
+          334
+        ],
+        [
+          1808,
+          334
+        ],
+        [
+          1808,
+          383
+        ],
+        [
+          1655,
+          383
+        ]
+      ],
+      "type": "room_candidate"
+    },
+    {
+      "id": "oda_46",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "H-7308",
+      "name": "",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "polygon": [
+        [
+          1658,
+          393
+        ],
+        [
+          1805,
+          393
+        ],
+        [
+          1805,
+          453
+        ],
+        [
+          1658,
+          453
+        ]
+      ],
+      "type": "room_candidate"
+    },
+    {
+      "id": "oda_47",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "H-7309",
+      "name": "",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "polygon": [
+        [
+          1654,
+          460
+        ],
+        [
+          1807,
+          460
+        ],
+        [
+          1807,
+          514
+        ],
+        [
+          1654,
+          514
+        ]
+      ],
+      "type": "room_candidate"
+    },
+    {
+      "id": "oda_48",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "H-7310",
+      "name": "",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "polygon": [
+        [
+          1658,
+          522
+        ],
+        [
+          1803,
+          522
+        ],
+        [
+          1803,
+          764
+        ],
+        [
+          1658,
+          764
+        ]
+      ],
+      "type": "room_candidate"
+    },
+    {
+      "id": "oda_49",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "H-7311",
+      "name": "",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "polygon": [
+        [
+          1653,
+          782
+        ],
+        [
+          1799,
+          782
+        ],
+        [
+          1799,
+          923
+        ],
+        [
+          1653,
+          923
+        ]
+      ],
+      "type": "room_candidate"
+    },
+    {
+      "id": "oda_50",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "H-7312",
+      "name": "",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "polygon": [
+        [
+          1652,
+          941
+        ],
+        [
+          1801,
+          941
+        ],
+        [
+          1801,
+          1086
+        ],
+        [
+          1652,
+          1086
+        ]
+      ],
+      "type": "room_candidate"
+    },
+    {
+      "id": "oda_51",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "H-7313",
+      "name": "",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "polygon": [
+        [
+          1649,
+          1096
+        ],
+        [
+          1797,
+          1096
+        ],
+        [
+          1797,
+          1214
+        ],
+        [
+          1649,
+          1214
+        ]
+      ],
+      "type": "room_candidate"
+    },
+    {
+      "id": "oda_52",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "",
+      "name": "Bayan WC",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "polygon": [
+        [
+          1649,
+          1222
+        ],
+        [
+          1804,
+          1222
+        ],
+        [
+          1804,
+          1269
+        ],
+        [
+          1649,
+          1269
+        ]
+      ],
+      "type": "room_candidate"
+    },
+    {
+      "id": "oda_53",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "",
+      "name": "Merdiven",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "polygon": [
+        [
+          1863,
+          1097
+        ],
+        [
+          1906,
+          1097
+        ],
+        [
+          1906,
+          1272
+        ],
+        [
+          1863,
+          1272
+        ]
+      ],
+      "type": "stairs",
+      "baglanti_grubu": "merdiven_h_m"
     }
   ],
   "doors": [],
-  "unpaired_doors": [],
-  "corridor_lines": [],
+  "unpaired_doors": [
+    {
+      "id": "kapi_1",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "",
+      "name": "",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "xy": [
+        2020,
+        1592
+      ],
+      "regions": [
+        "oda_3"
+      ],
+      "approach_nodes": null,
+      "geometry": null,
+      "routable": false
+    },
+    {
+      "id": "kapi_2",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "",
+      "name": "",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "xy": [
+        2076,
+        1592
+      ],
+      "regions": [
+        "oda_4"
+      ],
+      "approach_nodes": null,
+      "geometry": null,
+      "routable": false
+    },
+    {
+      "id": "kapi_3",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "",
+      "name": "",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "xy": [
+        2173,
+        1592
+      ],
+      "regions": [
+        "oda_5"
+      ],
+      "approach_nodes": null,
+      "geometry": null,
+      "routable": false
+    },
+    {
+      "id": "kapi_4",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "",
+      "name": "",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "xy": [
+        2201,
+        1591
+      ],
+      "regions": [
+        "oda_6"
+      ],
+      "approach_nodes": null,
+      "geometry": null,
+      "routable": false
+    },
+    {
+      "id": "kapi_5",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "",
+      "name": "",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "xy": [
+        2256,
+        1594
+      ],
+      "regions": [
+        "oda_7"
+      ],
+      "approach_nodes": null,
+      "geometry": null,
+      "routable": false
+    },
+    {
+      "id": "kapi_6",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "",
+      "name": "",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "xy": [
+        2312,
+        1594
+      ],
+      "regions": [
+        "oda_8"
+      ],
+      "approach_nodes": null,
+      "geometry": null,
+      "routable": false
+    },
+    {
+      "id": "kapi_7",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "",
+      "name": "",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "xy": [
+        2395,
+        1592
+      ],
+      "regions": [
+        "oda_9"
+      ],
+      "approach_nodes": null,
+      "geometry": null,
+      "routable": false
+    },
+    {
+      "id": "kapi_8",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "",
+      "name": "",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "xy": [
+        2480,
+        1594
+      ],
+      "regions": [
+        "oda_10"
+      ],
+      "approach_nodes": null,
+      "geometry": null,
+      "routable": false
+    },
+    {
+      "id": "kapi_9",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "",
+      "name": "",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "xy": [
+        2615,
+        1594
+      ],
+      "regions": [
+        "oda_11"
+      ],
+      "approach_nodes": null,
+      "geometry": null,
+      "routable": false
+    },
+    {
+      "id": "kapi_10",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "",
+      "name": "",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "xy": [
+        2659,
+        1591
+      ],
+      "regions": [
+        "oda_12"
+      ],
+      "approach_nodes": null,
+      "geometry": null,
+      "routable": false
+    },
+    {
+      "id": "kapi_11",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "",
+      "name": "",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "xy": [
+        2717,
+        1593
+      ],
+      "regions": [
+        "oda_13"
+      ],
+      "approach_nodes": null,
+      "geometry": null,
+      "routable": false
+    },
+    {
+      "id": "kapi_12",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "",
+      "name": "",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "xy": [
+        2761,
+        1421
+      ],
+      "regions": [],
+      "approach_nodes": null,
+      "geometry": null,
+      "routable": false
+    },
+    {
+      "id": "kapi_13",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "",
+      "name": "",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "xy": [
+        2729,
+        1422
+      ],
+      "regions": [
+        "oda_15"
+      ],
+      "approach_nodes": null,
+      "geometry": null,
+      "routable": false
+    },
+    {
+      "id": "kapi_14",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "",
+      "name": "",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "xy": [
+        2674,
+        1423
+      ],
+      "regions": [
+        "oda_16"
+      ],
+      "approach_nodes": null,
+      "geometry": null,
+      "routable": false
+    },
+    {
+      "id": "kapi_15",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "",
+      "name": "",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "xy": [
+        2621,
+        1421
+      ],
+      "regions": [
+        "oda_17"
+      ],
+      "approach_nodes": null,
+      "geometry": null,
+      "routable": false
+    },
+    {
+      "id": "kapi_16",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "",
+      "name": "",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "xy": [
+        2531,
+        1420
+      ],
+      "regions": [
+        "oda_18"
+      ],
+      "approach_nodes": null,
+      "geometry": null,
+      "routable": false
+    },
+    {
+      "id": "kapi_17",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "",
+      "name": "",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "xy": [
+        2438,
+        1422
+      ],
+      "regions": [
+        "oda_19"
+      ],
+      "approach_nodes": null,
+      "geometry": null,
+      "routable": false
+    },
+    {
+      "id": "kapi_18",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "",
+      "name": "",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "xy": [
+        2315,
+        1420
+      ],
+      "regions": [
+        "oda_20"
+      ],
+      "approach_nodes": null,
+      "geometry": null,
+      "routable": false
+    },
+    {
+      "id": "kapi_19",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "",
+      "name": "",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "xy": [
+        2284,
+        1420
+      ],
+      "regions": [
+        "oda_21"
+      ],
+      "approach_nodes": null,
+      "geometry": null,
+      "routable": false
+    },
+    {
+      "id": "kapi_20",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "",
+      "name": "",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "xy": [
+        2227,
+        1423
+      ],
+      "regions": [
+        "oda_22"
+      ],
+      "approach_nodes": null,
+      "geometry": null,
+      "routable": false
+    },
+    {
+      "id": "kapi_21",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "",
+      "name": "",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "xy": [
+        2169,
+        1420
+      ],
+      "regions": [
+        "oda_23"
+      ],
+      "approach_nodes": null,
+      "geometry": null,
+      "routable": false
+    },
+    {
+      "id": "kapi_22",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "",
+      "name": "",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "xy": [
+        2111,
+        1421
+      ],
+      "regions": [
+        "oda_26"
+      ],
+      "approach_nodes": null,
+      "geometry": null,
+      "routable": false
+    },
+    {
+      "id": "kapi_23",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "",
+      "name": "",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "xy": [
+        2074,
+        1420
+      ],
+      "regions": [
+        "oda_24"
+      ],
+      "approach_nodes": null,
+      "geometry": null,
+      "routable": false
+    },
+    {
+      "id": "kapi_24",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "",
+      "name": "",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "xy": [
+        1962,
+        1301
+      ],
+      "regions": [
+        "oda_35"
+      ],
+      "approach_nodes": null,
+      "geometry": null,
+      "routable": false
+    },
+    {
+      "id": "kapi_25",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "",
+      "name": "",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "xy": [
+        1837,
+        1490
+      ],
+      "regions": [
+        "oda_1"
+      ],
+      "approach_nodes": null,
+      "geometry": null,
+      "routable": false
+    },
+    {
+      "id": "kapi_26",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "",
+      "name": "",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "xy": [
+        1674,
+        1490
+      ],
+      "regions": [
+        "oda_27"
+      ],
+      "approach_nodes": null,
+      "geometry": null,
+      "routable": false
+    },
+    {
+      "id": "kapi_27",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "",
+      "name": "",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "xy": [
+        1499,
+        1491
+      ],
+      "regions": [
+        "oda_28"
+      ],
+      "approach_nodes": null,
+      "geometry": null,
+      "routable": false
+    },
+    {
+      "id": "kapi_28",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "",
+      "name": "",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "xy": [
+        1340,
+        1493
+      ],
+      "regions": [
+        "oda_29"
+      ],
+      "approach_nodes": null,
+      "geometry": null,
+      "routable": false
+    },
+    {
+      "id": "kapi_29",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "",
+      "name": "",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "xy": [
+        1160,
+        1495
+      ],
+      "regions": [
+        "oda_30"
+      ],
+      "approach_nodes": null,
+      "geometry": null,
+      "routable": false
+    },
+    {
+      "id": "kapi_30",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "",
+      "name": "",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "xy": [
+        993,
+        1496
+      ],
+      "regions": [
+        "oda_31"
+      ],
+      "approach_nodes": null,
+      "geometry": null,
+      "routable": false
+    },
+    {
+      "id": "kapi_31",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "",
+      "name": "",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "xy": [
+        820,
+        1496
+      ],
+      "regions": [
+        "oda_32"
+      ],
+      "approach_nodes": null,
+      "geometry": null,
+      "routable": false
+    },
+    {
+      "id": "kapi_32",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "",
+      "name": "",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "xy": [
+        656,
+        1499
+      ],
+      "regions": [
+        "oda_33"
+      ],
+      "approach_nodes": null,
+      "geometry": null,
+      "routable": false
+    },
+    {
+      "id": "kapi_33",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "",
+      "name": "",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "xy": [
+        667,
+        1426
+      ],
+      "regions": [],
+      "approach_nodes": null,
+      "geometry": null,
+      "routable": false
+    },
+    {
+      "id": "kapi_34",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "",
+      "name": "",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "xy": [
+        1967,
+        1237
+      ],
+      "regions": [
+        "oda_38"
+      ],
+      "approach_nodes": null,
+      "geometry": null,
+      "routable": false
+    },
+    {
+      "id": "kapi_35",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "",
+      "name": "",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "xy": [
+        1971,
+        1053
+      ],
+      "regions": [
+        "oda_39"
+      ],
+      "approach_nodes": null,
+      "geometry": null,
+      "routable": false
+    },
+    {
+      "id": "kapi_36",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "",
+      "name": "",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "xy": [
+        1971,
+        806
+      ],
+      "regions": [
+        "oda_40"
+      ],
+      "approach_nodes": null,
+      "geometry": null,
+      "routable": false
+    },
+    {
+      "id": "kapi_37",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "",
+      "name": "",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "xy": [
+        1977,
+        725
+      ],
+      "regions": [
+        "oda_41"
+      ],
+      "approach_nodes": null,
+      "geometry": null,
+      "routable": false
+    },
+    {
+      "id": "kapi_38",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "",
+      "name": "",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "xy": [
+        1803,
+        1238
+      ],
+      "regions": [
+        "oda_52"
+      ],
+      "approach_nodes": null,
+      "geometry": null,
+      "routable": false
+    },
+    {
+      "id": "kapi_39",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "",
+      "name": "",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "xy": [
+        1802,
+        1131
+      ],
+      "regions": [
+        "oda_51"
+      ],
+      "approach_nodes": null,
+      "geometry": null,
+      "routable": false
+    },
+    {
+      "id": "kapi_40",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "",
+      "name": "",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "xy": [
+        1803,
+        1044
+      ],
+      "regions": [
+        "oda_50"
+      ],
+      "approach_nodes": null,
+      "geometry": null,
+      "routable": false
+    },
+    {
+      "id": "kapi_41",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "",
+      "name": "",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "xy": [
+        1804,
+        805
+      ],
+      "regions": [
+        "oda_49"
+      ],
+      "approach_nodes": null,
+      "geometry": null,
+      "routable": false
+    },
+    {
+      "id": "kapi_42",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "",
+      "name": "",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "xy": [
+        1805,
+        752
+      ],
+      "regions": [
+        "oda_48"
+      ],
+      "approach_nodes": null,
+      "geometry": null,
+      "routable": false
+    },
+    {
+      "id": "kapi_43",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "",
+      "name": "",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "xy": [
+        1808,
+        555
+      ],
+      "regions": [
+        "oda_48"
+      ],
+      "approach_nodes": null,
+      "geometry": null,
+      "routable": false
+    },
+    {
+      "id": "kapi_44",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "",
+      "name": "",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "xy": [
+        1808,
+        475
+      ],
+      "regions": [
+        "oda_47"
+      ],
+      "approach_nodes": null,
+      "geometry": null,
+      "routable": false
+    },
+    {
+      "id": "kapi_45",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "",
+      "name": "",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "xy": [
+        1810,
+        408
+      ],
+      "regions": [
+        "oda_46"
+      ],
+      "approach_nodes": null,
+      "geometry": null,
+      "routable": false
+    },
+    {
+      "id": "kapi_46",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "",
+      "name": "",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "xy": [
+        1810,
+        348
+      ],
+      "regions": [
+        "oda_45"
+      ],
+      "approach_nodes": null,
+      "geometry": null,
+      "routable": false
+    }
+  ],
+  "corridor_lines": [
+    {
+      "id": "koridor_1",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "",
+      "name": "",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "polyline": [
+        [
+          1920,
+          1570
+        ],
+        [
+          2769,
+          1567
+        ]
+      ],
+      "type": "corridor_candidate"
+    },
+    {
+      "id": "koridor_2",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "",
+      "name": "",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "polyline": [
+        [
+          2767,
+          1566
+        ],
+        [
+          2767,
+          1447
+        ]
+      ],
+      "type": "corridor_candidate"
+    },
+    {
+      "id": "koridor_3",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "",
+      "name": "",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "polyline": [
+        [
+          2766,
+          1447
+        ],
+        [
+          1918,
+          1444
+        ]
+      ],
+      "type": "corridor_candidate"
+    },
+    {
+      "id": "koridor_4",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "",
+      "name": "",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "polyline": [
+        [
+          2194,
+          1445
+        ],
+        [
+          2196,
+          1568
+        ]
+      ],
+      "type": "corridor_candidate"
+    },
+    {
+      "id": "koridor_5",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "",
+      "name": "",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "polyline": [
+        [
+          1917,
+          1463
+        ],
+        [
+          518,
+          1464
+        ]
+      ],
+      "type": "corridor_candidate"
+    },
+    {
+      "id": "koridor_6",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "",
+      "name": "",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "polyline": [
+        [
+          1329,
+          1307
+        ],
+        [
+          1328,
+          1464
+        ]
+      ],
+      "type": "corridor_candidate"
+    },
+    {
+      "id": "koridor_7",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "",
+      "name": "",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "polyline": [
+        [
+          1328,
+          1307
+        ],
+        [
+          1944,
+          1305
+        ]
+      ],
+      "type": "corridor_candidate"
+    },
+    {
+      "id": "koridor_8",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "",
+      "name": "",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "polyline": [
+        [
+          1954,
+          330
+        ],
+        [
+          1944,
+          1213
+        ]
+      ],
+      "type": "corridor_candidate"
+    },
+    {
+      "id": "koridor_9",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "",
+      "name": "",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "polyline": [
+        [
+          1944,
+          1214
+        ],
+        [
+          1943,
+          1442
+        ]
+      ],
+      "type": "corridor_candidate"
+    },
+    {
+      "id": "koridor_10",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "",
+      "name": "",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "polyline": [
+        [
+          1955,
+          360
+        ],
+        [
+          1837,
+          357
+        ]
+      ],
+      "type": "corridor_candidate"
+    },
+    {
+      "id": "koridor_11",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "",
+      "name": "",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "polyline": [
+        [
+          1838,
+          360
+        ],
+        [
+          1829,
+          1302
+        ]
+      ],
+      "type": "corridor_candidate"
+    },
+    {
+      "id": "koridor_12",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "",
+      "name": "",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "polyline": [
+        [
+          1826,
+          1305
+        ],
+        [
+          1825,
+          1465
+        ]
+      ],
+      "type": "corridor_candidate"
+    },
+    {
+      "id": "koridor_13",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "",
+      "name": "",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "polyline": [
+        [
+          1947,
+          1030
+        ],
+        [
+          1833,
+          1030
+        ]
+      ],
+      "type": "corridor_candidate"
+    },
+    {
+      "id": "koridor_14",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "",
+      "name": "",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "polyline": [
+        [
+          1945,
+          702
+        ],
+        [
+          1835,
+          710
+        ]
+      ],
+      "type": "corridor_candidate"
+    }
+  ],
+  "anchors": [],
   "building": "Mühendislik Ek Binası",
   "floor": "3",
   "image_size": [
