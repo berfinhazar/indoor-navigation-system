@@ -108,6 +108,17 @@ function finish(){if(!doc)return;let min=mode==='line'?2:3;if(!['line','room','c
 async function validate(document){let r=await fetch('/api/validate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(document)});let v=await r.json();if(!r.ok)throw Error(v.error||'Doğrulama başarısız');return v}
 function sync(){doc.building=$('building').value;doc.floor=$('floor').value;for(let i of items()){i.building=doc.building;i.floor=doc.floor}}
 function download(data,name){let url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));let a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function etiketDosyaAdi(kat, zaman=new Date()){
+ const katMetni=kat.trim().toLocaleLowerCase('tr');
+ const katNumarasi=katMetni.match(/^(?:kat[\s_]+)?(-?\d+)(?:[.\s_]+kat)?$/)?.[1];
+ const katAdi=katMetni.replace(/ı/g,'i').normalize('NFD').replace(/\p{M}/gu,'')
+  .replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'');
+ const katKodu=katNumarasi!==undefined?`kat_${katNumarasi}`:katAdi||'kat_belirtilmedi';
+ const ikiHane=sayi=>String(sayi).padStart(2,'0');
+ const tarih=[zaman.getFullYear(),ikiHane(zaman.getMonth()+1),ikiHane(zaman.getDate())].join('-');
+ const saat=[zaman.getHours(),zaman.getMinutes(),zaman.getSeconds()].map(ikiHane).join('-');
+ return `${katKodu}_etiketleri_${tarih}_${saat}.json`;
+}
 async function load(value, catalogue=[]){await validate(value);value.anchors??=[];doc=value;planRooms=catalogue;planRoomId=null;syncPlanRoomList();draft=[];selected=null;$('building').value=doc.building;$('floor').value=doc.floor;dirty=false;form();fit();message('Plan ve etiketler açıldı. Bina ve kat bilgilerini kontrol edin.')}
 function replaceOK(){return !dirty||confirm('Kaydedilmemiş değişiklikler var. Yeni belge açılsın mı?')}
 $('imageFile').onchange=async e=>{try{let f=e.target.files[0];if(!f||!replaceOK())return;if(f.size>25000000)throw Error('Görsel 25 MB altında olmalı.');let url=await new Promise((res,rej)=>{let r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(f)});let img=new Image();await new Promise((res,rej)=>{img.onload=res;img.onerror=()=>rej(Error('Görsel açılamadı'));img.src=url});await load({schema_version:1,building:'',floor:'',image:{name:f.name,width:img.naturalWidth,height:img.naturalHeight,data_url:url},regions:[],doors:[],corridor_lines:[]});dirty=true}catch(err){message(err.message)}finally{e.target.value=''}};
@@ -133,7 +144,18 @@ $('ekBinaAc').onclick=async()=>{
   }catch(e){message(e.message)}
 };
 $('sample').onclick=async()=>{try{if(replaceOK()){let r=await fetch('/api/sample');if(!r.ok)throw Error('Test örneği açılamadı');await load(await r.json())}}catch(e){message(e.message)}};
-$('save').onclick=async()=>{try{if(!doc)throw Error('Önce bir plan açın');if(draft.length)throw Error('Önce çizimi bitirin veya iptal edin');sync();await validate(doc);download(doc,'kat_plani_etiketleri.json');dirty=false;message('JSON indirildi. İndirme dosyasını saklayın.')}catch(e){message(e.message)}};
+$('save').onclick=async()=>{
+ try{
+  if(!doc)throw Error('Önce bir plan açın');
+  if(draft.length)throw Error('Önce çizimi bitirin veya iptal edin');
+  sync();
+  await validate(doc);
+  const dosyaAdi=etiketDosyaAdi(doc.floor);
+  download(doc,dosyaAdi);
+  dirty=false;
+  message(`JSON indirildi · ${dosyaAdi}`);
+ }catch(e){message(e.message)}
+};
 $('pilotSave').onclick=async()=>{
   try{
     if(!doc || draft.length)throw Error('Önce ek bina planını açın ve çizimi tamamlayın.');
