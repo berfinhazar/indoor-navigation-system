@@ -15,7 +15,7 @@ Mobil rota hesabı, kat planı ve hareket takibi cihaz üzerinde çalışır. Py
 | Bileşen | Durum |
 |---|---|
 | Zemin, 1. ve 2. kat | Örnek koridor ve merdiven ağı üzerinden pilot rota oluşturulabilir. Ölçek ve fiziksel geçişler saha onayı bekliyor. |
-| 3. kat | Plan görüntülenebilir ve manuel olarak etiketlenebilir. Katın rota ağı, ölçeği ve geçiş bağlantıları hazırlanıyor. |
+| 3. kat | Plan görüntülenebilir ve manuel olarak etiketlenebilir. Kayıtlar [3. kat etiket dosyasında](veriler/pilot/etiketler_kat_3.json) bulunur. Katın rota ağı, ölçeği ve geçiş bağlantıları hazırlanıyor. |
 | iPhone uygulaması | İmzalı iOS derlemesi iPhone 13’e kurulup açıldı. Konum eşleme, sapma ve kat geçişi sentetik adımlarla denetlendi. |
 | Ses ve saha günlüğü | Apple Speech ve Türkçe sistem sesi için iOS köprüsü eklendi. Çevrimdışı tanıma kalitesi, gerçek yürüyüş ve iPhone’da CSV kaydetme saha doğrulaması bekliyor. |
 
