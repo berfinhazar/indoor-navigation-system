@@ -44,6 +44,8 @@ Python ve Dart rota çekirdekleri ortak referans çıktılarıyla karşılaştı
 
 [Hibrit pilot model](veriler/pilot/ek_bina_otomatik.json) ayrı bir veri dosyasıdır. Bilinen katlarda rota metre ağırlığıyla hesaplanır. Ölçeksiz katlarda `length_px` kullanılır. Birden çok katı kapsayan rota karşılaştırmasında ölçeksiz kenarlar 20 px/m referansıyla sıralanır. Bu değer ekranda fiziksel ölçek olarak gösterilmez. Ölçeksiz rota için mesafe ve süre gizlenir.
 
+Yerel rota ve hareket testleri, gerçek yürüyüş denemesinden önce kontrol edilebilir. Saha denemesinde kat geçişi sonrasında QR ile başlangıç konumunun doğrulanmasını ve ölçeksiz rotalarda mesafe ile süre gösterilmemesini ayrı ayrı kontrol edin.
+
 ## Depo yapısı
 
 | Dizin | İçerik |
