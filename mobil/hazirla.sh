@@ -43,6 +43,8 @@ from pathlib import Path
 
 path = Path(sys.argv[1])
 info = plistlib.loads(path.read_bytes())
+info["CFBundleDisplayName"] = "MediNav"
+info["CFBundleName"] = "MediNav"
 info["NSCameraUsageDescription"] = "Kat ve başlangıç noktasını belirleyen QR kodu okumak için kamera kullanılır."
 info["NSMicrophoneUsageDescription"] = "Oda numarasını veya hedef adını söyleyerek aramak için mikrofon kullanılır."
 info["NSSpeechRecognitionUsageDescription"] = "Söylediğiniz hedefi cihaz üzerinde Türkçe metne dönüştürmek için konuşma tanıma kullanılır."
@@ -51,6 +53,26 @@ info["UISupportedInterfaceOrientations"] = ["UIInterfaceOrientationPortrait"]
 info["UISupportedInterfaceOrientations~ipad"] = ["UIInterfaceOrientationPortrait"]
 path.write_bytes(plistlib.dumps(info, sort_keys=False))
 PY
+
+ikon_katalogu="$mobil/ios/Runner/Assets.xcassets/AppIcon.appiconset"
+mkdir -p "$ikon_katalogu"
+cp "$mobil/ios_kaynak/medinav_ikon.png" "$ikon_katalogu/MediNav.png"
+cat > "$ikon_katalogu/Contents.json" <<'JSON'
+{
+  "images": [
+    {
+      "filename": "MediNav.png",
+      "idiom": "universal",
+      "platform": "ios",
+      "size": "1024x1024"
+    }
+  ],
+  "info": {
+    "author": "xcode",
+    "version": 1
+  }
+}
+JSON
 
 mkdir -p "$mobil/varliklar"
 if (("${#kisiler[@]}")); then
