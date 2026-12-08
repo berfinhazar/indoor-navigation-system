@@ -148,10 +148,12 @@ class NavigasyonDurumu {
     _adimSayisi++;
     final motor = _motor;
     if (motor == null) {
+      final kat = graf.katlar[konumKati]!;
       _tahmin = adimIlerle(
         _tahmin!,
-        metre * graf.katlar[konumKati]!.pikselMetre!,
+        metre * kat.pikselMetre!,
         planYonu,
+        dikeyPikselMesafe: metre * kat.dikeyPikselMetre!,
       );
       yon = planYonu;
       _olay(SahaOlayi.adim, adimNo: adimNo, adimArtisi: 1, hamYon: planYonu);
@@ -206,7 +208,8 @@ class NavigasyonDurumu {
       mesaj = 'Ölçek ayarsız. Konumu QR ile doğrulayın.';
       return false;
     }
-    var yakinlik = 4 * olcek;
+    final dikey = kat.dikeyPikselMetre!;
+    var yakinlik = 4.0;
     for (final kenar in graf.kenarlar) {
       if (kenar.tur != 'corridor' ||
           (kenar.durum != 'verified_walkable' &&
@@ -218,14 +221,22 @@ class NavigasyonDurumu {
       if (a.katId != kat.id || b.katId != kat.id) continue;
       final dx = b.konum.x - a.konum.x;
       final dy = b.konum.y - a.konum.y;
-      final uzunlukKaresi = dx * dx + dy * dy;
+      final metreDx = dx / olcek;
+      final metreDy = dy / dikey;
+      final uzunlukKaresi = metreDx * metreDx + metreDy * metreDy;
       if (uzunlukKaresi == 0) continue;
       final oran =
-          (((konum.x - a.konum.x) * dx + (konum.y - a.konum.y) * dy) /
+          (((konum.x - a.konum.x) / olcek * metreDx +
+                      (konum.y - a.konum.y) / dikey * metreDy) /
                   uzunlukKaresi)
               .clamp(0.0, 1.0);
       final nokta = (x: a.konum.x + oran * dx, y: a.konum.y + oran * dy);
-      final uzaklik = noktaMesafesi(konum, nokta);
+      final uzaklik = noktaMesafesi(
+        konum,
+        nokta,
+        yatayOlcek: olcek,
+        dikeyOlcek: dikey,
+      );
       if (uzaklik <= yakinlik && (enYakin == null || uzaklik < yakinlik)) {
         yakinlik = uzaklik;
         enYakin = (kenar: kenar, nokta: nokta, oran: oran);
@@ -281,13 +292,15 @@ class NavigasyonDurumu {
   void _rotayiKur(Rota sonuc) {
     final parca = sonuc.parcalar.first;
     final noktalar = parca.noktalar;
-    final olcek = graf.katlar[parca.katId]!.pikselMetre;
+    final kat = graf.katlar[parca.katId]!;
+    final olcek = kat.pikselMetre;
     rota = sonuc;
     if (olcek != null) {
       final toplam = sonuc.mesafe;
       _motor = KonumMotoru(
         parca: parca,
         pikselMetre: olcek,
+        dikeyPikselMetre: kat.dikeyPikselMetre,
         baslangic: _tahmin!,
         sonrakiMesafe: toplam == null
             ? 0
@@ -298,8 +311,12 @@ class NavigasyonDurumu {
     _parcaMesafesi = 0;
     _talimatlar = [];
     for (var i = 1; i < noktalar.length; i++) {
-      _parcaMesafesi +=
-          noktaMesafesi(noktalar[i - 1], noktalar[i]) / (olcek ?? 1);
+      _parcaMesafesi += noktaMesafesi(
+        noktalar[i - 1],
+        noktalar[i],
+        yatayOlcek: olcek ?? 1,
+        dikeyOlcek: kat.dikeyPikselMetre ?? 1,
+      );
       if (i + 1 < noktalar.length) {
         final metin = donusTalimat(
           noktalar[i - 1],
@@ -316,11 +333,17 @@ class NavigasyonDurumu {
   void _bitiseBak({int? adimNo}) {
     final parcalar = rota!.parcalar;
     final parca = parcalar.first;
-    final olcek = graf.katlar[parca.katId]!.pikselMetre;
-    final sonUzakligi = noktaMesafesi(_tahmin!, parca.noktalar.last);
+    final kat = graf.katlar[parca.katId]!;
+    final olcek = kat.pikselMetre;
+    final sonUzakligi = noktaMesafesi(
+      _tahmin!,
+      parca.noktalar.last,
+      yatayOlcek: olcek ?? 1,
+      dikeyOlcek: kat.dikeyPikselMetre ?? 1,
+    );
     final isabet = olcek == null
         ? sonUzakligi <= 0.5
-        : _parcaMesafesi - ilerleme <= 1.2 && sonUzakligi / olcek <= 1.2;
+        : _parcaMesafesi - ilerleme <= 1.2 && sonUzakligi <= 1.2;
     if (!isabet) {
       return;
     }

@@ -455,11 +455,15 @@ class _NavigasyonEkraniState extends State<NavigasyonEkrani>
       return;
     }
     FocusScope.of(context).unfocus();
+    final odalar = {...nav.graf.odalar, ...nav.graf.hedefler}.values;
+    final kat = nav.konumKati ?? gorunenKat;
     final ipuclari = {
-      for (final oda in [
-        ...nav.graf.hedefler.values,
-        ...nav.graf.odalar.values,
-      ])
+      for (final oda in odalar)
+        if (kat == null || oda.katId == kat) ...oda.takmaAdlar,
+      for (final oda in odalar)
+        if (kat == null || oda.katId == kat)
+          if (oda.numara.isNotEmpty) oda.numara else oda.ad,
+      for (final oda in odalar)
         if (oda.numara.isNotEmpty) oda.numara else oda.ad,
     }.take(100).toList();
     setState(() {

@@ -2365,6 +2365,44 @@
       "approach_nodes": null,
       "geometry": null,
       "routable": false
+    },
+    {
+      "id": "kapi_47",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "",
+      "name": "",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "xy": [
+        1973,
+        499
+      ],
+      "regions": [
+        "oda_42"
+      ],
+      "approach_nodes": null,
+      "geometry": null,
+      "routable": false
+    },
+    {
+      "id": "kapi_48",
+      "building": "Mühendislik Ek Binası",
+      "floor": "3",
+      "number": "",
+      "name": "",
+      "verification_status": "pending_review",
+      "provenance": "manual_reference",
+      "xy": [
+        1973,
+        432
+      ],
+      "regions": [
+        "oda_43"
+      ],
+      "approach_nodes": null,
+      "geometry": null,
+      "routable": false
     }
   ],
   "corridor_lines": [

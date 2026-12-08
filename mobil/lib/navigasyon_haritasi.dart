@@ -122,7 +122,11 @@ class _NavigasyonHaritasiState extends State<NavigasyonHaritasi> {
                         hedef: widget.hedef,
                         yon: widget.yon,
                         guven: widget.guvenMetre * (kat.pikselMetre ?? 0),
-                        ilerleme: widget.ilerlemeMetre * (kat.pikselMetre ?? 0),
+                        dikeyGuven:
+                            widget.guvenMetre * (kat.dikeyPikselMetre ?? 0),
+                        ilerleme: widget.ilerlemeMetre,
+                        yatayOlcek: kat.pikselMetre ?? 1,
+                        dikeyOlcek: kat.dikeyPikselMetre ?? 1,
                         kameraOlcegi: _kamera.value.getMaxScaleOnAxis(),
                       ),
                     ),
@@ -144,6 +148,9 @@ class _RotaBoyacisi extends CustomPainter {
     required this.hedef,
     required this.yon,
     required this.guven,
+    required this.dikeyGuven,
+    required this.yatayOlcek,
+    required this.dikeyOlcek,
     required this.ilerleme,
     required this.kameraOlcegi,
   });
@@ -153,6 +160,9 @@ class _RotaBoyacisi extends CustomPainter {
   final Nokta? hedef;
   final double? yon;
   final double guven;
+  final double dikeyGuven;
+  final double yatayOlcek;
+  final double dikeyOlcek;
   final double ilerleme;
   final double kameraOlcegi;
   static const _mavi = Color(0xff1767d9);
@@ -174,7 +184,12 @@ class _RotaBoyacisi extends CustomPainter {
     for (var i = 1; i < rota.length; i++) {
       final bas = rota[i - 1];
       final son = rota[i];
-      final uzunluk = noktaMesafesi(bas, son);
+      final uzunluk = noktaMesafesi(
+        bas,
+        son,
+        yatayOlcek: yatayOlcek,
+        dikeyOlcek: dikeyOlcek,
+      );
       if (uzunluk == 0) continue;
       final kesim = Offset.lerp(
         _ofset(bas),
@@ -200,7 +215,14 @@ class _RotaBoyacisi extends CustomPainter {
     }
     if (konum case final konum?) {
       final nokta = _ofset(konum);
-      canvas.drawCircle(nokta, guven, Paint()..color = const Color(0x281767d9));
+      canvas.drawOval(
+        Rect.fromCenter(
+          center: nokta,
+          width: 2 * guven,
+          height: 2 * dikeyGuven,
+        ),
+        Paint()..color = const Color(0x281767d9),
+      );
       canvas.drawCircle(nokta, 11 * birim, Paint()..color = Colors.white);
       canvas.drawCircle(nokta, 8 * birim, Paint()..color = _mavi);
       if (yon case final yon?) {
@@ -226,6 +248,9 @@ class _RotaBoyacisi extends CustomPainter {
       eski.hedef != hedef ||
       eski.yon != yon ||
       eski.guven != guven ||
+      eski.dikeyGuven != dikeyGuven ||
+      eski.yatayOlcek != yatayOlcek ||
+      eski.dikeyOlcek != dikeyOlcek ||
       eski.ilerleme != ilerleme ||
       eski.kameraOlcegi != kameraOlcegi;
 }

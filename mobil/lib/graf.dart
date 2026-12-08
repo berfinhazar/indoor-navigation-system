@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+import 'konum.dart';
+
 typedef Nokta = ({double x, double y});
 typedef Dugum = ({String id, String katId, Nokta konum, String tur});
 typedef Kenar = ({
@@ -18,6 +20,7 @@ typedef Kat = ({
   int genislik,
   int yukseklik,
   double? pikselMetre,
+  double? dikeyPikselMetre,
   bool olcekDogrulandi,
   bool grafHazir,
 });
@@ -83,12 +86,14 @@ class Graf {
     final katlar = <String, Kat>{};
     for (final kat in _kayitlar(veri, 'floors')) {
       final id = kat['id'] as String;
+      final yatay = _olcek(kat['pixels_per_metre']);
       katlar[id] = (
         id: id,
         ad: kat['name'] as String,
         genislik: kat['width'] as int,
         yukseklik: kat['height'] as int,
-        pikselMetre: (kat['pixels_per_metre'] as num?)?.toDouble(),
+        pikselMetre: yatay,
+        dikeyPikselMetre: _olcek(kat['vertical_pixels_per_metre']) ?? yatay,
         olcekDogrulandi: kat['scale_verified'] == true,
         grafHazir: kat['mapping_status'] != 'unmapped',
       );
@@ -110,7 +115,15 @@ class Graf {
       final ilkKat = dugumler[kaynak]?.katId;
       final ayniKat = ilkKat != null && ilkKat == dugumler[hedef]?.katId;
       final olcek = ayniKat ? katlar[ilkKat]?.pikselMetre : null;
-      final agirlik = (kenar['weight'] as num?)?.toDouble();
+      final dikey = ayniKat ? katlar[ilkKat]?.dikeyPikselMetre : null;
+      final agirlik = olcek != null && dikey != null && olcek != dikey
+          ? noktaMesafesi(
+              dugumler[kaynak]!.konum,
+              dugumler[hedef]!.konum,
+              yatayOlcek: olcek,
+              dikeyOlcek: dikey,
+            )
+          : (kenar['weight'] as num?)?.toDouble();
       final piksel = (kenar['length_px'] as num?)?.toDouble();
       kenarlar.add((
         kaynak: kaynak,
@@ -172,6 +185,9 @@ class Graf {
 
 List<Map<String, dynamic>> _kayitlar(Map<String, dynamic> veri, String alan) =>
     (veri[alan] as List? ?? []).cast<Map<String, dynamic>>();
+
+double? _olcek(Object? deger) =>
+    deger is num && deger.isFinite && deger > 0 ? deger.toDouble() : null;
 
 Nokta _nokta(dynamic xy) =>
     (x: (xy[0] as num).toDouble(), y: (xy[1] as num).toDouble());

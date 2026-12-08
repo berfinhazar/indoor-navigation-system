@@ -36,13 +36,18 @@ class KonumMotoru {
   KonumMotoru({
     required RotaParcasi parca,
     required double pikselMetre,
+    double? dikeyPikselMetre,
     required Nokta baslangic,
     double sonrakiMesafe = 0,
     int oncekiAdimSayisi = 0,
   }) : _pikselMetre = pikselMetre,
+       _dikeyPikselMetre = dikeyPikselMetre ?? pikselMetre,
        _sonrakiMesafe = sonrakiMesafe {
     if (!pikselMetre.isFinite || pikselMetre <= 0) {
       throw ArgumentError.value(pikselMetre, 'pikselMetre');
+    }
+    if (!_dikeyPikselMetre.isFinite || _dikeyPikselMetre <= 0) {
+      throw ArgumentError.value(dikeyPikselMetre, 'dikeyPikselMetre');
     }
     if (!sonrakiMesafe.isFinite || sonrakiMesafe < 0) {
       throw ArgumentError.value(sonrakiMesafe, 'sonrakiMesafe');
@@ -50,10 +55,10 @@ class KonumMotoru {
     if (parca.noktalar.isEmpty || !parca.noktalar.every(_gecerliNokta)) {
       throw ArgumentError('Rota parçası sonlu en az bir nokta içermeli.');
     }
-    _ilkNokta = parca.noktalar.first;
+    _ilkNokta = _metreyeCevir(parca.noktalar.first);
     for (var i = 1; i < parca.noktalar.length; i++) {
-      final ilk = parca.noktalar[i - 1];
-      final son = parca.noktalar[i];
+      final ilk = _metreyeCevir(parca.noktalar[i - 1]);
+      final son = _metreyeCevir(parca.noktalar[i]);
       final dx = son.x - ilk.x;
       final dy = son.y - ilk.y;
       final uzunluk = math.sqrt(dx * dx + dy * dy);
@@ -78,6 +83,7 @@ class KonumMotoru {
   static const _adimBasinaBelirsizlik = 0.1;
 
   final double _pikselMetre;
+  final double _dikeyPikselMetre;
   final double _sonrakiMesafe;
   final _kenarlar = <_Kenar>[];
   late final Nokta _ilkNokta;
@@ -94,7 +100,7 @@ class KonumMotoru {
 
   KonumDurumu _konumuKur(Nokta konum, int adimSayisi) {
     if (!_gecerliNokta(konum)) throw ArgumentError.value(konum, 'konum');
-    final esleme = _esle(konum, 0);
+    final esleme = _esle(_metreyeCevir(konum), 0);
     _eslenenKenarYonu = esleme.kenarYonu;
     _adimSayisi = adimSayisi;
     _ardisikSapma = 0;
@@ -111,12 +117,17 @@ class KonumMotoru {
     final mesafe = adimMetre * _pikselMetre;
     // İzdüşümü odometriye geri beslemek ardışık sapmayı gizleyebilir.
     final onceki = _durum.tahminiKonum;
-    final tahmin = adimIlerle(onceki, mesafe, yon);
+    final tahmin = adimIlerle(
+      onceki,
+      mesafe,
+      yon,
+      dikeyPikselMesafe: adimMetre * _dikeyPikselMetre,
+    );
     if (!_gecerliNokta(tahmin))
       throw ArgumentError.value(adimMetre, 'adimMetre');
 
-    final esleme = _esle(tahmin, _durum.ilerleme * _pikselMetre);
-    final sapti = math.sqrt(esleme.uzaklikKaresi) / _pikselMetre > _sapmaEsigi;
+    final esleme = _esle(_metreyeCevir(tahmin), _durum.ilerleme);
+    final sapti = math.sqrt(esleme.uzaklikKaresi) > _sapmaEsigi;
     _ardisikSapma = sapti ? _ardisikSapma + 1 : 0;
     _adimSayisi++;
 
@@ -137,6 +148,9 @@ class KonumMotoru {
         : ((yon - kenarYonu + 180) % 360 - 180).abs();
     return fark <= _yonToleransi ? kenarYonu ?? yon : yon;
   }
+
+  Nokta _metreyeCevir(Nokta piksel) =>
+      (x: piksel.x / _pikselMetre, y: piksel.y / _dikeyPikselMetre);
 
   _Esleme _esle(Nokta konum, double oncekiIlerleme) {
     if (_kenarlar.isEmpty) {
@@ -185,12 +199,14 @@ class KonumMotoru {
   ) {
     return (
       tahminiKonum: tahmin,
-      eslenenKonum: esleme.konum,
-      ilerleme: esleme.ilerleme / _pikselMetre,
-      kalanMesafe:
-          (_parcaUzunlugu - esleme.ilerleme) / _pikselMetre + _sonrakiMesafe,
+      eslenenKonum: (
+        x: esleme.konum.x * _pikselMetre,
+        y: esleme.konum.y * _dikeyPikselMetre,
+      ),
+      ilerleme: esleme.ilerleme,
+      kalanMesafe: (_parcaUzunlugu - esleme.ilerleme) + _sonrakiMesafe,
       planYonu: yon,
-      sapmaMesafesi: math.sqrt(esleme.uzaklikKaresi) / _pikselMetre,
+      sapmaMesafesi: math.sqrt(esleme.uzaklikKaresi),
       sapmaOlayi: sapmaOlayi,
       guvenYaricapi: _qrGuvenYaricapi + _adimSayisi * _adimBasinaBelirsizlik,
     );
