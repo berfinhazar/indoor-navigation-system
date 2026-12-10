@@ -9,3 +9,7 @@ __pycache__/
 # Kişi dizini ve yerel kaynak PDF'ler
 /veriler/yerel/
 /veriler/kaynak_kat_planlari/*.pdf
+
+# Yerel build/MacOS yan ürünleri
+/output/
+/mobil/pubspec.lock

@@ -15,13 +15,23 @@ Mobil rota hesabı, kat planı ve hareket takibi cihaz üzerinde çalışır. Py
 | Bileşen | Durum |
 |---|---|
 | Zemin, 1. ve 2. kat | Örnek koridor ve merdiven ağı üzerinden pilot rota oluşturulabilir. Ölçek ve fiziksel geçişler saha onayı bekliyor. |
-| 3. kat | Plan görüntülenebilir ve manuel olarak etiketlenebilir. Kayıtlar [3. kat etiket dosyasında](veriler/pilot/etiketler_kat_3.json) bulunur. Katın rota ağı, ölçeği ve geçiş bağlantıları hazırlanıyor. |
+| 3. kat | Saha etiketleri pilota birleştirildi: 45 oda hedefi, kapı ve koridor ağı, 18,1 px/m ölçek ve 2. kattan merdiven bağlantısı. Ölçek ve geçiş saha ölçümüyle doğrulanmadı. Kayıtlar [3. kat etiket dosyasında](veriler/pilot/etiketler_kat_3.json) bulunur. |
 | iPhone uygulaması | İmzalı iOS derlemesi iPhone 13’e kurulup açıldı. Konum eşleme, sapma ve kat geçişi sentetik adımlarla denetlendi. |
 | Ses ve saha günlüğü | Apple Speech ve Türkçe sistem sesi için iOS köprüsü eklendi. Çevrimdışı tanıma kalitesi, gerçek yürüyüş ve iPhone’da CSV kaydetme saha doğrulaması bekliyor. |
 
 Manuel etiketlerden aday graf üretimi ve hibrit birleştirme sentetik verilerle denetlendi. Fiziksel ölçek kalibrasyonu ve QR gerektirmeyen başlangıç konumlandırması geliştirme planının sonraki çalışmalarındadır. Pilot rotalar araştırma amaçlıdır ve uygulamada saha onayı beklediği belirtilir.
 
-**Kat geçişi kaydı.** Kullanıcı doğrulaması: zemin→2. kat yürüyerek. Bildirim tarihi: 26 Kasım 2026. Eski merdiven düğümleri `h_kanadi_merdiveni` grubunda kayıtlıdır. 2↔3 geçişi kapalıdır. 3. kat için aynı grup ve türde bir merdiven etiketi işlenirse aday bağlantı 8 m tahmini maliyetle eklenir. Eşleştirme [bağlantı kaydına](veriler/pilot/baglanti_esleme.json) dayanır.
+**Kat geçişi kaydı.** Kullanıcı doğrulaması: zemin→2. kat yürüyerek. Bildirim tarihi: 26 Kasım 2026. Eski merdiven düğümleri `h_kanadi_merdiveni` grubunda kayıtlıdır. 2↔3 geçişi `kat_3:stairs_oda_53` düğümüyle aday bağlantı olarak açıldı (8 m tahmini); saha ölçümü bekliyor. Eşleştirme [bağlantı kaydına](veriler/pilot/baglanti_esleme.json) dayanır.
+
+## 3. kat etiketlerini birleştirme
+
+Kat 3 saha etiketleri pilot modele `betikler/kat3_etiketlerini_birlestir.py` ile eklenir:
+
+```sh
+python3 betikler/kat3_etiketlerini_birlestir.py
+```
+
+Betik `veriler/yerel/ek_bina_kat_3_saha.json` dosyasını okur; kaynak dizin sürüm kontrolü dışındadır. `mobil/hazirla.sh` varsayılan akışta bu birleştirmeyi mobil varlığa da uygular.
 
 ## Yerel pilotu çalıştırma
 

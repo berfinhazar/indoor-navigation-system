@@ -1,1391 +1,5102 @@
 {
-  "schema_version": 2,
-  "building": "Mühendislik Ek Binası",
-  "demo_mode": true,
-  "floors": [
-    {
-      "id": "zemin_kat",
-      "name": "Zemin",
-      "width": 3400,
-      "height": 2452,
-      "pixels_per_metre": 20,
-      "image_url": "/api/pilot/image/zemin_kat",
-      "scale_verified": false
-    },
-    {
-      "id": "kat_1",
-      "name": "1. kat",
-      "width": 3400,
-      "height": 2250,
-      "pixels_per_metre": 20,
-      "image_url": "/api/pilot/image/kat_1",
-      "scale_verified": false
-    },
-    {
-      "id": "kat_2",
-      "name": "2. kat",
-      "width": 3400,
-      "height": 2329,
-      "pixels_per_metre": 20,
-      "image_url": "/api/pilot/image/kat_2",
-      "scale_verified": false
-    },
-    {
-      "id": "kat_3",
-      "name": "3. kat",
-      "width": 3400,
-      "height": 2405,
-      "pixels_per_metre": null,
-      "image_url": "/api/pilot/image/kat_3",
-      "scale_verified": false,
-      "mapping_status": "unmapped"
-    }
-  ],
-  "nodes": [
-    {
-      "id": "zemin_kat:referans",
-      "floor_id": "zemin_kat",
-      "xy": [
-        1864,
-        1289
-      ],
-      "kind": "anchor"
-    },
-    {
-      "id": "zemin_kat:kavsak",
-      "floor_id": "zemin_kat",
-      "xy": [
-        1944,
-        1289
-      ],
-      "kind": "junction"
-    },
-    {
-      "id": "zemin_kat:merdiven",
-      "floor_id": "zemin_kat",
-      "xy": [
-        1944,
-        1196
-      ],
-      "kind": "stairs"
-    },
-    {
-      "id": "zemin_kat:bati",
-      "floor_id": "zemin_kat",
-      "xy": [
-        1243,
-        1289
-      ],
-      "kind": "corridor"
-    },
-    {
-      "id": "kat_1:merdiven",
-      "floor_id": "kat_1",
-      "xy": [
-        2018,
-        1119
-      ],
-      "kind": "stairs"
-    },
-    {
-      "id": "kat_1:kavsak",
-      "floor_id": "kat_1",
-      "xy": [
-        2018,
-        1372
-      ],
-      "kind": "junction"
-    },
-    {
-      "id": "kat_1:dogu",
-      "floor_id": "kat_1",
-      "xy": [
-        2096,
-        1372
-      ],
-      "kind": "junction"
-    },
-    {
-      "id": "kat_1:hedef",
-      "floor_id": "kat_1",
-      "xy": [
-        2093,
-        1515
-      ],
-      "kind": "corridor"
-    },
-    {
-      "id": "kat_2:merdiven",
-      "floor_id": "kat_2",
-      "xy": [
-        2015,
-        1175
-      ],
-      "kind": "stairs"
-    },
-    {
-      "id": "kat_2:kavsak",
-      "floor_id": "kat_2",
-      "xy": [
-        2015,
-        1440
-      ],
-      "kind": "junction"
-    },
-    {
-      "id": "kat_2:dogu",
-      "floor_id": "kat_2",
-      "xy": [
-        2102,
-        1440
-      ],
-      "kind": "corridor"
-    },
-    {
-      "id": "kat_2:hedef",
-      "floor_id": "kat_2",
-      "xy": [
-        2099,
-        1567
-      ],
-      "kind": "corridor"
-    },
-    {
-      "id": "kat_1:g_6101_kavsak",
-      "floor_id": "kat_1",
-      "xy": [
-        2100,
-        1481
-      ],
-      "kind": "junction"
-    },
-    {
-      "id": "kat_1:g_6101_kapi",
-      "floor_id": "kat_1",
-      "xy": [
-        2202,
-        1481
-      ],
-      "kind": "door"
-    },
-    {
-      "id": "kat_2:h_7210_alt",
-      "floor_id": "kat_2",
-      "xy": [
-        2002,
-        1175
-      ],
-      "kind": "corridor"
-    },
-    {
-      "id": "kat_2:h_7210_kavsak",
-      "floor_id": "kat_2",
-      "xy": [
-        2002,
-        783
-      ],
-      "kind": "junction"
-    },
-    {
-      "id": "kat_2:h_7210_kapi",
-      "floor_id": "kat_2",
-      "xy": [
-        1986,
-        783
-      ],
-      "kind": "door"
-    }
-  ],
-  "edges": [
-    {
-      "source": "zemin_kat:bati",
-      "target": "zemin_kat:referans",
-      "weight": 31.05,
-      "kind": "corridor",
-      "status": "pilot_candidate"
-    },
-    {
-      "source": "zemin_kat:referans",
-      "target": "zemin_kat:kavsak",
-      "weight": 4.0,
-      "kind": "corridor",
-      "status": "pilot_candidate"
-    },
-    {
-      "source": "zemin_kat:kavsak",
-      "target": "zemin_kat:merdiven",
-      "weight": 4.65,
-      "kind": "corridor",
-      "status": "pilot_candidate"
-    },
-    {
-      "source": "kat_1:merdiven",
-      "target": "kat_1:kavsak",
-      "weight": 12.65,
-      "kind": "corridor",
-      "status": "pilot_candidate"
-    },
-    {
-      "source": "kat_1:kavsak",
-      "target": "kat_1:dogu",
-      "weight": 3.9,
-      "kind": "corridor",
-      "status": "pilot_candidate"
-    },
-    {
-      "source": "kat_1:dogu",
-      "target": "kat_1:hedef",
-      "weight": 7.15,
-      "kind": "corridor",
-      "status": "pilot_candidate"
-    },
-    {
-      "source": "kat_2:merdiven",
-      "target": "kat_2:kavsak",
-      "weight": 13.25,
-      "kind": "corridor",
-      "status": "pilot_candidate"
-    },
-    {
-      "source": "kat_2:kavsak",
-      "target": "kat_2:dogu",
-      "weight": 4.35,
-      "kind": "corridor",
-      "status": "pilot_candidate"
-    },
-    {
-      "source": "kat_2:dogu",
-      "target": "kat_2:hedef",
-      "weight": 6.35,
-      "kind": "corridor",
-      "status": "pilot_candidate"
-    },
-    {
-      "source": "zemin_kat:merdiven",
-      "target": "kat_1:merdiven",
-      "weight": 8,
-      "kind": "stairs",
-      "status": "pilot_candidate"
-    },
-    {
-      "source": "kat_1:merdiven",
-      "target": "kat_2:merdiven",
-      "weight": 8,
-      "kind": "stairs",
-      "status": "pilot_candidate"
-    },
-    {
-      "source": "kat_1:dogu",
-      "target": "kat_1:g_6101_kavsak",
-      "weight": 5.45,
-      "kind": "corridor",
-      "status": "pilot_candidate"
-    },
-    {
-      "source": "kat_1:g_6101_kavsak",
-      "target": "kat_1:g_6101_kapi",
-      "weight": 5.1,
-      "kind": "corridor",
-      "status": "pilot_candidate"
-    },
-    {
-      "source": "kat_2:merdiven",
-      "target": "kat_2:h_7210_alt",
-      "weight": 0.65,
-      "kind": "corridor",
-      "status": "pilot_candidate"
-    },
-    {
-      "source": "kat_2:h_7210_alt",
-      "target": "kat_2:h_7210_kavsak",
-      "weight": 19.6,
-      "kind": "corridor",
-      "status": "pilot_candidate"
-    },
-    {
-      "source": "kat_2:h_7210_kavsak",
-      "target": "kat_2:h_7210_kapi",
-      "weight": 0.8,
-      "kind": "corridor",
-      "status": "pilot_candidate"
-    }
-  ],
-  "anchors": [
-    {
-      "id": "zemin_demo",
-      "name": "Zemin · plan referansı",
-      "node_id": "zemin_kat:referans",
-      "heading_deg": 90
-    },
-    {
-      "id": "kat_1_demo",
-      "name": "1. kat · sahanlık adayı",
-      "node_id": "kat_1:merdiven",
-      "heading_deg": 180
-    },
-    {
-      "id": "kat_2_demo",
-      "name": "2. kat · sahanlık adayı",
-      "node_id": "kat_2:merdiven",
-      "heading_deg": 180
-    }
-  ],
-  "targets": [
-    {
-      "id": "zemin_bati",
-      "name": "Zemin · Batı koridoru (örnek)",
-      "node_id": "zemin_kat:bati"
-    },
-    {
-      "id": "kat_1_hedef",
-      "name": "1. kat · Doğu koridoru (örnek)",
-      "node_id": "kat_1:hedef"
-    },
-    {
-      "id": "kat_2_hedef",
-      "name": "2. kat · Doğu koridoru (örnek)",
-      "node_id": "kat_2:hedef"
-    },
-    {
-      "id": "oda_g_6101",
-      "name": "G-6101 · 1. kat",
-      "room_number": "G-6101",
-      "node_id": "kat_1:g_6101_kapi",
-      "room_xy": [
-        2221,
-        1545
-      ],
-      "aliases": [
-        "G 6101"
-      ],
-      "routable": true
-    },
-    {
-      "id": "oda_h_7210",
-      "name": "H-7210 · 2. kat",
-      "room_number": "H-7210",
-      "node_id": "kat_2:h_7210_kapi",
-      "room_xy": [
-        1899,
-        829
-      ],
-      "aliases": [
-        "H 7210"
-      ],
-      "routable": true
-    }
-  ],
-  "default_anchor": "zemin_demo",
-  "default_target": "kat_1_hedef",
-  "rooms": [
-    {
-      "id": "oda_g_6102",
-      "name": "G-6102 · 1. kat",
-      "room_number": "G-6102",
-      "floor_id": "kat_1",
-      "xy": [
-        2278,
-        1545
-      ],
-      "aliases": [],
-      "routable": false
-    },
-    {
-      "id": "oda_g_6103",
-      "name": "G-6103 · 1. kat",
-      "room_number": "G-6103",
-      "floor_id": "kat_1",
-      "xy": [
-        2339,
-        1545
-      ],
-      "aliases": [],
-      "routable": false
-    },
-    {
-      "id": "oda_g_6104",
-      "name": "G-6104 · 1. kat",
-      "room_number": "G-6104",
-      "floor_id": "kat_1",
-      "xy": [
-        2406,
-        1545
-      ],
-      "aliases": [],
-      "routable": false
-    },
-    {
-      "id": "oda_g_6105",
-      "name": "G-6105 · 1. kat",
-      "room_number": "G-6105",
-      "floor_id": "kat_1",
-      "xy": [
-        2459,
-        1545
-      ],
-      "aliases": [],
-      "routable": false
-    },
-    {
-      "id": "oda_g_6106",
-      "name": "G-6106 · 1. kat",
-      "room_number": "G-6106",
-      "floor_id": "kat_1",
-      "xy": [
-        2529,
-        1545
-      ],
-      "aliases": [],
-      "routable": false
-    },
-    {
-      "id": "oda_g_6122",
-      "name": "G-6122 · 1. kat",
-      "room_number": "G-6122",
-      "floor_id": "kat_1",
-      "xy": [
-        1521,
-        1453
-      ],
-      "aliases": [],
-      "routable": false
-    },
-    {
-      "id": "oda_h_7110",
-      "name": "H-7110 · 1. kat",
-      "room_number": "H-7110",
-      "floor_id": "kat_1",
-      "xy": [
-        1899,
-        578
-      ],
-      "aliases": [],
-      "routable": false
-    },
-    {
-      "id": "oda_h_7112",
-      "name": "H-7112 · 1. kat",
-      "room_number": "H-7112",
-      "floor_id": "kat_1",
-      "xy": [
-        1893,
-        954
-      ],
-      "aliases": [],
-      "routable": false
-    },
-    {
-      "id": "oda_h_7113",
-      "name": "H-7113 · 1. kat",
-      "room_number": "H-7113",
-      "floor_id": "kat_1",
-      "xy": [
-        1899,
-        1092
-      ],
-      "aliases": [],
-      "routable": false
-    },
-    {
-      "id": "oda_m_9202",
-      "name": "M-9202 · 2. kat",
-      "room_number": "M-9202",
-      "floor_id": "kat_2",
-      "xy": [
-        1475,
-        1551
-      ],
-      "aliases": [],
-      "routable": false
-    },
-    {
-      "id": "oda_m_9201",
-      "name": "M-9201 · 2. kat",
-      "room_number": "M-9201",
-      "floor_id": "kat_2",
-      "xy": [
-        1837,
-        1548
-      ],
-      "aliases": [],
-      "routable": false
-    },
-    {
-      "id": "oda_h_7201",
-      "name": "H-7201 · 2. kat",
-      "room_number": "H-7201",
-      "floor_id": "kat_2",
-      "xy": [
-        2235,
-        1138
-      ],
-      "aliases": [],
-      "routable": false
-    },
-    {
-      "id": "oda_h_7202",
-      "name": "H-7202 · 2. kat",
-      "room_number": "H-7202",
-      "floor_id": "kat_2",
-      "xy": [
-        2235,
-        991
-      ],
-      "aliases": [],
-      "routable": false
-    },
-    {
-      "id": "oda_h_7203",
-      "name": "H-7203 · 2. kat",
-      "room_number": "H-7203",
-      "floor_id": "kat_2",
-      "xy": [
-        2235,
-        829
-      ],
-      "aliases": [],
-      "routable": false
-    },
-    {
-      "id": "oda_h_7204",
-      "name": "H-7204 · 2. kat",
-      "room_number": "H-7204",
-      "floor_id": "kat_2",
-      "xy": [
-        2235,
-        613
-      ],
-      "aliases": [],
-      "routable": false
-    },
-    {
-      "id": "oda_h_7205",
-      "name": "H-7205 · 2. kat",
-      "room_number": "H-7205",
-      "floor_id": "kat_2",
-      "xy": [
-        2235,
-        475
-      ],
-      "aliases": [],
-      "routable": false
-    },
-    {
-      "id": "oda_h_7206",
-      "name": "H-7206 · 2. kat",
-      "room_number": "H-7206",
-      "floor_id": "kat_2",
-      "xy": [
-        2235,
-        412
-      ],
-      "aliases": [],
-      "routable": false
-    },
-    {
-      "id": "oda_h_7207",
-      "name": "H-7207 · 2. kat",
-      "room_number": "H-7207",
-      "floor_id": "kat_2",
-      "xy": [
-        1902,
-        415
-      ],
-      "aliases": [],
-      "routable": false
-    },
-    {
-      "id": "oda_h_7208",
-      "name": "H-7208 · 2. kat",
-      "room_number": "H-7208",
-      "floor_id": "kat_2",
-      "xy": [
-        1902,
-        476
-      ],
-      "aliases": [],
-      "routable": false
-    },
-    {
-      "id": "oda_h_7209",
-      "name": "H-7209 · 2. kat",
-      "room_number": "H-7209",
-      "floor_id": "kat_2",
-      "xy": [
-        1902,
-        626
-      ],
-      "aliases": [],
-      "routable": false
-    },
-    {
-      "id": "oda_h_7211",
-      "name": "H-7211 · 2. kat",
-      "room_number": "H-7211",
-      "floor_id": "kat_2",
-      "xy": [
-        1902,
-        990
-      ],
-      "aliases": [],
-      "routable": false
-    },
-    {
-      "id": "oda_h_7212",
-      "name": "H-7212 · 2. kat",
-      "room_number": "H-7212",
-      "floor_id": "kat_2",
-      "xy": [
-        1902,
-        1143
-      ],
-      "aliases": [],
-      "routable": false
-    },
-    {
-      "id": "oda_h_7101",
-      "name": "H-7101 · 1. kat",
-      "room_number": "H-7101",
-      "floor_id": "kat_1",
-      "xy": [
-        2238,
-        1133
-      ],
-      "aliases": [],
-      "routable": false
-    },
-    {
-      "id": "oda_h_7102",
-      "name": "H-7102 · 1. kat",
-      "room_number": "H-7102",
-      "floor_id": "kat_1",
-      "xy": [
-        2235,
-        950
-      ],
-      "aliases": [],
-      "routable": false
-    },
-    {
-      "id": "oda_h_7103",
-      "name": "H-7103 · 1. kat",
-      "room_number": "H-7103",
-      "floor_id": "kat_1",
-      "xy": [
-        2235,
-        802
-      ],
-      "aliases": [],
-      "routable": false
-    },
-    {
-      "id": "oda_h_7104",
-      "name": "H-7104 · 1. kat",
-      "room_number": "H-7104",
-      "floor_id": "kat_1",
-      "xy": [
-        2231,
-        630
-      ],
-      "aliases": [],
-      "routable": false
-    },
-    {
-      "id": "oda_h_7105",
-      "name": "H-7105 · 1. kat",
-      "room_number": "H-7105",
-      "floor_id": "kat_1",
-      "xy": [
-        2234,
-        446
-      ],
-      "aliases": [],
-      "routable": false
-    },
-    {
-      "id": "oda_h_7106",
-      "name": "H-7106 · 1. kat",
-      "room_number": "H-7106",
-      "floor_id": "kat_1",
-      "xy": [
-        2232,
-        387
-      ],
-      "aliases": [],
-      "routable": false
-    },
-    {
-      "id": "oda_h_7108",
-      "name": "H-7108 · 1. kat",
-      "room_number": "H-7108",
-      "floor_id": "kat_1",
-      "xy": [
-        1903,
-        393
-      ],
-      "aliases": [],
-      "routable": false
-    },
-    {
-      "id": "oda_h_7109",
-      "name": "H-7109 · 1. kat",
-      "room_number": "H-7109",
-      "floor_id": "kat_1",
-      "xy": [
-        1903,
-        452
-      ],
-      "aliases": [],
-      "routable": false
-    },
-    {
-      "id": "oda_h_7111",
-      "name": "H-7111 · 1. kat",
-      "room_number": "H-7111",
-      "floor_id": "kat_1",
-      "xy": [
-        1899,
-        803
-      ],
-      "aliases": [],
-      "routable": false
-    },
-    {
-      "id": "oda_h_7001",
-      "name": "H-7001 · Zemin",
-      "room_number": "H-7001",
-      "floor_id": "zemin_kat",
-      "xy": [
-        2121,
-        1148
-      ],
-      "aliases": [],
-      "routable": false
-    },
-    {
-      "id": "oda_h_7002",
-      "name": "H-7002 · Zemin",
-      "room_number": "H-7002",
-      "floor_id": "zemin_kat",
-      "xy": [
-        2120,
-        990
-      ],
-      "aliases": [],
-      "routable": false
-    },
-    {
-      "id": "oda_h_7003",
-      "name": "H-7003 · Zemin",
-      "room_number": "H-7003",
-      "floor_id": "zemin_kat",
-      "xy": [
-        2120,
-        852
-      ],
-      "aliases": [],
-      "routable": false
-    },
-    {
-      "id": "oda_h_7004",
-      "name": "H-7004 · Zemin",
-      "room_number": "H-7004",
-      "floor_id": "zemin_kat",
-      "xy": [
-        2120,
-        664
-      ],
-      "aliases": [],
-      "routable": false
-    },
-    {
-      "id": "oda_h_7005",
-      "name": "H-7005 · Zemin",
-      "room_number": "H-7005",
-      "floor_id": "zemin_kat",
-      "xy": [
-        2121,
-        544
-      ],
-      "aliases": [],
-      "routable": false
-    },
-    {
-      "id": "oda_h_7006",
-      "name": "H-7006 · Zemin",
-      "room_number": "H-7006",
-      "floor_id": "zemin_kat",
-      "xy": [
-        2120,
-        489
-      ],
-      "aliases": [],
-      "routable": false
-    },
-    {
-      "id": "oda_h_7007",
-      "name": "H-7007 · Zemin",
-      "room_number": "H-7007",
-      "floor_id": "zemin_kat",
-      "xy": [
-        1842,
-        491
-      ],
-      "aliases": [],
-      "routable": false
-    },
-    {
-      "id": "oda_h_7008",
-      "name": "H-7008 · Zemin",
-      "room_number": "H-7008",
-      "floor_id": "zemin_kat",
-      "xy": [
-        1842,
-        546
-      ],
-      "aliases": [],
-      "routable": false
-    },
-    {
-      "id": "oda_h_7009",
-      "name": "H-7009 · Zemin",
-      "room_number": "H-7009",
-      "floor_id": "zemin_kat",
-      "xy": [
-        1842,
-        674
-      ],
-      "aliases": [],
-      "routable": false
-    },
-    {
-      "id": "oda_h_7010",
-      "name": "H-7010 · Zemin",
-      "room_number": "H-7010",
-      "floor_id": "zemin_kat",
-      "xy": [
-        1842,
-        853
-      ],
-      "aliases": [],
-      "routable": false
-    },
-    {
-      "id": "oda_h_7011",
-      "name": "H-7011 · Zemin",
-      "room_number": "H-7011",
-      "floor_id": "zemin_kat",
-      "xy": [
-        1842,
-        991
-      ],
-      "aliases": [],
-      "routable": false
-    },
-    {
-      "id": "oda_h_7012",
-      "name": "H-7012 · Zemin",
-      "room_number": "H-7012",
-      "floor_id": "zemin_kat",
-      "xy": [
-        1842,
-        1125
-      ],
-      "aliases": [],
-      "routable": false
-    },
-    {
-      "id": "oda_k_8101",
-      "name": "K-8101 · 1. kat",
-      "room_number": "K-8101",
-      "floor_id": "kat_1",
-      "xy": [
-        1367,
-        1024
-      ],
-      "aliases": [],
-      "routable": false
-    },
-    {
-      "id": "oda_k_8102",
-      "name": "K-8102 · 1. kat",
-      "room_number": "K-8102",
-      "floor_id": "kat_1",
-      "xy": [
-        1367,
-        871
-      ],
-      "aliases": [],
-      "routable": false
-    },
-    {
-      "id": "oda_k_8103",
-      "name": "K-8103 · 1. kat",
-      "room_number": "K-8103",
-      "floor_id": "kat_1",
-      "xy": [
-        1363,
-        685
-      ],
-      "aliases": [],
-      "routable": false
-    },
-    {
-      "id": "oda_k_8104",
-      "name": "K-8104 · 1. kat",
-      "room_number": "K-8104",
-      "floor_id": "kat_1",
-      "xy": [
-        1360,
-        540
-      ],
-      "aliases": [],
-      "routable": false
-    },
-    {
-      "id": "oda_k_8105",
-      "name": "K-8105 · 1. kat",
-      "room_number": "K-8105",
-      "floor_id": "kat_1",
-      "xy": [
-        1357,
-        425
-      ],
-      "aliases": [],
-      "routable": false
-    },
-    {
-      "id": "oda_k_8106",
-      "name": "K-8106 · 1. kat",
-      "room_number": "K-8106",
-      "floor_id": "kat_1",
-      "xy": [
-        1021,
-        420
-      ],
-      "aliases": [],
-      "routable": false
-    },
-    {
-      "id": "oda_k_8107",
-      "name": "K-8107 · 1. kat",
-      "room_number": "K-8107",
-      "floor_id": "kat_1",
-      "xy": [
-        1025,
-        546
-      ],
-      "aliases": [],
-      "routable": false
-    },
-    {
-      "id": "oda_k_8108",
-      "name": "K-8108 · 1. kat",
-      "room_number": "K-8108",
-      "floor_id": "kat_1",
-      "xy": [
-        1023,
-        690
-      ],
-      "aliases": [],
-      "routable": false
-    },
-    {
-      "id": "oda_k_8109",
-      "name": "K-8109 · 1. kat",
-      "room_number": "K-8109",
-      "floor_id": "kat_1",
-      "xy": [
-        1025,
-        877
-      ],
-      "aliases": [],
-      "routable": false
-    },
-    {
-      "id": "oda_k_8110",
-      "name": "K-8110 · 1. kat",
-      "room_number": "K-8110",
-      "floor_id": "kat_1",
-      "xy": [
-        1028,
-        1063
-      ],
-      "aliases": [],
-      "routable": false
-    },
-    {
-      "id": "oda_k_8111",
-      "name": "K-8111 · 1. kat",
-      "room_number": "K-8111",
-      "floor_id": "kat_1",
-      "xy": [
-        1032,
-        1241
-      ],
-      "aliases": [],
-      "routable": false
-    },
-    {
-      "id": "oda_k_8201",
-      "name": "K-8201 · 2. kat",
-      "room_number": "K-8201",
-      "floor_id": "kat_2",
-      "xy": [
-        1353,
-        1106
-      ],
-      "aliases": [],
-      "routable": false
-    },
-    {
-      "id": "oda_k_8202",
-      "name": "K-8202 · 2. kat",
-      "room_number": "K-8202",
-      "floor_id": "kat_2",
-      "xy": [
-        1351,
-        912
-      ],
-      "aliases": [],
-      "routable": false
-    },
-    {
-      "id": "oda_k_8203",
-      "name": "K-8203 · 2. kat",
-      "room_number": "K-8203",
-      "floor_id": "kat_2",
-      "xy": [
-        1350,
-        715
-      ],
-      "aliases": [],
-      "routable": false
-    },
-    {
-      "id": "oda_k_8204",
-      "name": "K-8204 · 2. kat",
-      "room_number": "K-8204",
-      "floor_id": "kat_2",
-      "xy": [
-        1350,
-        563
-      ],
-      "aliases": [],
-      "routable": false
-    },
-    {
-      "id": "oda_k_8205",
-      "name": "K-8205 · 2. kat",
-      "room_number": "K-8205",
-      "floor_id": "kat_2",
-      "xy": [
-        1346,
-        437
-      ],
-      "aliases": [],
-      "routable": false
-    },
-    {
-      "id": "oda_k_8206",
-      "name": "K-8206 · 2. kat",
-      "room_number": "K-8206",
-      "floor_id": "kat_2",
-      "xy": [
-        1007,
-        435
-      ],
-      "aliases": [],
-      "routable": false
-    },
-    {
-      "id": "oda_k_8207",
-      "name": "K-8207 · 2. kat",
-      "room_number": "K-8207",
-      "floor_id": "kat_2",
-      "xy": [
-        1006,
-        562
-      ],
-      "aliases": [],
-      "routable": false
-    },
-    {
-      "id": "oda_k_8208",
-      "name": "K-8208 · 2. kat",
-      "room_number": "K-8208",
-      "floor_id": "kat_2",
-      "xy": [
-        1009,
-        712
-      ],
-      "aliases": [],
-      "routable": false
-    },
-    {
-      "id": "oda_k_8209",
-      "name": "K-8209 · 2. kat",
-      "room_number": "K-8209",
-      "floor_id": "kat_2",
-      "xy": [
-        1011,
-        885
-      ],
-      "aliases": [],
-      "routable": false
-    },
-    {
-      "id": "oda_k_8210",
-      "name": "K-8210 · 2. kat",
-      "room_number": "K-8210",
-      "floor_id": "kat_2",
-      "xy": [
-        1013,
-        1071
-      ],
-      "aliases": [],
-      "routable": false
-    },
-    {
-      "id": "oda_k_8211",
-      "name": "K-8211 · 2. kat",
-      "room_number": "K-8211",
-      "floor_id": "kat_2",
-      "xy": [
-        1014,
-        1282
-      ],
-      "aliases": [],
-      "routable": false
-    },
-    {
-      "id": "oda_k_8001",
-      "name": "K-8001 · Zemin",
-      "room_number": "K-8001",
-      "floor_id": "zemin_kat",
-      "xy": [
-        1390,
-        1094
-      ],
-      "aliases": [],
-      "routable": false
-    },
-    {
-      "id": "oda_k_8002",
-      "name": "K-8002 · Zemin",
-      "room_number": "K-8002",
-      "floor_id": "zemin_kat",
-      "xy": [
-        1388,
-        1041
-      ],
-      "aliases": [],
-      "routable": false
-    },
-    {
-      "id": "oda_k_8003",
-      "name": "K-8003 · Zemin",
-      "room_number": "K-8003",
-      "floor_id": "zemin_kat",
-      "xy": [
-        1386,
-        921
-      ],
-      "aliases": [],
-      "routable": false
-    },
-    {
-      "id": "oda_k_8004",
-      "name": "K-8004 · Zemin",
-      "room_number": "K-8004",
-      "floor_id": "zemin_kat",
-      "xy": [
-        1385,
-        754
-      ],
-      "aliases": [],
-      "routable": false
-    },
-    {
-      "id": "oda_k_8005",
-      "name": "K-8005 · Zemin",
-      "room_number": "K-8005",
-      "floor_id": "zemin_kat",
-      "xy": [
-        1381,
-        654
-      ],
-      "aliases": [],
-      "routable": false
-    },
-    {
-      "id": "oda_k_8006",
-      "name": "K-8006 · Zemin",
-      "room_number": "K-8006",
-      "floor_id": "zemin_kat",
-      "xy": [
-        1381,
-        598
-      ],
-      "aliases": [],
-      "routable": false
-    },
-    {
-      "id": "oda_k_8007",
-      "name": "K-8007 · Zemin",
-      "room_number": "K-8007",
-      "floor_id": "zemin_kat",
-      "xy": [
-        1382,
-        542
-      ],
-      "aliases": [],
-      "routable": false
-    },
-    {
-      "id": "oda_k_8008",
-      "name": "K-8008 · Zemin",
-      "room_number": "K-8008",
-      "floor_id": "zemin_kat",
-      "xy": [
-        1381,
-        486
-      ],
-      "aliases": [],
-      "routable": false
-    },
-    {
-      "id": "oda_k_8009",
-      "name": "K-8009 · Zemin",
-      "room_number": "K-8009",
-      "floor_id": "zemin_kat",
-      "xy": [
-        1101,
-        484
-      ],
-      "aliases": [],
-      "routable": false
-    },
-    {
-      "id": "oda_k_8010",
-      "name": "K-8010 · Zemin",
-      "room_number": "K-8010",
-      "floor_id": "zemin_kat",
-      "xy": [
-        1100,
-        538
-      ],
-      "aliases": [],
-      "routable": false
-    },
-    {
-      "id": "oda_k_8011",
-      "name": "K-8011 · Zemin",
-      "room_number": "K-8011",
-      "floor_id": "zemin_kat",
-      "xy": [
-        1102,
-        595
-      ],
-      "aliases": [],
-      "routable": false
-    },
-    {
-      "id": "oda_k_8012",
-      "name": "K-8012 · Zemin",
-      "room_number": "K-8012",
-      "floor_id": "zemin_kat",
-      "xy": [
-        1105,
-        652
-      ],
-      "aliases": [],
-      "routable": false
-    },
-    {
-      "id": "oda_k_8013",
-      "name": "K-8013 · Zemin",
-      "room_number": "K-8013",
-      "floor_id": "zemin_kat",
-      "xy": [
-        1104,
-        753
-      ],
-      "aliases": [],
-      "routable": false
-    },
-    {
-      "id": "oda_k_8014",
-      "name": "K-8014 · Zemin",
-      "room_number": "K-8014",
-      "floor_id": "zemin_kat",
-      "xy": [
-        1104,
-        919
-      ],
-      "aliases": [],
-      "routable": false
-    },
-    {
-      "id": "oda_k_8015",
-      "name": "K-8015 · Zemin",
-      "room_number": "K-8015",
-      "floor_id": "zemin_kat",
-      "xy": [
-        1104,
-        1088
-      ],
-      "aliases": [],
-      "routable": false
-    },
-    {
-      "id": "oda_k_8016",
-      "name": "K-8016 · Zemin",
-      "room_number": "K-8016",
-      "floor_id": "zemin_kat",
-      "xy": [
-        1107,
-        1203
-      ],
-      "aliases": [],
-      "routable": false
-    },
-    {
-      "id": "oda_k_8017",
-      "name": "K-8017 · Zemin",
-      "room_number": "K-8017",
-      "floor_id": "zemin_kat",
-      "xy": [
-        1107,
-        1265
-      ],
-      "aliases": [],
-      "routable": false
-    },
-    {
-      "id": "oda_k_8018",
-      "name": "K-8018 · Zemin",
-      "room_number": "K-8018",
-      "floor_id": "zemin_kat",
-      "xy": [
-        1108,
-        1325
-      ],
-      "aliases": [],
-      "routable": false
-    }
-  ],
-  "north_offset_deg": 0,
-  "floor_connections": [
-    {
-      "source": "zemin_kat:merdiven",
-      "target": "kat_1:merdiven",
-      "kind": "stairs"
-    },
-    {
-      "source": "kat_1:merdiven",
-      "target": "kat_2:merdiven",
-      "kind": "stairs"
-    }
-  ]
+ "schema_version": 3,
+ "building": "Mühendislik Ek Binası",
+ "demo_mode": true,
+ "floors": [
+  {
+   "id": "zemin_kat",
+   "name": "Zemin",
+   "width": 3400,
+   "height": 2452,
+   "pixels_per_metre": 20,
+   "image_url": "/api/pilot/image/zemin_kat",
+   "scale_verified": false
+  },
+  {
+   "id": "kat_1",
+   "name": "1. kat",
+   "width": 3400,
+   "height": 2250,
+   "pixels_per_metre": 20,
+   "image_url": "/api/pilot/image/kat_1",
+   "scale_verified": false
+  },
+  {
+   "id": "kat_2",
+   "name": "2. kat",
+   "width": 3400,
+   "height": 2329,
+   "pixels_per_metre": 20,
+   "image_url": "/api/pilot/image/kat_2",
+   "scale_verified": false
+  },
+  {
+   "id": "kat_3",
+   "name": "3. kat",
+   "width": 3400,
+   "height": 2405,
+   "pixels_per_metre": 18.1,
+   "image_url": "/api/pilot/image/kat_3",
+   "scale_verified": false,
+   "mapping_status": "candidate",
+   "vertical_pixels_per_metre": 30.9
+  }
+ ],
+ "nodes": [
+  {
+   "id": "zemin_kat:referans",
+   "floor_id": "zemin_kat",
+   "xy": [
+    1864,
+    1289
+   ],
+   "kind": "anchor"
+  },
+  {
+   "id": "zemin_kat:kavsak",
+   "floor_id": "zemin_kat",
+   "xy": [
+    1944,
+    1289
+   ],
+   "kind": "junction"
+  },
+  {
+   "id": "zemin_kat:merdiven",
+   "floor_id": "zemin_kat",
+   "xy": [
+    1944,
+    1196
+   ],
+   "kind": "stairs"
+  },
+  {
+   "id": "zemin_kat:bati",
+   "floor_id": "zemin_kat",
+   "xy": [
+    1243,
+    1289
+   ],
+   "kind": "corridor"
+  },
+  {
+   "id": "kat_1:merdiven",
+   "floor_id": "kat_1",
+   "xy": [
+    2018,
+    1119
+   ],
+   "kind": "stairs"
+  },
+  {
+   "id": "kat_1:kavsak",
+   "floor_id": "kat_1",
+   "xy": [
+    2018,
+    1372
+   ],
+   "kind": "junction"
+  },
+  {
+   "id": "kat_1:dogu",
+   "floor_id": "kat_1",
+   "xy": [
+    2096,
+    1372
+   ],
+   "kind": "junction"
+  },
+  {
+   "id": "kat_1:hedef",
+   "floor_id": "kat_1",
+   "xy": [
+    2093,
+    1515
+   ],
+   "kind": "corridor"
+  },
+  {
+   "id": "kat_2:merdiven",
+   "floor_id": "kat_2",
+   "xy": [
+    2015,
+    1175
+   ],
+   "kind": "stairs"
+  },
+  {
+   "id": "kat_2:kavsak",
+   "floor_id": "kat_2",
+   "xy": [
+    2015,
+    1440
+   ],
+   "kind": "junction"
+  },
+  {
+   "id": "kat_2:dogu",
+   "floor_id": "kat_2",
+   "xy": [
+    2102,
+    1440
+   ],
+   "kind": "corridor"
+  },
+  {
+   "id": "kat_2:hedef",
+   "floor_id": "kat_2",
+   "xy": [
+    2099,
+    1567
+   ],
+   "kind": "corridor"
+  },
+  {
+   "id": "kat_1:g_6101_kavsak",
+   "floor_id": "kat_1",
+   "xy": [
+    2100,
+    1481
+   ],
+   "kind": "junction"
+  },
+  {
+   "id": "kat_1:g_6101_kapi",
+   "floor_id": "kat_1",
+   "xy": [
+    2202,
+    1481
+   ],
+   "kind": "door"
+  },
+  {
+   "id": "kat_2:h_7210_alt",
+   "floor_id": "kat_2",
+   "xy": [
+    2002,
+    1175
+   ],
+   "kind": "corridor"
+  },
+  {
+   "id": "kat_2:h_7210_kavsak",
+   "floor_id": "kat_2",
+   "xy": [
+    2002,
+    783
+   ],
+   "kind": "junction"
+  },
+  {
+   "id": "kat_2:h_7210_kapi",
+   "floor_id": "kat_2",
+   "xy": [
+    1986,
+    783
+   ],
+   "kind": "door"
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:anchor_g_6301_deneme",
+   "kind": "anchor",
+   "label_id": "g_6301_deneme",
+   "xy": [
+    2020.0,
+    1570.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:door_g_6301_kapi_1",
+   "kind": "door",
+   "label_id": "kapi_1",
+   "xy": [
+    2020.0,
+    1592.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:door_g_6302_kapi_2",
+   "kind": "door",
+   "label_id": "kapi_2",
+   "xy": [
+    2076.0,
+    1592.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:door_g_6303_kapi_3",
+   "kind": "door",
+   "label_id": "kapi_3",
+   "xy": [
+    2173.0,
+    1592.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:door_g_6304_kapi_4",
+   "kind": "door",
+   "label_id": "kapi_4",
+   "xy": [
+    2201.0,
+    1591.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:door_g_6305_kapi_5",
+   "kind": "door",
+   "label_id": "kapi_5",
+   "xy": [
+    2256.0,
+    1594.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:door_g_6306_kapi_6",
+   "kind": "door",
+   "label_id": "kapi_6",
+   "xy": [
+    2312.0,
+    1594.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:door_g_6307_kapi_7",
+   "kind": "door",
+   "label_id": "kapi_7",
+   "xy": [
+    2395.0,
+    1592.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:door_g_6308_kapi_8",
+   "kind": "door",
+   "label_id": "kapi_8",
+   "xy": [
+    2480.0,
+    1594.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:door_g_6309_kapi_9",
+   "kind": "door",
+   "label_id": "kapi_9",
+   "xy": [
+    2615.0,
+    1594.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:door_g_6310_kapi_10",
+   "kind": "door",
+   "label_id": "kapi_10",
+   "xy": [
+    2659.0,
+    1591.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:door_g_6311_kapi_11",
+   "kind": "door",
+   "label_id": "kapi_11",
+   "xy": [
+    2717.0,
+    1593.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:door_g_6312_kapi_13",
+   "kind": "door",
+   "label_id": "kapi_13",
+   "xy": [
+    2729.0,
+    1422.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:door_g_6313_kapi_14",
+   "kind": "door",
+   "label_id": "kapi_14",
+   "xy": [
+    2674.0,
+    1423.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:door_g_6314_kapi_15",
+   "kind": "door",
+   "label_id": "kapi_15",
+   "xy": [
+    2621.0,
+    1421.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:door_g_6315_kapi_16",
+   "kind": "door",
+   "label_id": "kapi_16",
+   "xy": [
+    2531.0,
+    1420.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:door_g_6316_kapi_17",
+   "kind": "door",
+   "label_id": "kapi_17",
+   "xy": [
+    2438.0,
+    1422.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:door_g_6317_kapi_18",
+   "kind": "door",
+   "label_id": "kapi_18",
+   "xy": [
+    2315.0,
+    1420.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:door_g_6318_kapi_19",
+   "kind": "door",
+   "label_id": "kapi_19",
+   "xy": [
+    2284.0,
+    1420.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:door_g_6319_kapi_20",
+   "kind": "door",
+   "label_id": "kapi_20",
+   "xy": [
+    2227.0,
+    1423.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:door_g_6320_kapi_21",
+   "kind": "door",
+   "label_id": "kapi_21",
+   "xy": [
+    2169.0,
+    1420.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:door_g_6321_kapi_22",
+   "kind": "door",
+   "label_id": "kapi_22",
+   "xy": [
+    2111.0,
+    1421.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:door_h_7301_kapi_34",
+   "kind": "door",
+   "label_id": "kapi_34",
+   "xy": [
+    1967.0,
+    1237.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:door_h_7302_kapi_35",
+   "kind": "door",
+   "label_id": "kapi_35",
+   "xy": [
+    1971.0,
+    1053.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:door_h_7303_kapi_36",
+   "kind": "door",
+   "label_id": "kapi_36",
+   "xy": [
+    1971.0,
+    806.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:door_h_7304_kapi_37",
+   "kind": "door",
+   "label_id": "kapi_37",
+   "xy": [
+    1977.0,
+    725.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:door_h_7305_kapi_47",
+   "kind": "door",
+   "label_id": "kapi_47",
+   "xy": [
+    1973.0,
+    499.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:door_h_7306_kapi_48",
+   "kind": "door",
+   "label_id": "kapi_48",
+   "xy": [
+    1973.0,
+    432.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:door_h_7307_kapi_46",
+   "kind": "door",
+   "label_id": "kapi_46",
+   "xy": [
+    1810.0,
+    348.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:door_h_7308_kapi_45",
+   "kind": "door",
+   "label_id": "kapi_45",
+   "xy": [
+    1810.0,
+    408.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:door_h_7309_kapi_44",
+   "kind": "door",
+   "label_id": "kapi_44",
+   "xy": [
+    1808.0,
+    475.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:door_h_7310_kapi_42",
+   "kind": "door",
+   "label_id": "kapi_42",
+   "xy": [
+    1805.0,
+    752.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:door_h_7310_kapi_43",
+   "kind": "door",
+   "label_id": "kapi_43",
+   "xy": [
+    1808.0,
+    555.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:door_h_7311_kapi_41",
+   "kind": "door",
+   "label_id": "kapi_41",
+   "xy": [
+    1804.0,
+    805.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:door_h_7312_kapi_40",
+   "kind": "door",
+   "label_id": "kapi_40",
+   "xy": [
+    1803.0,
+    1044.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:door_h_7313_kapi_39",
+   "kind": "door",
+   "label_id": "kapi_39",
+   "xy": [
+    1802.0,
+    1131.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:door_kapi_12",
+   "kind": "door",
+   "label_id": "kapi_12",
+   "xy": [
+    2761.0,
+    1421.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:door_kapi_33",
+   "kind": "door",
+   "label_id": "kapi_33",
+   "xy": [
+    667.0,
+    1426.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:door_m9306_kapi_30",
+   "kind": "door",
+   "label_id": "kapi_30",
+   "xy": [
+    993.0,
+    1496.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:door_m_9301_kapi_25",
+   "kind": "door",
+   "label_id": "kapi_25",
+   "xy": [
+    1837.0,
+    1490.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:door_m_9302_kapi_26",
+   "kind": "door",
+   "label_id": "kapi_26",
+   "xy": [
+    1674.0,
+    1490.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:door_m_9303_kapi_27",
+   "kind": "door",
+   "label_id": "kapi_27",
+   "xy": [
+    1499.0,
+    1491.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:door_m_9304_kapi_28",
+   "kind": "door",
+   "label_id": "kapi_28",
+   "xy": [
+    1340.0,
+    1493.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:door_m_9305_kapi_29",
+   "kind": "door",
+   "label_id": "kapi_29",
+   "xy": [
+    1160.0,
+    1495.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:door_m_9307_kapi_31",
+   "kind": "door",
+   "label_id": "kapi_31",
+   "xy": [
+    820.0,
+    1496.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:door_m_9308_kapi_32",
+   "kind": "door",
+   "label_id": "kapi_32",
+   "xy": [
+    656.0,
+    1499.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:door_oda_24_kapi_23",
+   "kind": "door",
+   "label_id": "kapi_23",
+   "xy": [
+    2074.0,
+    1420.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:door_oda_35_kapi_24",
+   "kind": "door",
+   "label_id": "kapi_24",
+   "xy": [
+    1962.0,
+    1301.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:door_oda_52_kapi_38",
+   "kind": "door",
+   "label_id": "kapi_38",
+   "xy": [
+    1803.0,
+    1238.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:elevator_oda_2",
+   "kind": "elevator",
+   "label_id": "oda_2",
+   "xy": [
+    1968.0,
+    1624.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:elevator_oda_36",
+   "kind": "elevator",
+   "label_id": "oda_36",
+   "xy": [
+    1334.0,
+    1281.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:elevator_oda_37",
+   "kind": "elevator",
+   "label_id": "oda_37",
+   "xy": [
+    1635.0,
+    1279.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:junction_004a577f1e4c0cd9",
+   "kind": "junction",
+   "xy": [
+    2168.912061,
+    1444.886615
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:junction_0427418b23a516f8",
+   "kind": "junction",
+   "xy": [
+    2075.920315,
+    1569.449045
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:junction_053b5eb76637cfea",
+   "kind": "junction",
+   "xy": [
+    1948.612158,
+    805.746457
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:junction_08353c3dc3a86178",
+   "kind": "junction",
+   "xy": [
+    2530.907542,
+    1446.165751
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:junction_0b2a7ffad3fa0411",
+   "kind": "junction",
+   "xy": [
+    2673.916357,
+    1446.671082
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:junction_0ecfdb05a097f74c",
+   "kind": "junction",
+   "xy": [
+    1944.0,
+    1213.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:junction_11d7fa1a45c44afa",
+   "kind": "junction",
+   "xy": [
+    2314.910238,
+    1445.402509
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:junction_1545d28a74072502",
+   "kind": "junction",
+   "xy": [
+    2767.0,
+    1447.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:junction_16a7e917d3b95d06",
+   "kind": "junction",
+   "xy": [
+    2760.908203,
+    1446.978474
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:junction_17bfdd2ff2cc9c36",
+   "kind": "junction",
+   "xy": [
+    819.976972,
+    1463.784148
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:junction_1abd17cfd7c5afbb",
+   "kind": "junction",
+   "xy": [
+    2716.908778,
+    1567.184068
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:junction_1f2390149a4abe08",
+   "kind": "junction",
+   "xy": [
+    2614.906518,
+    1567.5445
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:junction_1f73e67628bedac0",
+   "kind": "junction",
+   "xy": [
+    1834.011711,
+    709.991634
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:junction_1f97a07c6046f7b7",
+   "kind": "junction",
+   "xy": [
+    2311.910301,
+    1568.615158
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:junction_210ff0e33c365f15",
+   "kind": "junction",
+   "xy": [
+    2437.91577,
+    1445.837158
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:junction_2538d2684230b5fc",
+   "kind": "junction",
+   "xy": [
+    1836.980741,
+    1463.057197
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:junction_2c08e8e526ddca10",
+   "kind": "junction",
+   "xy": [
+    1829.010972,
+    1305.373948
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:junction_2f83281a26682009",
+   "kind": "junction",
+   "xy": [
+    1831.184187,
+    1044.23455
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:junction_307e47bebc9c840f",
+   "kind": "junction",
+   "xy": [
+    2019.998751,
+    1569.646647
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:junction_3777aaa22cf06c6f",
+   "kind": "junction",
+   "xy": [
+    655.974912,
+    1463.901376
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:junction_380f12da7c44f17a",
+   "kind": "junction",
+   "xy": [
+    1830.747304,
+    1096.731591
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:junction_38ac49e2da29ca1f",
+   "kind": "junction",
+   "xy": [
+    1835.321851,
+    555.231296
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:junction_3a8b003adadbd828",
+   "kind": "junction",
+   "xy": [
+    1334.084499,
+    1306.983465
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:junction_409a46930614907f",
+   "kind": "junction",
+   "xy": [
+    2620.909951,
+    1446.483781
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:junction_41671ed07ca84430",
+   "kind": "junction",
+   "xy": [
+    2479.908203,
+    1568.021526
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:junction_4226a7a222aab3b8",
+   "kind": "junction",
+   "xy": [
+    992.976884,
+    1463.660488
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:junction_45e8dc3c144d727c",
+   "kind": "junction",
+   "xy": [
+    667.027086,
+    1463.893476
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:junction_49e5c5b04cb07022",
+   "kind": "junction",
+   "xy": [
+    1943.895637,
+    1236.899108
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:junction_4a7b867073a1594e",
+   "kind": "junction",
+   "xy": [
+    2747.908366,
+    1446.932538
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:junction_51437886774319a8",
+   "kind": "junction",
+   "xy": [
+    2255.911,
+    1568.813035
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:junction_526b91f7843fb96c",
+   "kind": "junction",
+   "xy": [
+    2226.921938,
+    1445.091597
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:junction_53a57ebeabdb91ad",
+   "kind": "junction",
+   "xy": [
+    2453.138219,
+    1568.116119
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:junction_53b92a980f5850db",
+   "kind": "junction",
+   "xy": [
+    2196.003621,
+    1569.024722
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:junction_53fe519b8a7a7849",
+   "kind": "junction",
+   "xy": [
+    1945.815235,
+    1052.714782
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:junction_5727fc233fd8553d",
+   "kind": "junction",
+   "xy": [
+    1920.0,
+    1570.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:junction_5b8d26d75ac01ac1",
+   "kind": "junction",
+   "xy": [
+    2728.912136,
+    1446.865414
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:junction_5d28c0d7d13d6772",
+   "kind": "junction",
+   "xy": [
+    1836.56635,
+    408.2249
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:junction_5d54464f4fe00741",
+   "kind": "junction",
+   "xy": [
+    1831.302767,
+    1029.985632
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:junction_5fdb9e131e5b03d2",
+   "kind": "junction",
+   "xy": [
+    1339.978851,
+    1463.412452
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:junction_63d54ab1385d0c75",
+   "kind": "junction",
+   "xy": [
+    2110.916319,
+    1444.681683
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:junction_64dbbe698bfc45a2",
+   "kind": "junction",
+   "xy": [
+    1953.660421,
+    359.984829
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:junction_66cede0325c0d40d",
+   "kind": "junction",
+   "xy": [
+    1967.80859,
+    1569.831065
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:junction_6c6a7171f5e62a9e",
+   "kind": "junction",
+   "xy": [
+    2172.919103,
+    1569.106293
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:junction_6cbda2c19e509c81",
+   "kind": "junction",
+   "xy": [
+    1943.598261,
+    1304.998246
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:junction_6cd262a6b082e67b",
+   "kind": "junction",
+   "xy": [
+    2769.0,
+    1567.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:junction_73448b2a129b24a6",
+   "kind": "junction",
+   "xy": [
+    518.0,
+    1464.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:junction_82c4c24b4eb09c81",
+   "kind": "junction",
+   "xy": [
+    2658.916569,
+    1567.388987
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:junction_8a2803745a658759",
+   "kind": "junction",
+   "xy": [
+    2200.922287,
+    1569.007342
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:junction_938348b35d99c4d5",
+   "kind": "junction",
+   "xy": [
+    1830.460149,
+    1131.236847
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:junction_93f9714f9e68a2ce",
+   "kind": "junction",
+   "xy": [
+    2194.000087,
+    1444.975265
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:junction_9758eb7b9dbf4723",
+   "kind": "junction",
+   "xy": [
+    1946.072599,
+    1029.989497
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:junction_984d02b9d4d799b6",
+   "kind": "junction",
+   "xy": [
+    1952.088752,
+    498.76318
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:junction_9b222957b6c5130d",
+   "kind": "junction",
+   "xy": [
+    1635.08782,
+    1306.004592
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:junction_9eb69484ea1f5346",
+   "kind": "junction",
+   "xy": [
+    1949.786476,
+    702.054207
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:junction_a0fb770a639cc386",
+   "kind": "junction",
+   "xy": [
+    1159.977513,
+    1463.541117
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:junction_a19d9a42c8e40bcd",
+   "kind": "junction",
+   "xy": [
+    1829.569821,
+    1238.221115
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:junction_a49800486149e263",
+   "kind": "junction",
+   "xy": [
+    1943.616071,
+    1300.919721
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:junction_a79913d502c6f195",
+   "kind": "junction",
+   "xy": [
+    1835.999052,
+    475.237029
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:junction_b0e9baccddda0f94",
+   "kind": "junction",
+   "xy": [
+    1833.654031,
+    752.242574
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:junction_b4105821e73aae47",
+   "kind": "junction",
+   "xy": [
+    1953.980174,
+    331.750625
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:junction_b6f2a87589d124b4",
+   "kind": "junction",
+   "xy": [
+    1329.0,
+    1307.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:junction_bc93365205a317d1",
+   "kind": "junction",
+   "xy": [
+    1952.847432,
+    431.771772
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:junction_bcaba1aebcf22757",
+   "kind": "junction",
+   "xy": [
+    1673.980825,
+    1463.173709
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:junction_bef0bebca004c7a8",
+   "kind": "junction",
+   "xy": [
+    1833.205314,
+    805.247241
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:junction_c0cd383497078257",
+   "kind": "junction",
+   "xy": [
+    1824.998617,
+    1463.065762
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:junction_c4460fede84f5cd7",
+   "kind": "junction",
+   "xy": [
+    683.027078,
+    1463.882039
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:junction_c46bb9bb89d4cddc",
+   "kind": "junction",
+   "xy": [
+    1918.0,
+    1444.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:junction_ca9995bebf278d78",
+   "kind": "junction",
+   "xy": [
+    2019.921014,
+    1569.646922
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:junction_ca9e317582822bd3",
+   "kind": "junction",
+   "xy": [
+    2394.916332,
+    1568.32185
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:junction_cc1ec607547b646d",
+   "kind": "junction",
+   "xy": [
+    2073.913248,
+    1444.55093
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:junction_d060779570a04ee3",
+   "kind": "junction",
+   "xy": [
+    1837.0,
+    357.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:junction_e42c6d1e2e628f29",
+   "kind": "junction",
+   "xy": [
+    1327.999586,
+    1463.421015
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:junction_ea78df9fce465a9c",
+   "kind": "junction",
+   "xy": [
+    1917.0,
+    1463.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:junction_eb889a1f460ee14c",
+   "kind": "junction",
+   "xy": [
+    1498.980199,
+    1463.298799
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:junction_ebe345cfb84a5476",
+   "kind": "junction",
+   "xy": [
+    1942.992621,
+    1444.088313
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:junction_f0dd8b62759e4d8b",
+   "kind": "junction",
+   "xy": [
+    2283.910626,
+    1445.29297
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:junction_fa7532e49ea5cf99",
+   "kind": "junction",
+   "xy": [
+    1954.0,
+    330.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:junction_fd89fb5da1fa9203",
+   "kind": "junction",
+   "xy": [
+    1949.530137,
+    724.688903
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:stairs_oda_14",
+   "kind": "stairs",
+   "label_id": "oda_14",
+   "xy": [
+    2748.0,
+    1421.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:stairs_oda_25",
+   "kind": "stairs",
+   "label_id": "oda_25",
+   "xy": [
+    2453.0,
+    1529.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:stairs_oda_34",
+   "kind": "stairs",
+   "label_id": "oda_34",
+   "xy": [
+    683.0,
+    1426.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:stairs_oda_44",
+   "kind": "stairs",
+   "label_id": "oda_44",
+   "xy": [
+    1976.0,
+    332.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "kat_3:stairs_oda_53",
+   "kind": "stairs",
+   "label_id": "oda_53",
+   "xy": [
+    1863.0,
+    1097.0
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "source": "zemin_kat:bati",
+   "target": "zemin_kat:referans",
+   "weight": 31.05,
+   "kind": "corridor",
+   "status": "pilot_candidate"
+  },
+  {
+   "source": "zemin_kat:referans",
+   "target": "zemin_kat:kavsak",
+   "weight": 4.0,
+   "kind": "corridor",
+   "status": "pilot_candidate"
+  },
+  {
+   "source": "zemin_kat:kavsak",
+   "target": "zemin_kat:merdiven",
+   "weight": 4.65,
+   "kind": "corridor",
+   "status": "pilot_candidate"
+  },
+  {
+   "source": "kat_1:merdiven",
+   "target": "kat_1:kavsak",
+   "weight": 12.65,
+   "kind": "corridor",
+   "status": "pilot_candidate"
+  },
+  {
+   "source": "kat_1:kavsak",
+   "target": "kat_1:dogu",
+   "weight": 3.9,
+   "kind": "corridor",
+   "status": "pilot_candidate"
+  },
+  {
+   "source": "kat_1:dogu",
+   "target": "kat_1:hedef",
+   "weight": 7.15,
+   "kind": "corridor",
+   "status": "pilot_candidate"
+  },
+  {
+   "source": "kat_2:merdiven",
+   "target": "kat_2:kavsak",
+   "weight": 13.25,
+   "kind": "corridor",
+   "status": "pilot_candidate"
+  },
+  {
+   "source": "kat_2:kavsak",
+   "target": "kat_2:dogu",
+   "weight": 4.35,
+   "kind": "corridor",
+   "status": "pilot_candidate"
+  },
+  {
+   "source": "kat_2:dogu",
+   "target": "kat_2:hedef",
+   "weight": 6.35,
+   "kind": "corridor",
+   "status": "pilot_candidate"
+  },
+  {
+   "source": "zemin_kat:merdiven",
+   "target": "kat_1:merdiven",
+   "weight": 8,
+   "kind": "stairs",
+   "status": "pilot_candidate"
+  },
+  {
+   "source": "kat_1:merdiven",
+   "target": "kat_2:merdiven",
+   "weight": 8,
+   "kind": "stairs",
+   "status": "pilot_candidate"
+  },
+  {
+   "source": "kat_1:dogu",
+   "target": "kat_1:g_6101_kavsak",
+   "weight": 5.45,
+   "kind": "corridor",
+   "status": "pilot_candidate"
+  },
+  {
+   "source": "kat_1:g_6101_kavsak",
+   "target": "kat_1:g_6101_kapi",
+   "weight": 5.1,
+   "kind": "corridor",
+   "status": "pilot_candidate"
+  },
+  {
+   "source": "kat_2:merdiven",
+   "target": "kat_2:h_7210_alt",
+   "weight": 0.65,
+   "kind": "corridor",
+   "status": "pilot_candidate"
+  },
+  {
+   "source": "kat_2:h_7210_alt",
+   "target": "kat_2:h_7210_kavsak",
+   "weight": 19.6,
+   "kind": "corridor",
+   "status": "pilot_candidate"
+  },
+  {
+   "source": "kat_2:h_7210_kavsak",
+   "target": "kat_2:h_7210_kapi",
+   "weight": 0.8,
+   "kind": "corridor",
+   "status": "pilot_candidate"
+  },
+  {
+   "kind": "corridor",
+   "length_px": 0.353355,
+   "source": "kat_3:anchor_g_6301_deneme",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_307e47bebc9c840f",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 22.353218,
+   "source": "kat_3:door_g_6301_kapi_1",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_ca9995bebf278d78",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 22.551096,
+   "source": "kat_3:door_g_6302_kapi_2",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_0427418b23a516f8",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 22.89385,
+   "source": "kat_3:door_g_6303_kapi_3",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_6c6a7171f5e62a9e",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 21.992795,
+   "source": "kat_3:door_g_6304_kapi_4",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_8a2803745a658759",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 25.187122,
+   "source": "kat_3:door_g_6305_kapi_5",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_51437886774319a8",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 25.385,
+   "source": "kat_3:door_g_6306_kapi_6",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_1f97a07c6046f7b7",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 23.678298,
+   "source": "kat_3:door_g_6307_kapi_7",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_ca9e317582822bd3",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 25.978636,
+   "source": "kat_3:door_g_6308_kapi_8",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_41671ed07ca84430",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 26.455665,
+   "source": "kat_3:door_g_6309_kapi_9",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_1f2390149a4abe08",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 23.61116,
+   "source": "kat_3:door_g_6310_kapi_10",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_82c4c24b4eb09c81",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 25.816093,
+   "source": "kat_3:door_g_6311_kapi_11",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_1abd17cfd7c5afbb",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 24.865569,
+   "source": "kat_3:door_g_6312_kapi_13",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_5b8d26d75ac01ac1",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 23.67123,
+   "source": "kat_3:door_g_6313_kapi_14",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_0b2a7ffad3fa0411",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 25.48394,
+   "source": "kat_3:door_g_6314_kapi_15",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_409a46930614907f",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 26.165914,
+   "source": "kat_3:door_g_6315_kapi_16",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_08353c3dc3a86178",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 23.837307,
+   "source": "kat_3:door_g_6316_kapi_17",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_210ff0e33c365f15",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 25.402668,
+   "source": "kat_3:door_g_6317_kapi_18",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_11d7fa1a45c44afa",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 25.293128,
+   "source": "kat_3:door_g_6318_kapi_19",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_f0dd8b62759e4d8b",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 22.091735,
+   "source": "kat_3:door_g_6319_kapi_20",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_526b91f7843fb96c",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 24.88677,
+   "source": "kat_3:door_g_6320_kapi_21",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_004a577f1e4c0cd9",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 23.681831,
+   "source": "kat_3:door_g_6321_kapi_22",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_63d54ab1385d0c75",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 23.104583,
+   "source": "kat_3:door_h_7301_kapi_34",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_49e5c5b04cb07022",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 25.18638,
+   "source": "kat_3:door_h_7302_kapi_35",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_53fe519b8a7a7849",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 22.389278,
+   "source": "kat_3:door_h_7303_kapi_36",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_053b5eb76637cfea",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 27.471625,
+   "source": "kat_3:door_h_7304_kapi_37",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_fd89fb5da1fa9203",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 20.912589,
+   "source": "kat_3:door_h_7305_kapi_47",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_984d02b9d4d799b6",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 20.15386,
+   "source": "kat_3:door_h_7306_kapi_48",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_bc93365205a317d1",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 28.460499,
+   "source": "kat_3:door_h_7307_kapi_46",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_d060779570a04ee3",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 26.567302,
+   "source": "kat_3:door_h_7308_kapi_45",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_5d28c0d7d13d6772",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 28.000055,
+   "source": "kat_3:door_h_7309_kapi_44",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_a79913d502c6f195",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 28.655058,
+   "source": "kat_3:door_h_7310_kapi_42",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_b0e9baccddda0f94",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 27.32283,
+   "source": "kat_3:door_h_7310_kapi_43",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_38ac49e2da29ca1f",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 29.206361,
+   "source": "kat_3:door_h_7311_kapi_41",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_bef0bebca004c7a8",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 28.185163,
+   "source": "kat_3:door_h_7312_kapi_40",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_2f83281a26682009",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 28.461135,
+   "source": "kat_3:door_h_7313_kapi_39",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_938348b35d99c4d5",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 25.978636,
+   "source": "kat_3:door_kapi_12",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_16a7e917d3b95d06",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 37.893486,
+   "source": "kat_3:door_kapi_33",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_45e8dc3c144d727c",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 32.33952,
+   "source": "kat_3:door_m9306_kapi_30",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_4226a7a222aab3b8",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 26.94281,
+   "source": "kat_3:door_m_9301_kapi_25",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_2538d2684230b5fc",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 26.826298,
+   "source": "kat_3:door_m_9302_kapi_26",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_bcaba1aebcf22757",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 27.701208,
+   "source": "kat_3:door_m_9303_kapi_27",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_eb889a1f460ee14c",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 29.587556,
+   "source": "kat_3:door_m_9304_kapi_28",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_5fdb9e131e5b03d2",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 31.458891,
+   "source": "kat_3:door_m_9305_kapi_29",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_a0fb770a639cc386",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 32.21586,
+   "source": "kat_3:door_m_9307_kapi_31",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_17bfdd2ff2cc9c36",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 35.098633,
+   "source": "kat_3:door_m_9308_kapi_32",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_3777aaa22cf06c6f",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 24.551083,
+   "source": "kat_3:door_oda_24_kapi_23",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_cc1ec607547b646d",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 18.384104,
+   "source": "kat_3:door_oda_35_kapi_24",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_a49800486149e263",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 26.570741,
+   "source": "kat_3:door_oda_52_kapi_38",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_a19d9a42c8e40bcd",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 54.169273,
+   "source": "kat_3:elevator_oda_2",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_66cede0325c0d40d",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 25.983602,
+   "source": "kat_3:elevator_oda_36",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_3a8b003adadbd828",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 27.004735,
+   "source": "kat_3:elevator_oda_37",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_9b222957b6c5130d",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 25.088183,
+   "source": "kat_3:junction_004a577f1e4c0cd9",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_93f9714f9e68a2ce",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 96.999394,
+   "source": "kat_3:junction_0427418b23a516f8",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_6c6a7171f5e62a9e",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 81.062752,
+   "source": "kat_3:junction_053b5eb76637cfea",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_fd89fb5da1fa9203",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 90.002971,
+   "source": "kat_3:junction_08353c3dc3a86178",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_409a46930614907f",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 54.996122,
+   "source": "kat_3:junction_0b2a7ffad3fa0411",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_5b8d26d75ac01ac1",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 160.295496,
+   "source": "kat_3:junction_0ecfdb05a097f74c",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_53fe519b8a7a7849",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 123.0063,
+   "source": "kat_3:junction_11d7fa1a45c44afa",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_210ff0e33c365f15",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 120.016666,
+   "source": "kat_3:junction_1545d28a74072502",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_6cd262a6b082e67b",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 6.091835,
+   "source": "kat_3:junction_16a7e917d3b95d06",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_1545d28a74072502",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 172.999956,
+   "source": "kat_3:junction_17bfdd2ff2cc9c36",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_4226a7a222aab3b8",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 52.091547,
+   "source": "kat_3:junction_1abd17cfd7c5afbb",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_6cd262a6b082e67b",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 44.010326,
+   "source": "kat_3:junction_1f2390149a4abe08",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_82c4c24b4eb09c81",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 154.765883,
+   "source": "kat_3:junction_1f73e67628bedac0",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_38ac49e2da29ca1f",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 116.046538,
+   "source": "kat_3:junction_1f73e67628bedac0",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_9eb69484ea1f5346",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 83.006549,
+   "source": "kat_3:junction_1f97a07c6046f7b7",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_ca9e317582822bd3",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 92.992353,
+   "source": "kat_3:junction_210ff0e33c365f15",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_08353c3dc3a86178",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 80.019279,
+   "source": "kat_3:junction_2538d2684230b5fc",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_ea78df9fce465a9c",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 114.587905,
+   "source": "kat_3:junction_2c08e8e526ddca10",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_6cbda2c19e509c81",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 67.155158,
+   "source": "kat_3:junction_2c08e8e526ddca10",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_a19d9a42c8e40bcd",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 14.249411,
+   "source": "kat_3:junction_2f83281a26682009",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_5d54464f4fe00741",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 55.921913,
+   "source": "kat_3:junction_307e47bebc9c840f",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_0427418b23a516f8",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 11.052177,
+   "source": "kat_3:junction_3777aaa22cf06c6f",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_45e8dc3c144d727c",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 52.498859,
+   "source": "kat_3:junction_380f12da7c44f17a",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_2f83281a26682009",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 79.997133,
+   "source": "kat_3:junction_38ac49e2da29ca1f",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_a79913d502c6f195",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 301.004913,
+   "source": "kat_3:junction_3a8b003adadbd828",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_9b222957b6c5130d",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 53.006737,
+   "source": "kat_3:junction_409a46930614907f",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_0b2a7ffad3fa0411",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 134.999158,
+   "source": "kat_3:junction_41671ed07ca84430",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_1f2390149a4abe08",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 167.000672,
+   "source": "kat_3:junction_4226a7a222aab3b8",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_a0fb770a639cc386",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 15.999996,
+   "source": "kat_3:junction_45e8dc3c144d727c",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_c4460fede84f5cd7",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 23.899336,
+   "source": "kat_3:junction_49e5c5b04cb07022",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_0ecfdb05a097f74c",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 12.999918,
+   "source": "kat_3:junction_4a7b867073a1594e",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_16a7e917d3b95d06",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 55.999651,
+   "source": "kat_3:junction_51437886774319a8",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_1f97a07c6046f7b7",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 56.989044,
+   "source": "kat_3:junction_526b91f7843fb96c",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_f0dd8b62759e4d8b",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 26.770151,
+   "source": "kat_3:junction_53a57ebeabdb91ad",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_41671ed07ca84430",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 4.918697,
+   "source": "kat_3:junction_53b92a980f5850db",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_8a2803745a658759",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 22.726742,
+   "source": "kat_3:junction_53fe519b8a7a7849",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_9758eb7b9dbf4723",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 47.808888,
+   "source": "kat_3:junction_5727fc233fd8553d",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_66cede0325c0d40d",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 18.996349,
+   "source": "kat_3:junction_5b8d26d75ac01ac1",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_4a7b867073a1594e",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 51.226736,
+   "source": "kat_3:junction_5d28c0d7d13d6772",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_d060779570a04ee3",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 114.769832,
+   "source": "kat_3:junction_5d54464f4fe00741",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_9758eb7b9dbf4723",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 224.746444,
+   "source": "kat_3:junction_5d54464f4fe00741",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_bef0bebca004c7a8",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 159.001389,
+   "source": "kat_3:junction_5fdb9e131e5b03d2",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_eb889a1f460ee14c",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 57.996104,
+   "source": "kat_3:junction_63d54ab1385d0c75",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_004a577f1e4c0cd9",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 28.236015,
+   "source": "kat_3:junction_64dbbe698bfc45a2",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_b4105821e73aae47",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 52.112749,
+   "source": "kat_3:junction_66cede0325c0d40d",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_ca9995bebf278d78",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 23.084662,
+   "source": "kat_3:junction_6c6a7171f5e62a9e",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_53b92a980f5850db",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 4.078564,
+   "source": "kat_3:junction_6cbda2c19e509c81",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_a49800486149e263",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 137.974947,
+   "source": "kat_3:junction_73448b2a129b24a6",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_3777aaa22cf06c6f",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 57.992571,
+   "source": "kat_3:junction_82c4c24b4eb09c81",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_1abd17cfd7c5afbb",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 54.989056,
+   "source": "kat_3:junction_8a2803745a658759",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_51437886774319a8",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 34.506451,
+   "source": "kat_3:junction_938348b35d99c4d5",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_380f12da7c44f17a",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 32.922057,
+   "source": "kat_3:junction_93f9714f9e68a2ce",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_526b91f7843fb96c",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 124.065636,
+   "source": "kat_3:junction_93f9714f9e68a2ce",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_53b92a980f5850db",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 224.25742,
+   "source": "kat_3:junction_9758eb7b9dbf4723",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_053b5eb76637cfea",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 66.995704,
+   "source": "kat_3:junction_984d02b9d4d799b6",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_bc93365205a317d1",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 193.924177,
+   "source": "kat_3:junction_9b222957b6c5130d",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_2c08e8e526ddca10",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 203.304063,
+   "source": "kat_3:junction_9eb69484ea1f5346",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_984d02b9d4d799b6",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 168.022116,
+   "source": "kat_3:junction_a0fb770a639cc386",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_e42c6d1e2e628f29",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 106.987973,
+   "source": "kat_3:junction_a19d9a42c8e40bcd",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_938348b35d99c4d5",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 64.021223,
+   "source": "kat_3:junction_a49800486149e263",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_49e5c5b04cb07022",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 67.01453,
+   "source": "kat_3:junction_a79913d502c6f195",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_5d28c0d7d13d6772",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 42.252454,
+   "source": "kat_3:junction_b0e9baccddda0f94",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_1f73e67628bedac0",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 1.750737,
+   "source": "kat_3:junction_b4105821e73aae47",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_fa7532e49ea5cf99",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 5.084526,
+   "source": "kat_3:junction_b6f2a87589d124b4",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_3a8b003adadbd828",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 71.791546,
+   "source": "kat_3:junction_bc93365205a317d1",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_64dbbe698bfc45a2",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 151.017831,
+   "source": "kat_3:junction_bcaba1aebcf22757",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_c0cd383497078257",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 53.006566,
+   "source": "kat_3:junction_bef0bebca004c7a8",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_b0e9baccddda0f94",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 11.982127,
+   "source": "kat_3:junction_c0cd383497078257",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_2538d2684230b5fc",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 157.742851,
+   "source": "kat_3:junction_c0cd383497078257",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_2c08e8e526ddca10",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 136.949929,
+   "source": "kat_3:junction_c4460fede84f5cd7",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_17bfdd2ff2cc9c36",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 24.992777,
+   "source": "kat_3:junction_c46bb9bb89d4cddc",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_ebe345cfb84a5476",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 0.077737,
+   "source": "kat_3:junction_ca9995bebf278d78",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_307e47bebc9c840f",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 58.22225,
+   "source": "kat_3:junction_ca9e317582822bd3",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_53a57ebeabdb91ad",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 37.003302,
+   "source": "kat_3:junction_cc1ec607547b646d",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_63d54ab1385d0c75",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 116.698599,
+   "source": "kat_3:junction_d060779570a04ee3",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_64dbbe698bfc45a2",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 11.979268,
+   "source": "kat_3:junction_e42c6d1e2e628f29",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_5fdb9e131e5b03d2",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 156.424214,
+   "source": "kat_3:junction_e42c6d1e2e628f29",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_b6f2a87589d124b4",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 175.000671,
+   "source": "kat_3:junction_eb889a1f460ee14c",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_bcaba1aebcf22757",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 139.091386,
+   "source": "kat_3:junction_ebe345cfb84a5476",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_6cbda2c19e509c81",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 130.921444,
+   "source": "kat_3:junction_ebe345cfb84a5476",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_cc1ec607547b646d",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 30.999806,
+   "source": "kat_3:junction_f0dd8b62759e4d8b",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_11d7fa1a45c44afa",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 22.636147,
+   "source": "kat_3:junction_fd89fb5da1fa9203",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_9eb69484ea1f5346",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 25.9327,
+   "source": "kat_3:stairs_oda_14",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_4a7b867073a1594e",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 39.116363,
+   "source": "kat_3:stairs_oda_25",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_53a57ebeabdb91ad",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 37.882049,
+   "source": "kat_3:stairs_oda_34",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_c4460fede84f5cd7",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 22.021238,
+   "source": "kat_3:stairs_oda_44",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_b4105821e73aae47",
+   "weight": null
+  },
+  {
+   "kind": "corridor",
+   "length_px": 32.253813,
+   "source": "kat_3:stairs_oda_53",
+   "status": "pilot_candidate",
+   "target": "kat_3:junction_380f12da7c44f17a",
+   "weight": null
+  },
+  {
+   "source": "kat_2:merdiven",
+   "target": "kat_3:stairs_oda_53",
+   "kind": "stairs",
+   "weight": 8,
+   "status": "pilot_candidate"
+  }
+ ],
+ "anchors": [
+  {
+   "id": "zemin_demo",
+   "name": "Zemin · plan referansı",
+   "node_id": "zemin_kat:referans",
+   "heading_deg": 90
+  },
+  {
+   "id": "kat_1_demo",
+   "name": "1. kat · sahanlık adayı",
+   "node_id": "kat_1:merdiven",
+   "heading_deg": 180
+  },
+  {
+   "id": "kat_2_demo",
+   "name": "2. kat · sahanlık adayı",
+   "node_id": "kat_2:merdiven",
+   "heading_deg": 180
+  },
+  {
+   "heading_deg": 90,
+   "heading_valid": true,
+   "id": "kat_3:anchor_g_6301_deneme",
+   "name": "QR g_6301_deneme",
+   "node_id": "kat_3:anchor_g_6301_deneme"
+  }
+ ],
+ "targets": [
+  {
+   "id": "zemin_bati",
+   "name": "Zemin · Batı koridoru (örnek)",
+   "node_id": "zemin_kat:bati"
+  },
+  {
+   "id": "kat_1_hedef",
+   "name": "1. kat · Doğu koridoru (örnek)",
+   "node_id": "kat_1:hedef"
+  },
+  {
+   "id": "kat_2_hedef",
+   "name": "2. kat · Doğu koridoru (örnek)",
+   "node_id": "kat_2:hedef"
+  },
+  {
+   "id": "oda_g_6101",
+   "name": "G-6101 · 1. kat",
+   "room_number": "G-6101",
+   "node_id": "kat_1:g_6101_kapi",
+   "room_xy": [
+    2221,
+    1545
+   ],
+   "aliases": [
+    "G 6101"
+   ],
+   "routable": true
+  },
+  {
+   "id": "oda_h_7210",
+   "name": "H-7210 · 2. kat",
+   "room_number": "H-7210",
+   "node_id": "kat_2:h_7210_kapi",
+   "room_xy": [
+    1899,
+    829
+   ],
+   "aliases": [
+    "H 7210"
+   ],
+   "routable": true
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "etiket:kat_3:oda_1",
+   "name": "M-9301",
+   "node_id": "kat_3:door_m_9301_kapi_25",
+   "node_ids": [
+    "kat_3:door_m_9301_kapi_25"
+   ],
+   "room_number": "M-9301",
+   "routable": true,
+   "xy": [
+    1786.5,
+    1583.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "etiket:kat_3:oda_10",
+   "name": "G-6308",
+   "node_id": "kat_3:door_g_6308_kapi_8",
+   "node_ids": [
+    "kat_3:door_g_6308_kapi_8"
+   ],
+   "room_number": "G-6308",
+   "routable": true,
+   "xy": [
+    2508.5,
+    1642.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "etiket:kat_3:oda_11",
+   "name": "G-6309 · Bilgisayar Mühendisliği Toplantı Odası",
+   "node_id": "kat_3:door_g_6309_kapi_9",
+   "node_ids": [
+    "kat_3:door_g_6309_kapi_9"
+   ],
+   "room_number": "G-6309",
+   "routable": true,
+   "xy": [
+    2589.0,
+    1643.5
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "etiket:kat_3:oda_12",
+   "name": "G-6310",
+   "node_id": "kat_3:door_g_6310_kapi_10",
+   "node_ids": [
+    "kat_3:door_g_6310_kapi_10"
+   ],
+   "room_number": "G-6310",
+   "routable": true,
+   "xy": [
+    2660.5,
+    1645.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "etiket:kat_3:oda_13",
+   "name": "G-6311 · Bilgisayar Mühendisliği Bölüm Başkanlığı",
+   "node_id": "kat_3:door_g_6311_kapi_11",
+   "node_ids": [
+    "kat_3:door_g_6311_kapi_11"
+   ],
+   "room_number": "G-6311",
+   "routable": true,
+   "xy": [
+    2740.0,
+    1645.5
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "etiket:kat_3:oda_15",
+   "name": "G-6312",
+   "node_id": "kat_3:door_g_6312_kapi_13",
+   "node_ids": [
+    "kat_3:door_g_6312_kapi_13"
+   ],
+   "room_number": "G-6312",
+   "routable": true,
+   "xy": [
+    2715.0,
+    1371.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "etiket:kat_3:oda_16",
+   "name": "G-6313",
+   "node_id": "kat_3:door_g_6313_kapi_14",
+   "node_ids": [
+    "kat_3:door_g_6313_kapi_14"
+   ],
+   "room_number": "G-6313",
+   "routable": true,
+   "xy": [
+    2661.5,
+    1372.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "etiket:kat_3:oda_17",
+   "name": "G-6314 · Gıda Mühendisliği Bölüm Başkanlığı",
+   "node_id": "kat_3:door_g_6314_kapi_15",
+   "node_ids": [
+    "kat_3:door_g_6314_kapi_15"
+   ],
+   "room_number": "G-6314",
+   "routable": true,
+   "xy": [
+    2593.0,
+    1370.5
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "etiket:kat_3:oda_18",
+   "name": "G-6315",
+   "node_id": "kat_3:door_g_6315_kapi_16",
+   "node_ids": [
+    "kat_3:door_g_6315_kapi_16"
+   ],
+   "room_number": "G-6315",
+   "routable": true,
+   "xy": [
+    2510.0,
+    1369.5
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "etiket:kat_3:oda_19",
+   "name": "G-6316",
+   "node_id": "kat_3:door_g_6316_kapi_17",
+   "node_ids": [
+    "kat_3:door_g_6316_kapi_17"
+   ],
+   "room_number": "G-6316",
+   "routable": true,
+   "xy": [
+    2421.0,
+    1372.5
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "etiket:kat_3:oda_20",
+   "name": "G-6317",
+   "node_id": "kat_3:door_g_6317_kapi_18",
+   "node_ids": [
+    "kat_3:door_g_6317_kapi_18"
+   ],
+   "room_number": "G-6317",
+   "routable": true,
+   "xy": [
+    2339.0,
+    1370.5
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "etiket:kat_3:oda_21",
+   "name": "G-6318",
+   "node_id": "kat_3:door_g_6318_kapi_19",
+   "node_ids": [
+    "kat_3:door_g_6318_kapi_19"
+   ],
+   "room_number": "G-6318",
+   "routable": true,
+   "xy": [
+    2270.5,
+    1372.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "etiket:kat_3:oda_22",
+   "name": "G-6319",
+   "node_id": "kat_3:door_g_6319_kapi_20",
+   "node_ids": [
+    "kat_3:door_g_6319_kapi_20"
+   ],
+   "room_number": "G-6319",
+   "routable": true,
+   "xy": [
+    2213.0,
+    1371.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "etiket:kat_3:oda_23",
+   "name": "G-6320",
+   "node_id": "kat_3:door_g_6320_kapi_21",
+   "node_ids": [
+    "kat_3:door_g_6320_kapi_21"
+   ],
+   "room_number": "G-6320",
+   "routable": true,
+   "xy": [
+    2154.0,
+    1369.5
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "etiket:kat_3:oda_24",
+   "name": "oda_24",
+   "node_id": "kat_3:door_oda_24_kapi_23",
+   "node_ids": [
+    "kat_3:door_oda_24_kapi_23"
+   ],
+   "room_number": "",
+   "routable": true,
+   "xy": [
+    2026.5,
+    1370.5
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "etiket:kat_3:oda_26",
+   "name": "G-6321 · G.3.K. Elek Odası",
+   "node_id": "kat_3:door_g_6321_kapi_22",
+   "node_ids": [
+    "kat_3:door_g_6321_kapi_22"
+   ],
+   "room_number": "G-6321",
+   "routable": true,
+   "xy": [
+    2106.5,
+    1372.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "etiket:kat_3:oda_27",
+   "name": "M-9302 · Yazılım Laboratuvarı",
+   "node_id": "kat_3:door_m_9302_kapi_26",
+   "node_ids": [
+    "kat_3:door_m_9302_kapi_26"
+   ],
+   "room_number": "M-9302",
+   "routable": true,
+   "xy": [
+    1618.5,
+    1581.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "etiket:kat_3:oda_28",
+   "name": "M-9303 · Bilgisayar Laboratuvarı",
+   "node_id": "kat_3:door_m_9303_kapi_27",
+   "node_ids": [
+    "kat_3:door_m_9303_kapi_27"
+   ],
+   "room_number": "M-9303",
+   "routable": true,
+   "xy": [
+    1450.5,
+    1583.5
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "etiket:kat_3:oda_29",
+   "name": "M-9304 · Rüzgar Enerjisi Bilgisayar Laboratuvarı",
+   "node_id": "kat_3:door_m_9304_kapi_28",
+   "node_ids": [
+    "kat_3:door_m_9304_kapi_28"
+   ],
+   "room_number": "M-9304",
+   "routable": true,
+   "xy": [
+    1280.0,
+    1585.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "etiket:kat_3:oda_3",
+   "name": "G-6301",
+   "node_id": "kat_3:door_g_6301_kapi_1",
+   "node_ids": [
+    "kat_3:door_g_6301_kapi_1"
+   ],
+   "room_number": "G-6301",
+   "routable": true,
+   "xy": [
+    2032.0,
+    1640.5
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "etiket:kat_3:oda_30",
+   "name": "M-9305",
+   "node_id": "kat_3:door_m_9305_kapi_29",
+   "node_ids": [
+    "kat_3:door_m_9305_kapi_29"
+   ],
+   "room_number": "M-9305",
+   "routable": true,
+   "xy": [
+    1104.5,
+    1585.5
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "etiket:kat_3:oda_31",
+   "name": "M9306",
+   "node_id": "kat_3:door_m9306_kapi_30",
+   "node_ids": [
+    "kat_3:door_m9306_kapi_30"
+   ],
+   "room_number": "M9306",
+   "routable": true,
+   "xy": [
+    937.0,
+    1589.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "etiket:kat_3:oda_32",
+   "name": "M-9307",
+   "node_id": "kat_3:door_m_9307_kapi_31",
+   "node_ids": [
+    "kat_3:door_m_9307_kapi_31"
+   ],
+   "room_number": "M-9307",
+   "routable": true,
+   "xy": [
+    768.5,
+    1591.5
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "etiket:kat_3:oda_33",
+   "name": "M-9308",
+   "node_id": "kat_3:door_m_9308_kapi_32",
+   "node_ids": [
+    "kat_3:door_m_9308_kapi_32"
+   ],
+   "room_number": "M-9308",
+   "routable": true,
+   "xy": [
+    601.0,
+    1590.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "etiket:kat_3:oda_35",
+   "name": "Engelli Wc",
+   "node_id": "kat_3:door_oda_35_kapi_24",
+   "node_ids": [
+    "kat_3:door_oda_35_kapi_24"
+   ],
+   "room_number": "",
+   "routable": true,
+   "xy": [
+    2042.0,
+    1299.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "etiket:kat_3:oda_38",
+   "name": "H-7301 · Simülasyon Laboratuvarı",
+   "node_id": "kat_3:door_h_7301_kapi_34",
+   "node_ids": [
+    "kat_3:door_h_7301_kapi_34"
+   ],
+   "room_number": "H-7301",
+   "routable": true,
+   "xy": [
+    2042.5,
+    1181.5
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "etiket:kat_3:oda_39",
+   "name": "H-7302 · Ergonomi Laboratuvarı",
+   "node_id": "kat_3:door_h_7302_kapi_35",
+   "node_ids": [
+    "kat_3:door_h_7302_kapi_35"
+   ],
+   "room_number": "H-7302",
+   "routable": true,
+   "xy": [
+    2046.0,
+    1011.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "etiket:kat_3:oda_4",
+   "name": "G-6302",
+   "node_id": "kat_3:door_g_6302_kapi_2",
+   "node_ids": [
+    "kat_3:door_g_6302_kapi_2"
+   ],
+   "room_number": "G-6302",
+   "routable": true,
+   "xy": [
+    2089.5,
+    1642.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "etiket:kat_3:oda_40",
+   "name": "H-7303 · Üretim Araştırma Laboratuvarı",
+   "node_id": "kat_3:door_h_7303_kapi_36",
+   "node_ids": [
+    "kat_3:door_h_7303_kapi_36"
+   ],
+   "room_number": "H-7303",
+   "routable": true,
+   "xy": [
+    2048.5,
+    853.5
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "etiket:kat_3:oda_41",
+   "name": "H-7304",
+   "node_id": "kat_3:door_h_7304_kapi_37",
+   "node_ids": [
+    "kat_3:door_h_7304_kapi_37"
+   ],
+   "room_number": "H-7304",
+   "routable": true,
+   "xy": [
+    2050.5,
+    642.5
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "etiket:kat_3:oda_42",
+   "name": "H-7305",
+   "node_id": "kat_3:door_h_7305_kapi_47",
+   "node_ids": [
+    "kat_3:door_h_7305_kapi_47"
+   ],
+   "room_number": "H-7305",
+   "routable": true,
+   "xy": [
+    2053.5,
+    484.5
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "etiket:kat_3:oda_43",
+   "name": "H-7306",
+   "node_id": "kat_3:door_h_7306_kapi_48",
+   "node_ids": [
+    "kat_3:door_h_7306_kapi_48"
+   ],
+   "room_number": "H-7306",
+   "routable": true,
+   "xy": [
+    2054.0,
+    419.5
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "etiket:kat_3:oda_45",
+   "name": "H-7307 · Ebitet endüstri mühendisliği bölümü. Öğrenci kariyer ve iletişim ofis",
+   "node_id": "kat_3:door_h_7307_kapi_46",
+   "node_ids": [
+    "kat_3:door_h_7307_kapi_46"
+   ],
+   "room_number": "H-7307",
+   "routable": true,
+   "xy": [
+    1731.5,
+    358.5
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "etiket:kat_3:oda_46",
+   "name": "H-7308",
+   "node_id": "kat_3:door_h_7308_kapi_45",
+   "node_ids": [
+    "kat_3:door_h_7308_kapi_45"
+   ],
+   "room_number": "H-7308",
+   "routable": true,
+   "xy": [
+    1731.5,
+    423.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "etiket:kat_3:oda_47",
+   "name": "H-7309",
+   "node_id": "kat_3:door_h_7309_kapi_44",
+   "node_ids": [
+    "kat_3:door_h_7309_kapi_44"
+   ],
+   "room_number": "H-7309",
+   "routable": true,
+   "xy": [
+    1730.5,
+    487.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "etiket:kat_3:oda_48",
+   "name": "H-7310",
+   "node_id": "kat_3:door_h_7310_kapi_42",
+   "node_ids": [
+    "kat_3:door_h_7310_kapi_42",
+    "kat_3:door_h_7310_kapi_43"
+   ],
+   "room_number": "H-7310",
+   "routable": true,
+   "xy": [
+    1730.5,
+    643.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "etiket:kat_3:oda_49",
+   "name": "H-7311",
+   "node_id": "kat_3:door_h_7311_kapi_41",
+   "node_ids": [
+    "kat_3:door_h_7311_kapi_41"
+   ],
+   "room_number": "H-7311",
+   "routable": true,
+   "xy": [
+    1726.0,
+    852.5
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "etiket:kat_3:oda_5",
+   "name": "G-6303",
+   "node_id": "kat_3:door_g_6303_kapi_3",
+   "node_ids": [
+    "kat_3:door_g_6303_kapi_3"
+   ],
+   "room_number": "G-6303",
+   "routable": true,
+   "xy": [
+    2154.0,
+    1642.5
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "etiket:kat_3:oda_50",
+   "name": "H-7312",
+   "node_id": "kat_3:door_h_7312_kapi_40",
+   "node_ids": [
+    "kat_3:door_h_7312_kapi_40"
+   ],
+   "room_number": "H-7312",
+   "routable": true,
+   "xy": [
+    1726.5,
+    1013.5
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "etiket:kat_3:oda_51",
+   "name": "H-7313",
+   "node_id": "kat_3:door_h_7313_kapi_39",
+   "node_ids": [
+    "kat_3:door_h_7313_kapi_39"
+   ],
+   "room_number": "H-7313",
+   "routable": true,
+   "xy": [
+    1723.0,
+    1155.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "etiket:kat_3:oda_52",
+   "name": "Bayan WC",
+   "node_id": "kat_3:door_oda_52_kapi_38",
+   "node_ids": [
+    "kat_3:door_oda_52_kapi_38"
+   ],
+   "room_number": "",
+   "routable": true,
+   "xy": [
+    1726.5,
+    1245.5
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "etiket:kat_3:oda_6",
+   "name": "G-6304",
+   "node_id": "kat_3:door_g_6304_kapi_4",
+   "node_ids": [
+    "kat_3:door_g_6304_kapi_4"
+   ],
+   "room_number": "G-6304",
+   "routable": true,
+   "xy": [
+    2214.0,
+    1642.5
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "etiket:kat_3:oda_7",
+   "name": "G-6305",
+   "node_id": "kat_3:door_g_6305_kapi_5",
+   "node_ids": [
+    "kat_3:door_g_6305_kapi_5"
+   ],
+   "room_number": "G-6305",
+   "routable": true,
+   "xy": [
+    2269.5,
+    1643.5
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "etiket:kat_3:oda_8",
+   "name": "G-6306",
+   "node_id": "kat_3:door_g_6306_kapi_6",
+   "node_ids": [
+    "kat_3:door_g_6306_kapi_6"
+   ],
+   "room_number": "G-6306",
+   "routable": true,
+   "xy": [
+    2337.0,
+    1641.5
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "etiket:kat_3:oda_9",
+   "name": "G-6307",
+   "node_id": "kat_3:door_g_6307_kapi_7",
+   "node_ids": [
+    "kat_3:door_g_6307_kapi_7"
+   ],
+   "room_number": "G-6307",
+   "routable": true,
+   "xy": [
+    2418.5,
+    1643.0
+   ]
+  }
+ ],
+ "default_anchor": "zemin_demo",
+ "default_target": "kat_1_hedef",
+ "rooms": [
+  {
+   "id": "oda_g_6102",
+   "name": "G-6102 · 1. kat",
+   "room_number": "G-6102",
+   "floor_id": "kat_1",
+   "xy": [
+    2278,
+    1545
+   ],
+   "aliases": [],
+   "routable": false
+  },
+  {
+   "id": "oda_g_6103",
+   "name": "G-6103 · 1. kat",
+   "room_number": "G-6103",
+   "floor_id": "kat_1",
+   "xy": [
+    2339,
+    1545
+   ],
+   "aliases": [],
+   "routable": false
+  },
+  {
+   "id": "oda_g_6104",
+   "name": "G-6104 · 1. kat",
+   "room_number": "G-6104",
+   "floor_id": "kat_1",
+   "xy": [
+    2406,
+    1545
+   ],
+   "aliases": [],
+   "routable": false
+  },
+  {
+   "id": "oda_g_6105",
+   "name": "G-6105 · 1. kat",
+   "room_number": "G-6105",
+   "floor_id": "kat_1",
+   "xy": [
+    2459,
+    1545
+   ],
+   "aliases": [],
+   "routable": false
+  },
+  {
+   "id": "oda_g_6106",
+   "name": "G-6106 · 1. kat",
+   "room_number": "G-6106",
+   "floor_id": "kat_1",
+   "xy": [
+    2529,
+    1545
+   ],
+   "aliases": [],
+   "routable": false
+  },
+  {
+   "id": "oda_g_6122",
+   "name": "G-6122 · 1. kat",
+   "room_number": "G-6122",
+   "floor_id": "kat_1",
+   "xy": [
+    1521,
+    1453
+   ],
+   "aliases": [],
+   "routable": false
+  },
+  {
+   "id": "oda_h_7110",
+   "name": "H-7110 · 1. kat",
+   "room_number": "H-7110",
+   "floor_id": "kat_1",
+   "xy": [
+    1899,
+    578
+   ],
+   "aliases": [],
+   "routable": false
+  },
+  {
+   "id": "oda_h_7112",
+   "name": "H-7112 · 1. kat",
+   "room_number": "H-7112",
+   "floor_id": "kat_1",
+   "xy": [
+    1893,
+    954
+   ],
+   "aliases": [],
+   "routable": false
+  },
+  {
+   "id": "oda_h_7113",
+   "name": "H-7113 · 1. kat",
+   "room_number": "H-7113",
+   "floor_id": "kat_1",
+   "xy": [
+    1899,
+    1092
+   ],
+   "aliases": [],
+   "routable": false
+  },
+  {
+   "id": "oda_m_9202",
+   "name": "M-9202 · 2. kat",
+   "room_number": "M-9202",
+   "floor_id": "kat_2",
+   "xy": [
+    1475,
+    1551
+   ],
+   "aliases": [],
+   "routable": false
+  },
+  {
+   "id": "oda_m_9201",
+   "name": "M-9201 · 2. kat",
+   "room_number": "M-9201",
+   "floor_id": "kat_2",
+   "xy": [
+    1837,
+    1548
+   ],
+   "aliases": [],
+   "routable": false
+  },
+  {
+   "id": "oda_h_7201",
+   "name": "H-7201 · 2. kat",
+   "room_number": "H-7201",
+   "floor_id": "kat_2",
+   "xy": [
+    2235,
+    1138
+   ],
+   "aliases": [],
+   "routable": false
+  },
+  {
+   "id": "oda_h_7202",
+   "name": "H-7202 · 2. kat",
+   "room_number": "H-7202",
+   "floor_id": "kat_2",
+   "xy": [
+    2235,
+    991
+   ],
+   "aliases": [],
+   "routable": false
+  },
+  {
+   "id": "oda_h_7203",
+   "name": "H-7203 · 2. kat",
+   "room_number": "H-7203",
+   "floor_id": "kat_2",
+   "xy": [
+    2235,
+    829
+   ],
+   "aliases": [],
+   "routable": false
+  },
+  {
+   "id": "oda_h_7204",
+   "name": "H-7204 · 2. kat",
+   "room_number": "H-7204",
+   "floor_id": "kat_2",
+   "xy": [
+    2235,
+    613
+   ],
+   "aliases": [],
+   "routable": false
+  },
+  {
+   "id": "oda_h_7205",
+   "name": "H-7205 · 2. kat",
+   "room_number": "H-7205",
+   "floor_id": "kat_2",
+   "xy": [
+    2235,
+    475
+   ],
+   "aliases": [],
+   "routable": false
+  },
+  {
+   "id": "oda_h_7206",
+   "name": "H-7206 · 2. kat",
+   "room_number": "H-7206",
+   "floor_id": "kat_2",
+   "xy": [
+    2235,
+    412
+   ],
+   "aliases": [],
+   "routable": false
+  },
+  {
+   "id": "oda_h_7207",
+   "name": "H-7207 · 2. kat",
+   "room_number": "H-7207",
+   "floor_id": "kat_2",
+   "xy": [
+    1902,
+    415
+   ],
+   "aliases": [],
+   "routable": false
+  },
+  {
+   "id": "oda_h_7208",
+   "name": "H-7208 · 2. kat",
+   "room_number": "H-7208",
+   "floor_id": "kat_2",
+   "xy": [
+    1902,
+    476
+   ],
+   "aliases": [],
+   "routable": false
+  },
+  {
+   "id": "oda_h_7209",
+   "name": "H-7209 · 2. kat",
+   "room_number": "H-7209",
+   "floor_id": "kat_2",
+   "xy": [
+    1902,
+    626
+   ],
+   "aliases": [],
+   "routable": false
+  },
+  {
+   "id": "oda_h_7211",
+   "name": "H-7211 · 2. kat",
+   "room_number": "H-7211",
+   "floor_id": "kat_2",
+   "xy": [
+    1902,
+    990
+   ],
+   "aliases": [],
+   "routable": false
+  },
+  {
+   "id": "oda_h_7212",
+   "name": "H-7212 · 2. kat",
+   "room_number": "H-7212",
+   "floor_id": "kat_2",
+   "xy": [
+    1902,
+    1143
+   ],
+   "aliases": [],
+   "routable": false
+  },
+  {
+   "id": "oda_h_7101",
+   "name": "H-7101 · 1. kat",
+   "room_number": "H-7101",
+   "floor_id": "kat_1",
+   "xy": [
+    2238,
+    1133
+   ],
+   "aliases": [],
+   "routable": false
+  },
+  {
+   "id": "oda_h_7102",
+   "name": "H-7102 · 1. kat",
+   "room_number": "H-7102",
+   "floor_id": "kat_1",
+   "xy": [
+    2235,
+    950
+   ],
+   "aliases": [],
+   "routable": false
+  },
+  {
+   "id": "oda_h_7103",
+   "name": "H-7103 · 1. kat",
+   "room_number": "H-7103",
+   "floor_id": "kat_1",
+   "xy": [
+    2235,
+    802
+   ],
+   "aliases": [],
+   "routable": false
+  },
+  {
+   "id": "oda_h_7104",
+   "name": "H-7104 · 1. kat",
+   "room_number": "H-7104",
+   "floor_id": "kat_1",
+   "xy": [
+    2231,
+    630
+   ],
+   "aliases": [],
+   "routable": false
+  },
+  {
+   "id": "oda_h_7105",
+   "name": "H-7105 · 1. kat",
+   "room_number": "H-7105",
+   "floor_id": "kat_1",
+   "xy": [
+    2234,
+    446
+   ],
+   "aliases": [],
+   "routable": false
+  },
+  {
+   "id": "oda_h_7106",
+   "name": "H-7106 · 1. kat",
+   "room_number": "H-7106",
+   "floor_id": "kat_1",
+   "xy": [
+    2232,
+    387
+   ],
+   "aliases": [],
+   "routable": false
+  },
+  {
+   "id": "oda_h_7108",
+   "name": "H-7108 · 1. kat",
+   "room_number": "H-7108",
+   "floor_id": "kat_1",
+   "xy": [
+    1903,
+    393
+   ],
+   "aliases": [],
+   "routable": false
+  },
+  {
+   "id": "oda_h_7109",
+   "name": "H-7109 · 1. kat",
+   "room_number": "H-7109",
+   "floor_id": "kat_1",
+   "xy": [
+    1903,
+    452
+   ],
+   "aliases": [],
+   "routable": false
+  },
+  {
+   "id": "oda_h_7111",
+   "name": "H-7111 · 1. kat",
+   "room_number": "H-7111",
+   "floor_id": "kat_1",
+   "xy": [
+    1899,
+    803
+   ],
+   "aliases": [],
+   "routable": false
+  },
+  {
+   "id": "oda_h_7001",
+   "name": "H-7001 · Zemin",
+   "room_number": "H-7001",
+   "floor_id": "zemin_kat",
+   "xy": [
+    2121,
+    1148
+   ],
+   "aliases": [],
+   "routable": false
+  },
+  {
+   "id": "oda_h_7002",
+   "name": "H-7002 · Zemin",
+   "room_number": "H-7002",
+   "floor_id": "zemin_kat",
+   "xy": [
+    2120,
+    990
+   ],
+   "aliases": [],
+   "routable": false
+  },
+  {
+   "id": "oda_h_7003",
+   "name": "H-7003 · Zemin",
+   "room_number": "H-7003",
+   "floor_id": "zemin_kat",
+   "xy": [
+    2120,
+    852
+   ],
+   "aliases": [],
+   "routable": false
+  },
+  {
+   "id": "oda_h_7004",
+   "name": "H-7004 · Zemin",
+   "room_number": "H-7004",
+   "floor_id": "zemin_kat",
+   "xy": [
+    2120,
+    664
+   ],
+   "aliases": [],
+   "routable": false
+  },
+  {
+   "id": "oda_h_7005",
+   "name": "H-7005 · Zemin",
+   "room_number": "H-7005",
+   "floor_id": "zemin_kat",
+   "xy": [
+    2121,
+    544
+   ],
+   "aliases": [],
+   "routable": false
+  },
+  {
+   "id": "oda_h_7006",
+   "name": "H-7006 · Zemin",
+   "room_number": "H-7006",
+   "floor_id": "zemin_kat",
+   "xy": [
+    2120,
+    489
+   ],
+   "aliases": [],
+   "routable": false
+  },
+  {
+   "id": "oda_h_7007",
+   "name": "H-7007 · Zemin",
+   "room_number": "H-7007",
+   "floor_id": "zemin_kat",
+   "xy": [
+    1842,
+    491
+   ],
+   "aliases": [],
+   "routable": false
+  },
+  {
+   "id": "oda_h_7008",
+   "name": "H-7008 · Zemin",
+   "room_number": "H-7008",
+   "floor_id": "zemin_kat",
+   "xy": [
+    1842,
+    546
+   ],
+   "aliases": [],
+   "routable": false
+  },
+  {
+   "id": "oda_h_7009",
+   "name": "H-7009 · Zemin",
+   "room_number": "H-7009",
+   "floor_id": "zemin_kat",
+   "xy": [
+    1842,
+    674
+   ],
+   "aliases": [],
+   "routable": false
+  },
+  {
+   "id": "oda_h_7010",
+   "name": "H-7010 · Zemin",
+   "room_number": "H-7010",
+   "floor_id": "zemin_kat",
+   "xy": [
+    1842,
+    853
+   ],
+   "aliases": [],
+   "routable": false
+  },
+  {
+   "id": "oda_h_7011",
+   "name": "H-7011 · Zemin",
+   "room_number": "H-7011",
+   "floor_id": "zemin_kat",
+   "xy": [
+    1842,
+    991
+   ],
+   "aliases": [],
+   "routable": false
+  },
+  {
+   "id": "oda_h_7012",
+   "name": "H-7012 · Zemin",
+   "room_number": "H-7012",
+   "floor_id": "zemin_kat",
+   "xy": [
+    1842,
+    1125
+   ],
+   "aliases": [],
+   "routable": false
+  },
+  {
+   "id": "oda_k_8101",
+   "name": "K-8101 · 1. kat",
+   "room_number": "K-8101",
+   "floor_id": "kat_1",
+   "xy": [
+    1367,
+    1024
+   ],
+   "aliases": [],
+   "routable": false
+  },
+  {
+   "id": "oda_k_8102",
+   "name": "K-8102 · 1. kat",
+   "room_number": "K-8102",
+   "floor_id": "kat_1",
+   "xy": [
+    1367,
+    871
+   ],
+   "aliases": [],
+   "routable": false
+  },
+  {
+   "id": "oda_k_8103",
+   "name": "K-8103 · 1. kat",
+   "room_number": "K-8103",
+   "floor_id": "kat_1",
+   "xy": [
+    1363,
+    685
+   ],
+   "aliases": [],
+   "routable": false
+  },
+  {
+   "id": "oda_k_8104",
+   "name": "K-8104 · 1. kat",
+   "room_number": "K-8104",
+   "floor_id": "kat_1",
+   "xy": [
+    1360,
+    540
+   ],
+   "aliases": [],
+   "routable": false
+  },
+  {
+   "id": "oda_k_8105",
+   "name": "K-8105 · 1. kat",
+   "room_number": "K-8105",
+   "floor_id": "kat_1",
+   "xy": [
+    1357,
+    425
+   ],
+   "aliases": [],
+   "routable": false
+  },
+  {
+   "id": "oda_k_8106",
+   "name": "K-8106 · 1. kat",
+   "room_number": "K-8106",
+   "floor_id": "kat_1",
+   "xy": [
+    1021,
+    420
+   ],
+   "aliases": [],
+   "routable": false
+  },
+  {
+   "id": "oda_k_8107",
+   "name": "K-8107 · 1. kat",
+   "room_number": "K-8107",
+   "floor_id": "kat_1",
+   "xy": [
+    1025,
+    546
+   ],
+   "aliases": [],
+   "routable": false
+  },
+  {
+   "id": "oda_k_8108",
+   "name": "K-8108 · 1. kat",
+   "room_number": "K-8108",
+   "floor_id": "kat_1",
+   "xy": [
+    1023,
+    690
+   ],
+   "aliases": [],
+   "routable": false
+  },
+  {
+   "id": "oda_k_8109",
+   "name": "K-8109 · 1. kat",
+   "room_number": "K-8109",
+   "floor_id": "kat_1",
+   "xy": [
+    1025,
+    877
+   ],
+   "aliases": [],
+   "routable": false
+  },
+  {
+   "id": "oda_k_8110",
+   "name": "K-8110 · 1. kat",
+   "room_number": "K-8110",
+   "floor_id": "kat_1",
+   "xy": [
+    1028,
+    1063
+   ],
+   "aliases": [],
+   "routable": false
+  },
+  {
+   "id": "oda_k_8111",
+   "name": "K-8111 · 1. kat",
+   "room_number": "K-8111",
+   "floor_id": "kat_1",
+   "xy": [
+    1032,
+    1241
+   ],
+   "aliases": [],
+   "routable": false
+  },
+  {
+   "id": "oda_k_8201",
+   "name": "K-8201 · 2. kat",
+   "room_number": "K-8201",
+   "floor_id": "kat_2",
+   "xy": [
+    1353,
+    1106
+   ],
+   "aliases": [],
+   "routable": false
+  },
+  {
+   "id": "oda_k_8202",
+   "name": "K-8202 · 2. kat",
+   "room_number": "K-8202",
+   "floor_id": "kat_2",
+   "xy": [
+    1351,
+    912
+   ],
+   "aliases": [],
+   "routable": false
+  },
+  {
+   "id": "oda_k_8203",
+   "name": "K-8203 · 2. kat",
+   "room_number": "K-8203",
+   "floor_id": "kat_2",
+   "xy": [
+    1350,
+    715
+   ],
+   "aliases": [],
+   "routable": false
+  },
+  {
+   "id": "oda_k_8204",
+   "name": "K-8204 · 2. kat",
+   "room_number": "K-8204",
+   "floor_id": "kat_2",
+   "xy": [
+    1350,
+    563
+   ],
+   "aliases": [],
+   "routable": false
+  },
+  {
+   "id": "oda_k_8205",
+   "name": "K-8205 · 2. kat",
+   "room_number": "K-8205",
+   "floor_id": "kat_2",
+   "xy": [
+    1346,
+    437
+   ],
+   "aliases": [],
+   "routable": false
+  },
+  {
+   "id": "oda_k_8206",
+   "name": "K-8206 · 2. kat",
+   "room_number": "K-8206",
+   "floor_id": "kat_2",
+   "xy": [
+    1007,
+    435
+   ],
+   "aliases": [],
+   "routable": false
+  },
+  {
+   "id": "oda_k_8207",
+   "name": "K-8207 · 2. kat",
+   "room_number": "K-8207",
+   "floor_id": "kat_2",
+   "xy": [
+    1006,
+    562
+   ],
+   "aliases": [],
+   "routable": false
+  },
+  {
+   "id": "oda_k_8208",
+   "name": "K-8208 · 2. kat",
+   "room_number": "K-8208",
+   "floor_id": "kat_2",
+   "xy": [
+    1009,
+    712
+   ],
+   "aliases": [],
+   "routable": false
+  },
+  {
+   "id": "oda_k_8209",
+   "name": "K-8209 · 2. kat",
+   "room_number": "K-8209",
+   "floor_id": "kat_2",
+   "xy": [
+    1011,
+    885
+   ],
+   "aliases": [],
+   "routable": false
+  },
+  {
+   "id": "oda_k_8210",
+   "name": "K-8210 · 2. kat",
+   "room_number": "K-8210",
+   "floor_id": "kat_2",
+   "xy": [
+    1013,
+    1071
+   ],
+   "aliases": [],
+   "routable": false
+  },
+  {
+   "id": "oda_k_8211",
+   "name": "K-8211 · 2. kat",
+   "room_number": "K-8211",
+   "floor_id": "kat_2",
+   "xy": [
+    1014,
+    1282
+   ],
+   "aliases": [],
+   "routable": false
+  },
+  {
+   "id": "oda_k_8001",
+   "name": "K-8001 · Zemin",
+   "room_number": "K-8001",
+   "floor_id": "zemin_kat",
+   "xy": [
+    1390,
+    1094
+   ],
+   "aliases": [],
+   "routable": false
+  },
+  {
+   "id": "oda_k_8002",
+   "name": "K-8002 · Zemin",
+   "room_number": "K-8002",
+   "floor_id": "zemin_kat",
+   "xy": [
+    1388,
+    1041
+   ],
+   "aliases": [],
+   "routable": false
+  },
+  {
+   "id": "oda_k_8003",
+   "name": "K-8003 · Zemin",
+   "room_number": "K-8003",
+   "floor_id": "zemin_kat",
+   "xy": [
+    1386,
+    921
+   ],
+   "aliases": [],
+   "routable": false
+  },
+  {
+   "id": "oda_k_8004",
+   "name": "K-8004 · Zemin",
+   "room_number": "K-8004",
+   "floor_id": "zemin_kat",
+   "xy": [
+    1385,
+    754
+   ],
+   "aliases": [],
+   "routable": false
+  },
+  {
+   "id": "oda_k_8005",
+   "name": "K-8005 · Zemin",
+   "room_number": "K-8005",
+   "floor_id": "zemin_kat",
+   "xy": [
+    1381,
+    654
+   ],
+   "aliases": [],
+   "routable": false
+  },
+  {
+   "id": "oda_k_8006",
+   "name": "K-8006 · Zemin",
+   "room_number": "K-8006",
+   "floor_id": "zemin_kat",
+   "xy": [
+    1381,
+    598
+   ],
+   "aliases": [],
+   "routable": false
+  },
+  {
+   "id": "oda_k_8007",
+   "name": "K-8007 · Zemin",
+   "room_number": "K-8007",
+   "floor_id": "zemin_kat",
+   "xy": [
+    1382,
+    542
+   ],
+   "aliases": [],
+   "routable": false
+  },
+  {
+   "id": "oda_k_8008",
+   "name": "K-8008 · Zemin",
+   "room_number": "K-8008",
+   "floor_id": "zemin_kat",
+   "xy": [
+    1381,
+    486
+   ],
+   "aliases": [],
+   "routable": false
+  },
+  {
+   "id": "oda_k_8009",
+   "name": "K-8009 · Zemin",
+   "room_number": "K-8009",
+   "floor_id": "zemin_kat",
+   "xy": [
+    1101,
+    484
+   ],
+   "aliases": [],
+   "routable": false
+  },
+  {
+   "id": "oda_k_8010",
+   "name": "K-8010 · Zemin",
+   "room_number": "K-8010",
+   "floor_id": "zemin_kat",
+   "xy": [
+    1100,
+    538
+   ],
+   "aliases": [],
+   "routable": false
+  },
+  {
+   "id": "oda_k_8011",
+   "name": "K-8011 · Zemin",
+   "room_number": "K-8011",
+   "floor_id": "zemin_kat",
+   "xy": [
+    1102,
+    595
+   ],
+   "aliases": [],
+   "routable": false
+  },
+  {
+   "id": "oda_k_8012",
+   "name": "K-8012 · Zemin",
+   "room_number": "K-8012",
+   "floor_id": "zemin_kat",
+   "xy": [
+    1105,
+    652
+   ],
+   "aliases": [],
+   "routable": false
+  },
+  {
+   "id": "oda_k_8013",
+   "name": "K-8013 · Zemin",
+   "room_number": "K-8013",
+   "floor_id": "zemin_kat",
+   "xy": [
+    1104,
+    753
+   ],
+   "aliases": [],
+   "routable": false
+  },
+  {
+   "id": "oda_k_8014",
+   "name": "K-8014 · Zemin",
+   "room_number": "K-8014",
+   "floor_id": "zemin_kat",
+   "xy": [
+    1104,
+    919
+   ],
+   "aliases": [],
+   "routable": false
+  },
+  {
+   "id": "oda_k_8015",
+   "name": "K-8015 · Zemin",
+   "room_number": "K-8015",
+   "floor_id": "zemin_kat",
+   "xy": [
+    1104,
+    1088
+   ],
+   "aliases": [],
+   "routable": false
+  },
+  {
+   "id": "oda_k_8016",
+   "name": "K-8016 · Zemin",
+   "room_number": "K-8016",
+   "floor_id": "zemin_kat",
+   "xy": [
+    1107,
+    1203
+   ],
+   "aliases": [],
+   "routable": false
+  },
+  {
+   "id": "oda_k_8017",
+   "name": "K-8017 · Zemin",
+   "room_number": "K-8017",
+   "floor_id": "zemin_kat",
+   "xy": [
+    1107,
+    1265
+   ],
+   "aliases": [],
+   "routable": false
+  },
+  {
+   "id": "oda_k_8018",
+   "name": "K-8018 · Zemin",
+   "room_number": "K-8018",
+   "floor_id": "zemin_kat",
+   "xy": [
+    1108,
+    1325
+   ],
+   "aliases": [],
+   "routable": false
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "etiket:kat_3:oda_1",
+   "name": "M-9301",
+   "node_ids": [
+    "kat_3:door_m_9301_kapi_25"
+   ],
+   "room_number": "M-9301",
+   "routable": true,
+   "xy": [
+    1786.5,
+    1583.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "etiket:kat_3:oda_10",
+   "name": "G-6308",
+   "node_ids": [
+    "kat_3:door_g_6308_kapi_8"
+   ],
+   "room_number": "G-6308",
+   "routable": true,
+   "xy": [
+    2508.5,
+    1642.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "etiket:kat_3:oda_11",
+   "name": "G-6309 · Bilgisayar Mühendisliği Toplantı Odası",
+   "node_ids": [
+    "kat_3:door_g_6309_kapi_9"
+   ],
+   "room_number": "G-6309",
+   "routable": true,
+   "xy": [
+    2589.0,
+    1643.5
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "etiket:kat_3:oda_12",
+   "name": "G-6310",
+   "node_ids": [
+    "kat_3:door_g_6310_kapi_10"
+   ],
+   "room_number": "G-6310",
+   "routable": true,
+   "xy": [
+    2660.5,
+    1645.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "etiket:kat_3:oda_13",
+   "name": "G-6311 · Bilgisayar Mühendisliği Bölüm Başkanlığı",
+   "node_ids": [
+    "kat_3:door_g_6311_kapi_11"
+   ],
+   "room_number": "G-6311",
+   "routable": true,
+   "xy": [
+    2740.0,
+    1645.5
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "etiket:kat_3:oda_15",
+   "name": "G-6312",
+   "node_ids": [
+    "kat_3:door_g_6312_kapi_13"
+   ],
+   "room_number": "G-6312",
+   "routable": true,
+   "xy": [
+    2715.0,
+    1371.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "etiket:kat_3:oda_16",
+   "name": "G-6313",
+   "node_ids": [
+    "kat_3:door_g_6313_kapi_14"
+   ],
+   "room_number": "G-6313",
+   "routable": true,
+   "xy": [
+    2661.5,
+    1372.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "etiket:kat_3:oda_17",
+   "name": "G-6314 · Gıda Mühendisliği Bölüm Başkanlığı",
+   "node_ids": [
+    "kat_3:door_g_6314_kapi_15"
+   ],
+   "room_number": "G-6314",
+   "routable": true,
+   "xy": [
+    2593.0,
+    1370.5
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "etiket:kat_3:oda_18",
+   "name": "G-6315",
+   "node_ids": [
+    "kat_3:door_g_6315_kapi_16"
+   ],
+   "room_number": "G-6315",
+   "routable": true,
+   "xy": [
+    2510.0,
+    1369.5
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "etiket:kat_3:oda_19",
+   "name": "G-6316",
+   "node_ids": [
+    "kat_3:door_g_6316_kapi_17"
+   ],
+   "room_number": "G-6316",
+   "routable": true,
+   "xy": [
+    2421.0,
+    1372.5
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "etiket:kat_3:oda_20",
+   "name": "G-6317",
+   "node_ids": [
+    "kat_3:door_g_6317_kapi_18"
+   ],
+   "room_number": "G-6317",
+   "routable": true,
+   "xy": [
+    2339.0,
+    1370.5
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "etiket:kat_3:oda_21",
+   "name": "G-6318",
+   "node_ids": [
+    "kat_3:door_g_6318_kapi_19"
+   ],
+   "room_number": "G-6318",
+   "routable": true,
+   "xy": [
+    2270.5,
+    1372.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "etiket:kat_3:oda_22",
+   "name": "G-6319",
+   "node_ids": [
+    "kat_3:door_g_6319_kapi_20"
+   ],
+   "room_number": "G-6319",
+   "routable": true,
+   "xy": [
+    2213.0,
+    1371.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "etiket:kat_3:oda_23",
+   "name": "G-6320",
+   "node_ids": [
+    "kat_3:door_g_6320_kapi_21"
+   ],
+   "room_number": "G-6320",
+   "routable": true,
+   "xy": [
+    2154.0,
+    1369.5
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "etiket:kat_3:oda_24",
+   "name": "oda_24",
+   "node_ids": [
+    "kat_3:door_oda_24_kapi_23"
+   ],
+   "room_number": "",
+   "routable": true,
+   "xy": [
+    2026.5,
+    1370.5
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "etiket:kat_3:oda_26",
+   "name": "G-6321 · G.3.K. Elek Odası",
+   "node_ids": [
+    "kat_3:door_g_6321_kapi_22"
+   ],
+   "room_number": "G-6321",
+   "routable": true,
+   "xy": [
+    2106.5,
+    1372.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "etiket:kat_3:oda_27",
+   "name": "M-9302 · Yazılım Laboratuvarı",
+   "node_ids": [
+    "kat_3:door_m_9302_kapi_26"
+   ],
+   "room_number": "M-9302",
+   "routable": true,
+   "xy": [
+    1618.5,
+    1581.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "etiket:kat_3:oda_28",
+   "name": "M-9303 · Bilgisayar Laboratuvarı",
+   "node_ids": [
+    "kat_3:door_m_9303_kapi_27"
+   ],
+   "room_number": "M-9303",
+   "routable": true,
+   "xy": [
+    1450.5,
+    1583.5
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "etiket:kat_3:oda_29",
+   "name": "M-9304 · Rüzgar Enerjisi Bilgisayar Laboratuvarı",
+   "node_ids": [
+    "kat_3:door_m_9304_kapi_28"
+   ],
+   "room_number": "M-9304",
+   "routable": true,
+   "xy": [
+    1280.0,
+    1585.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "etiket:kat_3:oda_3",
+   "name": "G-6301",
+   "node_ids": [
+    "kat_3:door_g_6301_kapi_1"
+   ],
+   "room_number": "G-6301",
+   "routable": true,
+   "xy": [
+    2032.0,
+    1640.5
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "etiket:kat_3:oda_30",
+   "name": "M-9305",
+   "node_ids": [
+    "kat_3:door_m_9305_kapi_29"
+   ],
+   "room_number": "M-9305",
+   "routable": true,
+   "xy": [
+    1104.5,
+    1585.5
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "etiket:kat_3:oda_31",
+   "name": "M9306",
+   "node_ids": [
+    "kat_3:door_m9306_kapi_30"
+   ],
+   "room_number": "M9306",
+   "routable": true,
+   "xy": [
+    937.0,
+    1589.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "etiket:kat_3:oda_32",
+   "name": "M-9307",
+   "node_ids": [
+    "kat_3:door_m_9307_kapi_31"
+   ],
+   "room_number": "M-9307",
+   "routable": true,
+   "xy": [
+    768.5,
+    1591.5
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "etiket:kat_3:oda_33",
+   "name": "M-9308",
+   "node_ids": [
+    "kat_3:door_m_9308_kapi_32"
+   ],
+   "room_number": "M-9308",
+   "routable": true,
+   "xy": [
+    601.0,
+    1590.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "etiket:kat_3:oda_35",
+   "name": "Engelli Wc",
+   "node_ids": [
+    "kat_3:door_oda_35_kapi_24"
+   ],
+   "room_number": "",
+   "routable": true,
+   "xy": [
+    2042.0,
+    1299.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "etiket:kat_3:oda_38",
+   "name": "H-7301 · Simülasyon Laboratuvarı",
+   "node_ids": [
+    "kat_3:door_h_7301_kapi_34"
+   ],
+   "room_number": "H-7301",
+   "routable": true,
+   "xy": [
+    2042.5,
+    1181.5
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "etiket:kat_3:oda_39",
+   "name": "H-7302 · Ergonomi Laboratuvarı",
+   "node_ids": [
+    "kat_3:door_h_7302_kapi_35"
+   ],
+   "room_number": "H-7302",
+   "routable": true,
+   "xy": [
+    2046.0,
+    1011.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "etiket:kat_3:oda_4",
+   "name": "G-6302",
+   "node_ids": [
+    "kat_3:door_g_6302_kapi_2"
+   ],
+   "room_number": "G-6302",
+   "routable": true,
+   "xy": [
+    2089.5,
+    1642.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "etiket:kat_3:oda_40",
+   "name": "H-7303 · Üretim Araştırma Laboratuvarı",
+   "node_ids": [
+    "kat_3:door_h_7303_kapi_36"
+   ],
+   "room_number": "H-7303",
+   "routable": true,
+   "xy": [
+    2048.5,
+    853.5
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "etiket:kat_3:oda_41",
+   "name": "H-7304",
+   "node_ids": [
+    "kat_3:door_h_7304_kapi_37"
+   ],
+   "room_number": "H-7304",
+   "routable": true,
+   "xy": [
+    2050.5,
+    642.5
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "etiket:kat_3:oda_42",
+   "name": "H-7305",
+   "node_ids": [
+    "kat_3:door_h_7305_kapi_47"
+   ],
+   "room_number": "H-7305",
+   "routable": true,
+   "xy": [
+    2053.5,
+    484.5
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "etiket:kat_3:oda_43",
+   "name": "H-7306",
+   "node_ids": [
+    "kat_3:door_h_7306_kapi_48"
+   ],
+   "room_number": "H-7306",
+   "routable": true,
+   "xy": [
+    2054.0,
+    419.5
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "etiket:kat_3:oda_45",
+   "name": "H-7307 · Ebitet endüstri mühendisliği bölümü. Öğrenci kariyer ve iletişim ofis",
+   "node_ids": [
+    "kat_3:door_h_7307_kapi_46"
+   ],
+   "room_number": "H-7307",
+   "routable": true,
+   "xy": [
+    1731.5,
+    358.5
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "etiket:kat_3:oda_46",
+   "name": "H-7308",
+   "node_ids": [
+    "kat_3:door_h_7308_kapi_45"
+   ],
+   "room_number": "H-7308",
+   "routable": true,
+   "xy": [
+    1731.5,
+    423.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "etiket:kat_3:oda_47",
+   "name": "H-7309",
+   "node_ids": [
+    "kat_3:door_h_7309_kapi_44"
+   ],
+   "room_number": "H-7309",
+   "routable": true,
+   "xy": [
+    1730.5,
+    487.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "etiket:kat_3:oda_48",
+   "name": "H-7310",
+   "node_ids": [
+    "kat_3:door_h_7310_kapi_42",
+    "kat_3:door_h_7310_kapi_43"
+   ],
+   "room_number": "H-7310",
+   "routable": true,
+   "xy": [
+    1730.5,
+    643.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "etiket:kat_3:oda_49",
+   "name": "H-7311",
+   "node_ids": [
+    "kat_3:door_h_7311_kapi_41"
+   ],
+   "room_number": "H-7311",
+   "routable": true,
+   "xy": [
+    1726.0,
+    852.5
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "etiket:kat_3:oda_5",
+   "name": "G-6303",
+   "node_ids": [
+    "kat_3:door_g_6303_kapi_3"
+   ],
+   "room_number": "G-6303",
+   "routable": true,
+   "xy": [
+    2154.0,
+    1642.5
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "etiket:kat_3:oda_50",
+   "name": "H-7312",
+   "node_ids": [
+    "kat_3:door_h_7312_kapi_40"
+   ],
+   "room_number": "H-7312",
+   "routable": true,
+   "xy": [
+    1726.5,
+    1013.5
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "etiket:kat_3:oda_51",
+   "name": "H-7313",
+   "node_ids": [
+    "kat_3:door_h_7313_kapi_39"
+   ],
+   "room_number": "H-7313",
+   "routable": true,
+   "xy": [
+    1723.0,
+    1155.0
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "etiket:kat_3:oda_52",
+   "name": "Bayan WC",
+   "node_ids": [
+    "kat_3:door_oda_52_kapi_38"
+   ],
+   "room_number": "",
+   "routable": true,
+   "xy": [
+    1726.5,
+    1245.5
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "etiket:kat_3:oda_6",
+   "name": "G-6304",
+   "node_ids": [
+    "kat_3:door_g_6304_kapi_4"
+   ],
+   "room_number": "G-6304",
+   "routable": true,
+   "xy": [
+    2214.0,
+    1642.5
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "etiket:kat_3:oda_7",
+   "name": "G-6305",
+   "node_ids": [
+    "kat_3:door_g_6305_kapi_5"
+   ],
+   "room_number": "G-6305",
+   "routable": true,
+   "xy": [
+    2269.5,
+    1643.5
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "etiket:kat_3:oda_8",
+   "name": "G-6306",
+   "node_ids": [
+    "kat_3:door_g_6306_kapi_6"
+   ],
+   "room_number": "G-6306",
+   "routable": true,
+   "xy": [
+    2337.0,
+    1641.5
+   ]
+  },
+  {
+   "floor_id": "kat_3",
+   "id": "etiket:kat_3:oda_9",
+   "name": "G-6307",
+   "node_ids": [
+    "kat_3:door_g_6307_kapi_7"
+   ],
+   "room_number": "G-6307",
+   "routable": true,
+   "xy": [
+    2418.5,
+    1643.0
+   ]
+  }
+ ],
+ "north_offset_deg": 0,
+ "floor_connections": [
+  {
+   "source": "zemin_kat:merdiven",
+   "target": "kat_1:merdiven",
+   "kind": "stairs"
+  },
+  {
+   "source": "kat_1:merdiven",
+   "target": "kat_2:merdiven",
+   "kind": "stairs"
+  },
+  {
+   "source": "kat_2:merdiven",
+   "target": "kat_3:stairs_oda_53",
+   "kind": "stairs"
+  }
+ ]
 }

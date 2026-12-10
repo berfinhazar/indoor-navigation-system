@@ -18,12 +18,14 @@ void main() {
   final veri =
       jsonDecode(File.fromUri(referans).readAsStringSync())
           as Map<String, dynamic>;
-  esit(graf.semaSurumu, veri['schema_version'], 'Şema sürümü');
+  esit(graf.semaSurumu, 3, 'Şema sürümü');
   esit(graf.katlar.length, 4, 'Kat sayısı');
-  esit(graf.katlar['kat_3']!.grafHazir, false, '3. katın hazırlık durumu');
-  esit(graf.katlar['kat_3']!.pikselMetre, null, '3. kat ölçeği');
-  esit(graf.katBaglantilari.length, 2, 'Kat bağlantıları');
-  esit(graf.odalar.length, 83, 'Katalog oda sayısı');
+  // kat_3 saha etiketlerinden birleştirildi (kat3_etiketlerini_birlestir.py).
+  esit(graf.katlar['kat_3']!.grafHazir, true, '3. katın hazırlık durumu');
+  esit(graf.katlar['kat_3']!.pikselMetre, 18.1, '3. kat ölçeği');
+  esit(graf.katBaglantilari.length, 3, 'Kat bağlantıları');
+  esit(graf.hedefler.values.where((h) => h.katId == 'kat_3').length, 45,
+      '3. kat hedef sayısı');
 
   referansiKarsilastir(graf, veri['cases'] as List);
   final hibrit = Platform.script.resolve('veri/hibrit_graf.json');

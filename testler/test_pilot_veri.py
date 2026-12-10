@@ -34,9 +34,14 @@ class PilotVeriTestleri(unittest.TestCase):
         self.model['edges'].pop(2)
         self.assertIn('zemin_kat: 2 bağlı bileşen', '\n'.join(pilot_dogrula(self.model)))
 
-    def test_grafi_hazirlanmamis_katta_dugum_reddedilir(self):
-        self.model['nodes'].append(dict(id='erken_dugum', floor_id='kat_3', xy=[20, 20]))
-        self.assertIn('kat_3: grafı hazırlanmamış katta düğüm bulunmamalı',
+    def test_grafi_olmayan_katta_dugum_reddedilir(self):
+        # kat_3 artık hazır; hazır olmayan bir kat için kuralı sına.
+        self.model['floors'].append(dict(id='kat_9', name='9. kat', width=100,
+                                        height=100, pixels_per_metre=None,
+                                        scale_verified=False,
+                                        mapping_status='unmapped'))
+        self.model['nodes'].append(dict(id='erken_dugum', floor_id='kat_9', xy=[20, 20]))
+        self.assertIn('kat_9: grafı hazırlanmamış katta düğüm bulunmamalı',
                       '\n'.join(pilot_dogrula(self.model)))
 
     def test_yetim_dugum(self):
