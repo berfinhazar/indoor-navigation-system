@@ -67,4 +67,4 @@ Yerel rota ve hareket testleri, gerçek yürüyüş denemesinden önce kontrol e
 | `veriler/kaynak_kat_planlari/` | Pilot kat planlarının PNG görselleri |
 | `testler/` | Python regresyon testleri |
 
-Yöntemler ve proje kapsamı için [geliştirme planına](proje_gelistirme_plani.md) bakın.
+Yöntemler ve proje kapsamı için [geliştirme planına](proje_gelistirme_plani.md) bakabilirsiniz.
