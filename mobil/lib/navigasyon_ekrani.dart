@@ -315,7 +315,10 @@ class _NavigasyonEkraniState extends State<NavigasyonEkrani>
         }
       }
     });
-    if (!vardi && nav.vardi) varisiBildir(nav);
+    if (!vardi && nav.vardi) {
+      varisiBildir(nav);
+      durdur('Varış noktasına ulaştınız.');
+    }
     if (eskiRota != nav.rota) sonSes = null;
     sesliTalimat(nav);
   }
@@ -323,7 +326,7 @@ class _NavigasyonEkraniState extends State<NavigasyonEkrani>
   void varisiBildir(NavigasyonDurumu nav) {
     ScaffoldMessenger.of(
       context,
-    ).showSnackBar(SnackBar(content: Text(nav.mesaj ?? 'Hedefe vardınız.')));
+    ).showSnackBar(const SnackBar(content: Text('Varış noktasına ulaştınız.')));
   }
 
   Future<void> sahaGunlugunuAc(NavigasyonDurumu nav) async {
@@ -722,7 +725,7 @@ class _NavigasyonEkraniState extends State<NavigasyonEkrani>
                       const SizedBox(width: 10),
                       Expanded(
                         child: Text(
-                          talimat?.metin ?? 'Hedefe vardınız',
+                          talimat?.metin ?? 'Varış noktasına ulaştınız',
                           style: const TextStyle(
                             color: Colors.white,
                             fontWeight: FontWeight.w700,
@@ -924,6 +927,16 @@ class _NavigasyonEkraniState extends State<NavigasyonEkrani>
               Padding(
                 padding: const EdgeInsets.only(bottom: 5),
                 child: Text(uyari, style: const TextStyle(fontSize: 12)),
+              ),
+            if (!nav.vardi && nav.rota != null)
+              OutlinedButton.icon(
+                onPressed: () {
+                  setState(nav.varisiOnayla);
+                  durdur('Varış noktasına ulaştınız.');
+                  varisiBildir(nav);
+                },
+                icon: const Icon(Icons.flag_outlined),
+                label: const Text('Ulaştım'),
               ),
             if (ornek && nav.beklenenKat == null)
               Wrap(

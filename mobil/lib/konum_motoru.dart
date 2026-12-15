@@ -81,6 +81,9 @@ class KonumMotoru {
   static const _yonToleransi = 25.0;
   static const _qrGuvenYaricapi = 0.5;
   static const _adimBasinaBelirsizlik = 0.1;
+  static const _azamiAdimSicramasiMetre = 1.2;
+  static const _snapYariCapiMetre = 3.0;
+  static const _ileriIzinMetre = 0.35;
 
   final double _pikselMetre;
   final double _dikeyPikselMetre;
@@ -117,7 +120,7 @@ class KonumMotoru {
     final mesafe = adimMetre * _pikselMetre;
     // İzdüşümü odometriye geri beslemek ardışık sapmayı gizleyebilir.
     final onceki = _durum.tahminiKonum;
-    final tahmin = adimIlerle(
+    var tahmin = adimIlerle(
       onceki,
       mesafe,
       yon,
@@ -126,7 +129,39 @@ class KonumMotoru {
     if (!_gecerliNokta(tahmin))
       throw ArgumentError.value(adimMetre, 'adimMetre');
 
-    final esleme = _esle(_metreyeCevir(tahmin), _durum.ilerleme);
+    // Rota geometrisinden fiziksel olarak uzaklaşan kestirimleri haritaya
+    // sıçratma; tek adımın güvenli mesafe sınırında tut.
+    final oncekiMetre = _metreyeCevir(onceki);
+    var tahminMetre = _metreyeCevir(tahmin);
+    final gercekAdim = math.sqrt(_uzaklikKaresi(oncekiMetre, tahminMetre));
+    if (gercekAdim > _azamiAdimSicramasiMetre) {
+      final oran = _azamiAdimSicramasiMetre / gercekAdim;
+      tahminMetre = (
+        x: oncekiMetre.x + (tahminMetre.x - oncekiMetre.x) * oran,
+        y: oncekiMetre.y + (tahminMetre.y - oncekiMetre.y) * oran,
+      );
+      tahmin = (
+        x: tahminMetre.x * _pikselMetre,
+        y: tahminMetre.y * _dikeyPikselMetre,
+      );
+    }
+    final esleme = _esle(tahminMetre, _durum.ilerleme, mesafe);
+    if (math.sqrt(esleme.uzaklikKaresi) > _snapYariCapiMetre) {
+      _adimSayisi++;
+      final sapti = math.sqrt(esleme.uzaklikKaresi) > _sapmaEsigi;
+      _ardisikSapma = sapti ? _ardisikSapma + 1 : 0;
+      return _durum = _durumOlustur(
+        tahmin,
+        (
+          konum: _metreyeCevir(_durum.eslenenKonum),
+          ilerleme: _durum.ilerleme,
+          uzaklikKaresi: esleme.uzaklikKaresi,
+          kenarYonu: _eslenenKenarYonu,
+        ),
+        yonHizala(yon),
+        _ardisikSapma == _sapmaGuncellemeSayisi,
+      );
+    }
     final sapti = math.sqrt(esleme.uzaklikKaresi) > _sapmaEsigi;
     _ardisikSapma = sapti ? _ardisikSapma + 1 : 0;
     _adimSayisi++;
@@ -152,7 +187,11 @@ class KonumMotoru {
   Nokta _metreyeCevir(Nokta piksel) =>
       (x: piksel.x / _pikselMetre, y: piksel.y / _dikeyPikselMetre);
 
-  _Esleme _esle(Nokta konum, double oncekiIlerleme) {
+  _Esleme _esle(
+    Nokta konum,
+    double oncekiIlerleme, [
+    double ileriSinir = double.infinity,
+  ]) {
     if (_kenarlar.isEmpty) {
       return (
         konum: _ilkNokta,
@@ -175,6 +214,10 @@ class KonumMotoru {
       );
       final uzaklik = _uzaklikKaresi(konum, izdusum);
       final ilerleme = kenar.birikim + oran * kenar.uzunluk;
+      if (ilerleme < oncekiIlerleme - 0.05 ||
+          ilerleme > oncekiIlerleme + ileriSinir + _ileriIzinMetre) {
+        continue;
+      }
       if (enYakin == null ||
           uzaklik < enYakin.uzaklikKaresi ||
           (uzaklik == enYakin.uzaklikKaresi &&

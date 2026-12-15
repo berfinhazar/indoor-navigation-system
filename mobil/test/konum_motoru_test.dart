@@ -97,6 +97,20 @@ void main() {
   );
   yakin(yuru(kuzey, 355).planYonu!, 0, '360° sarmalında yön hizalama');
 
+  final sicrama = duzMotor();
+  final guvenliKonum = sicrama.durum.eslenenKonum;
+  final sicramaSonucu = sicrama.adimEkle(adimMetre: 4, planYonu: 0);
+  yakin(
+    sicramaSonucu.eslenenKonum.x,
+    guvenliKonum.x,
+    'Uzak paralel kenara atlamayı engelle',
+  );
+  yakin(
+    sicramaSonucu.eslenenKonum.y,
+    guvenliKonum.y,
+    'Uzak rota dışı kestirimi sabitle',
+  );
+
   final tekNokta = KonumMotoru(
     parca: (katId: 'zemin', noktalar: [nokta(0, 0), nokta(0, 0)]),
     pikselMetre: 10,

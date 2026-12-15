@@ -134,6 +134,14 @@ class NavigasyonDurumu {
     _rotayiSil();
   }
 
+  /// Kullanıcı varışı doğruladığında rotayı tamamlar.
+  void varisiOnayla() {
+    if (rota == null || vardi) return;
+    vardi = true;
+    mesaj = 'Varış noktasına ulaştınız.';
+    _olay(SahaOlayi.varis);
+  }
+
   void yonGuncelle(double? planYonu) {
     yon = planYonu == null ? null : _motor?.yonHizala(planYonu) ?? planYonu;
   }
