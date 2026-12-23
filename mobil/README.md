@@ -1,14 +1,17 @@
 # Kapalı alan konum takibi
 
 Flutter prototipi, Mühendislik Ek Binası'nın dört kat planını ve pilot
-referans noktalarını yerel varlık olarak açar. 3. kat planı görüntülenebilir,
-rota ağı ve ölçek etiketleme sonrasında hazırlanacaktır. Kat planı, metin arama, rota ve hareket
+referans noktalarını yerel varlık olarak açar. 3. katın oda, kapı ve koridor etiketleri ile rota ağı pilota eklendi.
+Öğretim elemanı odalarının bulunduğu bölüm ölçüldü ve bu bölümde yürüyüş denemesi yapıldı; kalan alanların ölçümü ve testleri planlandı. Kat planı, metin arama, rota ve hareket
 takibi telefon üzerinde işler. Sesle hedef arama, iOS'un cihazda Türkçe
 tanımayı desteklemesine bağlıdır.
 
 İmzalı iOS derlemesinin iPhone 13'e kurulup açıldığı doğrulandı. Aşağıdaki
-testler sensörsüz rota ve konum davranışını denetler. Sahada yürüyüş,
-çevrimdışı ses ve CSV paylaşımının cihazda uçtan uca doğrulaması bekleniyor.
+testler sensörsüz rota ve konum davranışını denetler. 10 Aralık 2026’da gerçek
+yürüyüş denemeleri yapıldı; CSV günlükleri ve ekran kaydı alındı. Gecikme,
+konum kayması ve varış bildirimi sorunları gözlendi. 15 Aralık’taki konum ve
+varış düzenlemelerinin ardından cihazda tekrar saha testi henüz yapılmadı.
+Çevrimdışı Türkçe ses tanıma ayrıca doğrulanacak.
 
 ## iPhone 13 deneyi
 
@@ -57,7 +60,10 @@ adım güncellemesinden itibaren alınan geçerli açıların dairesel ortalamas
 kullanılır. Böylece 359° ve 1° gibi örnekler 0° çevresinde birleşir. Örnekler
 yetersiz veya birbirine zıtsa ilgili adımlar işlenemeyen adım sayısına eklenir.
 
-Adım uzunluğu varsayılan olarak 0,70 m ve pilot ölçeği 20 piksel/metredir.
+Adım uzunluğu varsayılan olarak 0,70 m’dir. Ölçek kat verisinden alınır:
+zemin, 1. ve 2. katta geçici 20 px/m; 3. katta yatay 18,1 px/m ve
+düşey 30,9 px/m değerleri tanımlıdır. Üçüncü kattaki kısmi ölçüm,
+bütün katların ölçek doğrulamasının tamamlandığı anlamına gelmez.
 Takip ön planda ve QR ile belirlenen katta çalışır. Kat değiştirdiğinizde yeni
 katın QR kodunu okutun. QR bulunmayan noktadan otomatik başlangıç, sensörle kat
 değişimi algılama ve duvar geometrisiyle konum düzeltme araştırma konularıdır.
@@ -80,10 +86,10 @@ Mobil ekranın kullandığı saf Dart graf yükleme, rota hesabı ve oda aramas�
 depo kökünden aşağıdaki komutla ek paket kurmadan test edilebilir.
 
 ```sh
-dart mobil/test/rota_test.dart
+dart --enable-asserts mobil/test/rota_test.dart
 ```
 
-Test, sürüm 2 pilot verisini ve Python rota servisinin
+Test, şema sürümü 3 olan dört katlı pilot verisini ve Python rota servisinin
 [`test/veri/rota_referans.json`](test/veri/rota_referans.json) çıktısını okur.
 Düğüm sırasını, mesafeyi, kat parçalarını, talimatları ve hata mesajlarını
 karşılaştırır.
@@ -96,7 +102,7 @@ adımda 0,1 m artar. Bu değerler saha kalibrasyonu bekleyen varsayımlardır.
 Motorun sensörsüz testini depo kökünden çalıştırın.
 
 ```sh
-dart mobil/test/konum_motoru_test.dart
+dart --enable-asserts mobil/test/konum_motoru_test.dart
 ```
 
 ## Navigasyon ekranı
@@ -113,7 +119,7 @@ serbest gezinme harita üzerindeki düğmelerle seçilebilir. Kat geçişinde
 dışına çıktığında yakın bir bağlantıdan yeniden rota denenir. Uygun bağlantı
 bulunamazsa konumu QR ile düzeltmek gerekir.
 
-Pilot rota ve ölçek saha doğrulaması bekler. iPhone’da mikrofon düğmesi
+Pilot rota ve ölçek için saha doğrulaması henüz tüm alanlarda tamamlanmadı. iPhone’da mikrofon düğmesi
 Apple Speech ile kısa bir Türkçe hedef dinler. Sonuç ekranda onaylanınca
 hedef seçilir. Cihaz çevrimdışı Türkçe tanımayı desteklemiyorsa metin
 araması kullanılabilir. Sesli talimatlar ayarlardan kapatılabilir ve
@@ -121,7 +127,7 @@ cihazdaki Türkçe sistem seslerini kullanır. Türkçe tanıma kalitesi ve
 uçak modundaki ses akışı cihazda doğrulanmalıdır.
 
 ```sh
-dart mobil/test/navigasyon_durumu_test.dart
+dart --enable-asserts mobil/test/navigasyon_durumu_test.dart
 ```
 
 ## Saha günlüğü
