@@ -1,46 +1,54 @@
 # Kat Planı Tabanlı Donanımsız Kapalı Alan Navigasyon Sistemi
 
-Balıkesir Üniversitesi Bilgisayar Mühendisliği bitirme projesi. Sistem, binaya ek konumlandırma donanımı kurmadan kat planı ve telefon sensörleriyle kapalı alanda yönlendirme sağlamayı amaçlar. Mühendislik Ek Binası pilotunda zemin, 1., 2. ve 3. kat planları kullanılır.
+Balıkesir Üniversitesi Bilgisayar Mühendisliği bitirme projesi kapsamında, mevcut kat planları ve akıllı telefonun hareket sensörleri kullanılarak kapalı alan navigasyon prototipi geliştirildi. Pilot uygulama Mühendislik Ek Binası üzerinde hazırlandı; mobil uygulama iPhone 13 üzerinde denendi.
 
-## Sistem nasıl çalışır?
+“Donanımsız” ifadesi, binaya ek BLE işaretçisi veya UWB istasyonu gibi elektronik konumlandırma donanımı kurulmaması anlamında kullanıldı. Başlangıç konumu için QR referansı, yürüyüş sırasında konum kestirimi için telefonun adım ve yön verileri kullanıldı.
 
-1. Kullanıcı bir QR kodla başlangıç katını, konumunu ve bakış yönünü belirler.
-2. Uygulama hedefi yerel oda kataloğunda arar ve bağlı düğümler üzerinde Dijkstra ile rota hesaplar.
-3. iOS adım ve yön verisinden konum tahmin edilir, aktif rotaya eşlenir ve haritada gösterilir. Sapmada yakındaki bağlantıdan yeni rota denenir. Kat değişiminden sonra konum yeni katın QR koduyla doğrulanır.
+## Uygulamanın çalışma akışı
 
-Mobil rota hesabı, kat planı ve hareket takibi cihaz üzerinde çalışır. Python araçları kat planı etiketleme, veri doğrulama ve rota karşılaştırması için kullanılır.
+1. Başlangıç katı, konumu ve bakış yönü QR koduyla tanımlandı.
+2. Oda numarası veya hedef adıyla arama yapılarak graf üzerinde Dijkstra algoritmasıyla rota hesaplandı.
+3. iOS hareket verilerinden PDR ile konum kestirimi yapıldı; kestirim etkin rotaya eşlenerek haritada gösterildi.
+4. Rotadan sapma durumunda yakın bağlantı üzerinden yeniden rota hesaplama ve QR ile konum düzeltme akışları eklendi.
+5. Kat değişiminden sonra yeni katın QR referansıyla konumun yeniden doğrulanması esas alındı.
 
-## Pilot kapsamı ve doğrulama
+Kat planları, oda kataloğu ve rota verileri mobil uygulamanın yerel varlıklarında tutuldu. Temel rota hesabı cihaz üzerinde çalışacak şekilde hazırlandı.
 
-| Bileşen | Durum |
+## Geliştirilen bileşenler
+
+- **Kat Planı Atölyesi:** Oda sınırları, kapı noktaları, koridor çizgileri ve başlangıç referansları için manuel etiketleme ve plan üzerinde doğrulama araçları geliştirildi.
+- **Graf ve rota hesabı:** Kat planı etiketleri bağlantılı bir modele aktarıldı. Python ve Dart rota çekirdeklerinde Dijkstra algoritması uygulandı.
+- **Mobil navigasyon:** Kat planı, hedef arama, rota çizimi, dönüş talimatları ve tahmini konum gösterimi Flutter ile hazırlandı.
+- **iOS hareket köprüsü:** Adım ve yön verileri Core Motion üzerinden alındı; adım uzunluğu kalibrasyonu eklendi.
+- **Sesli etkileşim:** Hedef arama için Apple Speech, talimatların okunması için Türkçe sistem sesi kullanıldı. Çevrimdışı tanıma desteği cihazın olanaklarına bağlı tutuldu.
+- **Saha günlüğü:** Ham ve eşlenmiş konum, sapma, yeniden rota ve varış olaylarının CSV olarak kaydedilmesi ve dışa aktarılması sağlandı.
+
+## Pilot veri ve saha denemeleri
+
+| Alan | Mevcut durum |
 |---|---|
-| Zemin, 1. ve 2. kat | Plan görselleri ve örnek koridor/merdiven ağı eklendi. Oda, kapı ve koridor etiketlemelerinin, fiziksel ölçümlerin ve saha denemelerinin ikinci dönemde tamamlanması planlandı. |
-| 3. kat | 45 oda hedefi ile kapı ve koridor etiketleri pilota eklendi. Öğretim elemanı odalarının bulunduğu bölüm ölçüldü ve bu bölümde yürüyüş denemesi yapıldı. Kalan alanların ölçümü ve denemeleri planlandı. Veride yatay 18,1 px/m ve düşey 30,9 px/m ölçekleri kullanıldı; tüm kat için doğrulama tamamlanmadı. [Etiketler](veriler/pilot/etiketler_kat_3.json), [kaynak plan](veriler/kaynak_kat_planlari/kat_3.png), [işlenmiş veri klasöründeki plan](veriler/islenmis/muhendislik_ek_bina/kat_3.png). |
-| iPhone uygulaması | İmzalı iOS derlemesi iPhone 13’e kuruldu. 10 Aralık 2026’da üçüncü katta gerçek yürüyüş denemeleri yapıldı; G-6301 kapısı önü QR referansından G-6311 hedefine fiziksel olarak ulaşıldı. Gecikmeli konum güncellemesi, hedefe varış bildiriminin görünmemesi ve varış sonrasında konum kayması gözlendi. |
-| Son konum ve varış düzenlemeleri | 15 Aralık 2026’da konum eşleme sınırları, varış bildirimi, “Ulaştım” düğmesi ve varışta takibin durdurulması düzenlendi. Dart senaryo testleri geçti. Bu düzenlemelerden sonra cihaz üzerinde tekrar saha denemesi henüz yapılmadı. |
-| Ses ve saha günlüğü | Apple Speech ve Türkçe sistem sesi için iOS köprüsü eklendi. 10 Aralık denemelerinden CSV günlükleri ve ekran kaydı alındı. Çevrimdışı Türkçe ses tanıma kalitesi ayrıca doğrulanacak. |
+| Zemin, 1. ve 2. kat | Kat planları ile örnek koridor ve merdiven ağı eklendi. Ayrıntılı oda/kapı etiketlemeleri ve fiziksel ölçümler tamamlanmadı. |
+| 3. kat | 45 oda hedefi ile kapı ve koridor etiketleri pilota birleştirildi. Öğretim elemanı odalarının bulunduğu bölüm ölçüldü ve bu bölümde yürüyüş denemesi yapıldı. Kalan alanlarda ölçüm ve test tamamlanmadı. |
+| Gerçek yürüyüş denemesi | 10 Aralık 2026’da iPhone 13 ile G-6301 kapısı önü QR referansından G-6311 hedefine yüründü ve hedefe fiziksel olarak ulaşıldı. CSV günlükleri ve ekran kaydı alındı. |
+| Gözlenen sorunlar | Konum güncellemelerinde gecikme, hedefte varış bildiriminin görünmemesi ve varış sonrasında haritadaki konumun kayması gözlendi. |
+| Son düzenlemeler | 15 Aralık 2026’da konum eşleme sınırları ve varış akışı düzenlendi. “Ulaştım” düğmesi ile varışta takibin durdurulması eklendi. Dart senaryo testleri geçti; bu değişikliklerden sonra cihaz üzerinde tekrar saha testi yapılmadı. |
 
-Manuel etiketlerden aday graf üretimi ve hibrit birleştirme sentetik verilerle denetlendi. İlk aşamada FEF planı yalnızca graf çıkarımı denemelerinde kullanıldı; mobil pilot ve saha testleri Mühendislik Ek Binası’nda yürütüldü. Üçüncü kattaki ölçüm ve test kapsamı diğer alanlara genellenmedi. Modeldeki `scale_verified: false` işareti, katın tamamı için doğrulamanın tamamlanmadığını belirtir. Pilot, geliştirme ve saha değerlendirmesi aşamasındadır.
+Üçüncü kat verisinde yatay **18,1 px/m**, düşey **30,9 px/m** ölçekleri kullanıldı. Diğer katlarda **20 px/m** geçici değerleri tutuldu. Üçüncü kattaki kısmi ölçüm ve denemeler bütün katlara genellenmedi; modeldeki `scale_verified: false` kaydı, katın tamamı için doğrulamanın tamamlanmadığını belirtmek üzere korundu.
 
-**Kat geçişi kaydı.** Kullanıcı doğrulaması: zemin→2. kat yürüyerek. Bildirim tarihi: 26 Kasım 2026. Eski merdiven düğümleri `h_kanadi_merdiveni` grubunda kayıtlıdır. 2↔3 geçişi `kat_3:stairs_oda_53` düğümüyle aday bağlantı olarak açıldı (8 m tahmini); saha ölçümü bekliyor. Eşleştirme [bağlantı kaydına](veriler/pilot/baglanti_esleme.json) dayanır.
+Otomatik kat algılama, QR olmadan otomatik başlangıç, A* ve parçacık filtresi mevcut prototipin uygulanmış özellikleri arasında yer almadı. İlk FEF planı yalnızca graf çıkarımı denemelerinde kullanıldı; mobil pilot ve saha denemeleri Mühendislik Ek Binası ile sınırlandırıldı.
 
-## İkinci dönem çalışmaları
+## Kullanılan teknolojiler
 
-Öncelikle son konum ve varış düzenlemelerinin aynı QR–hedef rotasında yeniden denenmesi planlandı. Üçüncü katın kalan alanlarının ölçülmesi, zemin/1./2. kat etiketlemelerinin ve ölçümlerinin tamamlanması, tüm katlarda navigasyon denemeleri ve kat algılama deneylerinin yapılması hedeflendi. Merdiven ve asansör sahanlıklarının başlangıç referansları olarak düzenlenmesi ve başlangıç, kat değişimi, hedef arama ve varış arayüzlerinin güncellenmesi planlandı. Oda eşleştirmelerinin resmî akademik kadro sayfaları, yayımlanan dahili numaralar ve yerinde incelemelerle yeniden kontrol edilmesi öngörüldü.
+| Teknoloji | Projedeki kullanımı |
+|---|---|
+| Flutter / Dart | Mobil arayüz, oda araması, graf, rota ve konum mantığı |
+| Swift / Core Motion | iOS adım ve yön verilerinin mobil uygulamaya aktarılması |
+| Apple Speech ve sistem seslendirmesi | Sesle hedef arama ve yönlendirme talimatları |
+| Python / Flask | Yerel etiketleme arayüzü, veri hazırlama ve doğrulama araçları |
+| Pillow / NumPy / SciPy | Plan görsellerinin işlenmesi ve graf çıkarımı deneyleri |
+| JSON / CSV | Kat planı ve graf verileri ile saha günlükleri |
 
-Tekrar testlerinde PDR ve rota eşlemenin yeterli sonuç vermemesi durumunda, cihaz ve işletim sisteminin sunduğu olanaklar çerçevesinde mevcut Wi-Fi sinyallerinden yararlanan yöntemler ve alternatif konum düzeltme çözümleri değerlendirilecek. Otomatik kat algılama ve QR gerektirmeyen başlangıç, tamamlanmış özellikler olarak sunulmadı.
-
-## 3. kat etiketlerini birleştirme
-
-Kat 3 saha etiketleri pilot modele `betikler/kat3_etiketlerini_birlestir.py` ile eklenir:
-
-```sh
-python3 betikler/kat3_etiketlerini_birlestir.py
-```
-
-Bu işlem, yerel saha verisinden pilot modeli yeniden üretmek içindir. Betik `veriler/yerel/ek_bina_kat_3_saha.json` dosyasını okur; bu kaynak dizin sürüm kontrolü dışındadır. Depoda üçüncü katı içeren hazır `veriler/pilot/ek_bina.json` ve `veriler/pilot/etiketler_kat_3.json` dosyaları bulunur; mevcut pilotu açmak için birleştirme betiğinin yeniden çalıştırılması gerekmez. `mobil/hazirla.sh`, seçilen pilot modeli mobil varlığa kopyalar; saha birleştirmesini kendisi çalıştırmaz.
-
-## Yerel pilotu çalıştırma
+## Yerel arayüzü çalıştırma
 
 Flask, Pillow, NumPy ve SciPy bulunan bir Python ortamında, depo kökünden:
 
@@ -48,31 +56,48 @@ Flask, Pillow, NumPy ve SciPy bulunan bir Python ortamında, depo kökünden:
 python3 betikler/kat_plani_etiketleme.py
 ```
 
-Sunucu çalışırken kat planlarını [yerel etiketleyicide](http://127.0.0.1:8765/) açabilir, örnek rotayı [navigasyon pilotunda](http://127.0.0.1:8765/navigasyon) oynatabilirsiniz. iPhone derleme adımları [mobil uygulama belgesinde](mobil/README.md) yer alır. Etiketleyicide **Ek bina planı → 3. kat → Ek bina planını aç** seçilerek kayıtlı etiketler yüklenir. Bu yerel adresler yalnızca sunucunun çalıştırıldığı bilgisayarda açılır; GitHub üzerinden yayımlanmış bir uygulama değildir.
+Sunucu başlatıldıktan sonra:
 
-## Doğrulama
+- [Kat Planı Atölyesi](http://127.0.0.1:8765/)
+- [Navigasyon pilotu](http://127.0.0.1:8765/navigasyon)
+
+Üçüncü katın kayıtlı etiketlerini görüntülemek için **Ek bina planı → 3. kat → Ek bina planını aç** seçilir. Bu adresler yalnızca sunucunun çalıştırıldığı bilgisayarda açılır.
+
+Mobil hazırlık, iPhone kurulumu ve Dart test komutları [mobil uygulama belgesinde](mobil/README.md) açıklandı.
+
+## Veri dosyaları
+
+- [Dört katlı pilot model](veriler/pilot/ek_bina.json)
+- [3. kat etiketleri](veriler/pilot/etiketler_kat_3.json)
+- [3. kat kaynak planı](veriler/kaynak_kat_planlari/kat_3.png)
+- [Katlar arası bağlantı eşleştirmeleri](veriler/pilot/baglanti_esleme.json)
+- [Ayrı hibrit graf modeli](veriler/pilot/ek_bina_otomatik.json)
+
+Hazır pilot model üçüncü kat kayıtlarını içerdiği için uygulamayı açmadan önce yeniden birleştirme yapılması gerekmez. Yerel saha verisinden modelin yeniden üretilmesi için aşağıdaki betik hazırlandı:
+
+```sh
+python3 betikler/kat3_etiketlerini_birlestir.py
+```
+
+Bu betikte, sürüm kontrolü dışında tutulan `veriler/yerel/ek_bina_kat_3_saha.json` dosyası girdi olarak kullanıldı. `mobil/hazirla.sh`, seçilen pilot modeli mobil varlıklara kopyalayacak şekilde hazırlandı; saha birleştirmesi bu betikte otomatik çalıştırılmadı.
+
+## Doğrulama araçları
 
 ```sh
 python3 betikler/pilot_dogrula.py
 python3 -m unittest discover -s testler -v
 ```
 
-Python ve Dart rota çekirdekleri ortak referans çıktılarıyla karşılaştırılır. Dart test komutları [mobil uygulama belgesinde](mobil/README.md), fiziksel ölçüm senaryoları [saha test protokolünde](mobil/saha_test_protokolu.md) bulunur.
-
-[Hibrit pilot model](veriler/pilot/ek_bina_otomatik.json) ayrı bir veri dosyasıdır. Bilinen katlarda rota metre ağırlığıyla hesaplanır. Ölçeksiz katlarda `length_px` kullanılır. Birden çok katı kapsayan rota karşılaştırmasında ölçeksiz kenarlar 20 px/m referansıyla sıralanır. Bu değer ekranda fiziksel ölçek olarak gösterilmez. Ölçeksiz rota için mesafe ve süre gizlenir.
-
-Yerel rota ve hareket testleri, gerçek yürüyüş denemesinden önce kontrol edilebilir. Saha denemesinde kat geçişi sonrasında QR ile başlangıç konumunun doğrulanmasını ve ölçeksiz rotalarda mesafe ile süre gösterilmemesini ayrı ayrı kontrol edin.
+Veri tutarlılığı, rota ve hareket davranışları için yazılım kontrolleri hazırlandı. Python ve Dart rota sonuçları ortak referans verileriyle karşılaştırıldı. Bu kontroller gerçek yürüyüşteki konum doğruluğunun ölçümü yerine kullanılmadı. Deney senaryoları ve günlük alanları [saha test protokolünde](mobil/saha_test_protokolu.md) açıklandı.
 
 ## Depo yapısı
 
 | Dizin | İçerik |
 |---|---|
-| `mobil/` | Flutter istemcisi, Swift köprüsü ve Dart testleri |
-| `sunucu/uygulama/` | Rota, hareket hesabı ve kat planı işleme |
-| `betikler/` | Yerel etiketleme sunucusu ve doğrulama araçları |
-| `veriler/pilot/` | Örnek graf, oda kataloğu ve kat etiketleri |
+| `mobil/` | Flutter uygulaması, iOS köprüsü ve Dart testleri |
+| `sunucu/uygulama/` | Rota, hareket hesabı ve kat planı işleme modülleri |
+| `betikler/` | Etiketleme sunucusu, veri hazırlama ve doğrulama araçları |
+| `veriler/pilot/` | Pilot graf, oda kataloğu, kat etiketleri ve bağlantı kayıtları |
 | `veriler/kaynak_kat_planlari/` | Dört katın kaynak PNG plan görselleri |
-| `veriler/islenmis/muhendislik_ek_bina/` | Dört katın işlenmiş veri klasöründe tutulan plan kopyaları |
-| `testler/` | Python regresyon testleri |
-
-Yöntemler ve proje kapsamı için [geliştirme planına](proje_gelistirme_plani.md) bakabilirsiniz.
+| `veriler/islenmis/muhendislik_ek_bina/` | İşlenmiş veri klasöründe tutulan kat planı kopyaları |
+| `testler/` | Python ve etiketleme arayüzü testleri |
