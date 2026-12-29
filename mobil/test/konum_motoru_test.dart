@@ -111,6 +111,16 @@ void main() {
     'Uzak rota dışı kestirimi sabitle',
   );
 
+  final geri = duzMotor();
+  yuru(geri, 90, 5);
+  final geriSonuc = yuru(geri, 270);
+  yakin(geriSonuc.eslenenKonum.x, 50, 'Geri adımda son eşleme korunur');
+  yakin(geriSonuc.tahminiKonum.x, 40, 'Geri adımda ham konum ilerler');
+  yakin(yuru(geri, 90, 2).eslenenKonum.x, 60, 'İleri dönünce takip sürer');
+  yuru(geri, 270, 4);
+  kontrol(!yuru(geri, 270, 2).sapmaOlayi, 'Geri yürüyüşte iki güncelleme');
+  kontrol(yuru(geri, 270).sapmaOlayi, 'Geri yürüyüş yeniden rota üretmeli');
+
   final tekNokta = KonumMotoru(
     parca: (katId: 'zemin', noktalar: [nokta(0, 0), nokta(0, 0)]),
     pikselMetre: 10,
