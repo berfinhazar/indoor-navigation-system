@@ -231,7 +231,18 @@ class KonumMotoru {
         );
       }
     }
-    return enYakin!;
+    // Geri yürüyüşte hiçbir kenar ilerleme sınırına uymayabilir. Son eşlemeyi
+    // koru; uzaklık büyürse sapma ve yeniden rota akışı devreye girer.
+    return enYakin ??
+        (
+          konum: _metreyeCevir(_durum.eslenenKonum),
+          ilerleme: _durum.ilerleme,
+          uzaklikKaresi: _uzaklikKaresi(
+            konum,
+            _metreyeCevir(_durum.eslenenKonum),
+          ),
+          kenarYonu: _eslenenKenarYonu,
+        );
   }
 
   KonumDurumu _durumOlustur(

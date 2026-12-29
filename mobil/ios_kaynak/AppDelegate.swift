@@ -563,7 +563,14 @@ private final class HareketAkisi: NSObject, FlutterStreamHandler {
                 let toplam = veri.numberOfSteps.intValue
                 let yeniAdimlar = toplam - (self.sonAdim?.toplam ?? 0)
                 guard yeniAdimlar > 0 else { return }
-                let baslangic = max(veri.startDate, self.sonAdim?.zaman ?? veri.startDate)
+                // Yön geçmişi 20 saniyedir. Uzun duraklamadan sonraki ilk toplu
+                // bildirimde pencereyi yürünen süreyle sınırla; yoksa adımlar atılır.
+                let yuruyusSuresi = min(19, Double(yeniAdimlar) * 0.8 + 1)
+                let baslangic = max(
+                    veri.startDate,
+                    self.sonAdim?.zaman ?? veri.startDate,
+                    veri.endDate.addingTimeInterval(-yuruyusSuresi)
+                )
                 self.sonAdim = (toplam, veri.endDate)
                 var olay: [String: Any] = ["adim": toplam]
                 if let son = self.yonGecmisi.last(where: { $0.zaman <= veri.endDate }),
