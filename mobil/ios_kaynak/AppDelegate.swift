@@ -503,9 +503,10 @@ private final class HareketAkisi: NSObject, FlutterStreamHandler {
             return nil
         }
 
+        let anlik = (arguments as? [String: Any])?["anlik"] as? Bool ?? false
         let kimlik = oturum
         let sistemBaslangici = Date(timeIntervalSinceNow: -ProcessInfo.processInfo.systemUptime)
-        hareket.deviceMotionUpdateInterval = 1.0 / 30
+        hareket.deviceMotionUpdateInterval = anlik ? 1.0 / 50 : 1.0 / 30
         hareket.startDeviceMotionUpdates(using: .xArbitraryZVertical, to: .main) { [weak self] veri, hata in
             guard let self, self.oturum == kimlik else { return }
             guard let veri, hata == nil else {
@@ -538,13 +539,20 @@ private final class HareketAkisi: NSObject, FlutterStreamHandler {
                 }
                 return
             }
+            if anlik {
+                // Yerçekimi doğrultusundaki ivme (g). Adımı Dart tarafı bulur.
+                let dusey: Double = -(veri.userAcceleration.x * veri.gravity.x
+                    + veri.userAcceleration.y * veri.gravity.y
+                    + veri.userAcceleration.z * veri.gravity.z)
+                events(["ivme": dusey, "zaman": zaman.timeIntervalSince1970])
+            }
             guard veri.timestamp - self.sonOrnek >= 0.1 else { return }
             self.sonOrnek = veri.timestamp
             let donus = aci.map { $0 - ilk }
             self.yonGecmisi.append((zaman, donus))
             let gecmisSiniri = zaman.addingTimeInterval(-20)
             self.yonGecmisi.removeAll { $0.zaman < gecmisSiniri }
-            var olay: [String: Any] = ["yon": true]
+            var olay: [String: Any] = ["yon": true, "zaman": zaman.timeIntervalSince1970]
             if let donus { olay["donus"] = donus }
             events(olay)
         }
@@ -572,7 +580,7 @@ private final class HareketAkisi: NSObject, FlutterStreamHandler {
                     veri.endDate.addingTimeInterval(-yuruyusSuresi)
                 )
                 self.sonAdim = (toplam, veri.endDate)
-                var olay: [String: Any] = ["adim": toplam]
+                var olay: [String: Any] = ["adim": toplam, "bitis": veri.endDate.timeIntervalSince1970]
                 if let son = self.yonGecmisi.last(where: { $0.zaman <= veri.endDate }),
                    veri.endDate.timeIntervalSince(son.zaman) <= 1, let yon = son.donus {
                     if yeniAdimlar == 1 {

@@ -146,6 +146,13 @@ class NavigasyonDurumu {
     yon = planYonu == null ? null : _motor?.yonHizala(planYonu) ?? planYonu;
   }
 
+  /// iPhone sayacının bildirimi. Günlükte aynı adim_no taşıyan adım satırıyla
+  /// zaman farkı, anında algılamanın kazandırdığı süreyi gösterir.
+  void sayacBildirimi(int toplam, int artis) {
+    if (_tahmin == null || vardi || beklenenKat != null) return;
+    _olay(SahaOlayi.sayac, adimNo: toplam, adimArtisi: artis);
+  }
+
   void yonuOkunamayanAdimlar(int toplam, int artis) {
     if (_tahmin == null || vardi || beklenenKat != null) return;
     _olay(SahaOlayi.yonEksik, adimNo: toplam, adimArtisi: artis);
