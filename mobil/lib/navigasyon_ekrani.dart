@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'adim_algilayici.dart';
 import 'arama.dart';
 import 'graf.dart';
 import 'navigasyon_durumu.dart';
@@ -48,6 +49,7 @@ class _NavigasyonEkraniState extends State<NavigasyonEkrani>
   bool yonYukari = false;
   bool dinleniyor = false;
   bool sesli = true;
+  bool anlikAdim = true;
   String? sonSes;
   String? gorunenKat;
   String? durum;
@@ -261,7 +263,21 @@ class _NavigasyonEkraniState extends State<NavigasyonEkrani>
       );
     });
     var adimSayaciHazir = false;
-    akis = kanal.receiveBroadcastStream().listen(
+    final algi = anlikAdim ? AdimAlgilayici() : null;
+    var sonSayac = 0;
+    double? planYonu(num? donus) => donus == null
+        ? null
+        : referans.yon + nav.graf.kuzeyOfseti + donus;
+    void adimGeldi(int toplam, double? yon) {
+      if (toplam <= adim) return;
+      if (!adimSayaciHazir) {
+        adimSayaciHazir = true;
+        durum = null;
+      }
+      adimlariIsle(nav, toplam, yon);
+    }
+
+    akis = kanal.receiveBroadcastStream({'anlik': anlikAdim}).listen(
       (olay) {
         if (!canli || kimlik != oturum || taraniyor) return;
         if (olay['kalibre'] == true) {
@@ -271,19 +287,35 @@ class _NavigasyonEkraniState extends State<NavigasyonEkrani>
           );
           return;
         }
+        final ivme = olay['ivme'] as num?;
+        if (ivme != null) {
+          if (algi == null) return;
+          final toplam = algi.ivmeEkle(
+            (olay['zaman'] as num).toDouble(),
+            ivme.toDouble(),
+          );
+          adimGeldi(toplam, planYonu(algi.donus));
+          return;
+        }
         final donus = olay['donus'] as num?;
-        final yon = donus == null
-            ? null
-            : referans.yon + nav.graf.kuzeyOfseti + donus;
+        final yon = planYonu(donus);
         if (olay['yon'] == true) {
+          algi?.yonEkle((olay['zaman'] as num).toDouble(), donus?.toDouble());
           if (yon != nav.yon) setState(() => nav.yonGuncelle(yon));
           return;
         }
-        if (!adimSayaciHazir) {
-          adimSayaciHazir = true;
-          durum = null;
+        final sayac = olay['adim'] as int;
+        nav.sayacBildirimi(sayac, sayac - sonSayac);
+        sonSayac = sayac;
+        if (algi == null) {
+          adimGeldi(sayac, yon);
+        } else {
+          final toplam = algi.sayacEkle(
+            sayac,
+            (olay['bitis'] as num).toDouble(),
+          );
+          adimGeldi(toplam, yon ?? planYonu(algi.donus));
         }
-        adimlariIsle(nav, olay['adim'] as int, yon);
       },
       onError: (Object hata) {
         if (!canli || kimlik != oturum) return;
@@ -763,6 +795,16 @@ class _NavigasyonEkraniState extends State<NavigasyonEkrani>
             if (acik && takipAcik) sesliTalimat(nav);
             if (!acik) unawaited(sesKomutu('sustur'));
           },
+        ),
+      if (ios)
+        SwitchListTile(
+          contentPadding: EdgeInsets.zero,
+          title: const Text('Anında adım algılama (deneysel)'),
+          subtitle: const Text('Değişiklik sonraki QR okutmada geçerli olur.'),
+          value: anlikAdim,
+          onChanged: takipAcik
+              ? null
+              : (acik) => setState(() => anlikAdim = acik),
         ),
       TextField(
         controller: adimAlani,

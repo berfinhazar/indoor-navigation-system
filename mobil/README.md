@@ -60,6 +60,19 @@ adım güncellemesinden itibaren alınan geçerli açıların dairesel ortalamas
 kullanılır. Böylece 359° ve 1° gibi örnekler 0° çevresinde birleşir. Örnekler
 yetersiz veya birbirine zıtsa ilgili adımlar işlenemeyen adım sayısına eklenir.
 
+**Anında adım algılama (deneysel):** iPhone'un adım sayacı bildirimleri toplu
+gelir. Bu seçenek açıkken adımlar düşey ivmenin 50 Hz örneklerinden anında
+bulunur. Yanlış saymayı azaltmak için ilk üç düzenli adım birlikte gösterilir.
+Her sayaç bildirimi toplamı düzeltir: eksik adım eklenir, fazla adımda konum
+sayaç yetişene kadar bekler. Eşikler gerçek yürüyüşle ayarlanmadı. Seçenek
+**Kalibrasyon ayarları** menüsündedir ve takip kapalıyken değiştirilir. Saha
+günlüğündeki `sayac` satırı ile aynı `adim_no` değerini taşıyan `adim` satırının
+zaman farkı, kazanılan süreyi gösterir.
+
+```sh
+dart --enable-asserts mobil/test/adim_algilayici_test.dart
+```
+
 Adım uzunluğu varsayılan olarak 0,70 m’dir. Ölçek kat verisinden alınır:
 zemin, 1. ve 2. katta geçici 20 px/m; 3. katta yatay 18,1 px/m ve
 düşey 30,9 px/m değerleri tanımlıdır. Üçüncü kattaki kısmi ölçüm,

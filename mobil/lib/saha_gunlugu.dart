@@ -6,6 +6,7 @@ enum SahaOlayi {
   qr('qr'),
   rota('rota'),
   adim('adim'),
+  sayac('sayac'),
   yonEksik('yon_eksik'),
   sapma('sapma'),
   yenidenRota('yeniden_rota'),
